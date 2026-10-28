@@ -43,7 +43,7 @@ describe("À propos", () => {
     );
   });
 
-  it("nos engagements : quatre en prévisualisation, le seul validé en production", async () => {
+  it("nos engagements : quatre en prévisualisation, les trois validés en production", async () => {
     const { unmount } = render(await CommitmentsPage());
     expect(document.querySelectorAll("[data-engagement]")).toHaveLength(4);
     expect(
@@ -51,12 +51,13 @@ describe("À propos", () => {
     ).toBeInTheDocument();
     unmount();
 
-    // E2 est validé depuis le 27/09/2026 : c'est le seul engagement affiché en production.
+    // E2 est validé depuis le 27/09/2026, E1 et E3 depuis le 28/10/2026 : E4 reste masqué en production.
     vi.stubEnv("VERCEL_ENV", "production");
     render(await CommitmentsPage());
     const shown = document.querySelectorAll("[data-engagement]");
-    expect(shown).toHaveLength(1);
-    expect(shown[0]).toHaveTextContent("Si l'intervenant ne convient pas, nous changeons");
+    expect(shown).toHaveLength(3);
+    expect(shown[1]).toHaveTextContent("Si l'intervenant ne convient pas, nous changeons");
+    expect(document.body).not.toHaveTextContent("Là quand ça se complique");
   });
 
   it("charte éditoriale : huit principes et un moyen de contact", async () => {
