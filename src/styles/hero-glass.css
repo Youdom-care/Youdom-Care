@@ -1,0 +1,346 @@
+/*
+ * Verre liquide des bannières (demande d'Arcel du 02/11/2026, D-101) : « un effet brillant ou
+ * liquid glass sur toutes les zones héros, et un travail plus avancé sur la zone héro de
+ * l'accueil ». Complète src/styles/glass.css ; documentation : docs/design/LIQUID_GLASS.md §7.
+ *
+ * Ce que la feuille ajoute, sur les cinq gabarits qui passent par `HeroSection` :
+ *  1. `.hero-liquid` : trois gouttes de couleur sous le contenu. Le verre n'a de « liquide » que
+ *     s'il a quelque chose à réfracter : sans elles, le flou d'un panneau posé sur un aplat ne se
+ *     voit pas. Les gouttes sont des mélanges vers `--scene-deep` et `--scene-accent`, comme toutes
+ *     les couches de scenes.css : aucun point n'est plus soutenu que ces deux couleurs, le
+ *     contraste mesuré du texte (check-contrast.ts) reste donc valable sans une mesure de plus.
+ *     Elles dérivent avec le défilement (animation liée au défilement : aucune durée, aucune
+ *     boucle — le contrat de tests/e2e/mouvement.spec.ts).
+ *  2. Panneau de verre du hero : liseré lumineux sur tout le tour, reflet spéculaire en haut,
+ *     lueur intérieure en bas, ombre colorée. Le reflet plafonne à 10 % de blanc
+ *     (`--glass-sheen-color`, la limite de glass.css).
+ *  3. `.hero-gloss` : un éclat qui traverse le panneau une seule fois à l'arrivée, en 600 ms
+ *     (le plafond de MOTION_MAX_DURATION, délai compris), `transform` et `opacity` seulement.
+ *  4. Les boutons du hero : le bouton principal garde son aplat framboise (texte blanc 4,5:1
+ *     intact) et gagne un liseré intérieur et une lueur ; le secondaire, un liseré de verre.
+ *  5. Accueil (src/app/page.tsx) : une lentille de verre derrière la photo détourée, un anneau au
+ *     fil, et une pastille de verre qui reprend la réassurance (décorative, `aria-hidden` :
+ *     la liste réelle reste dans le hero).
+ *
+ * Mouvement réduit, transparence réduite, mode confort et simulation du styleguide : gouttes,
+ * éclat et lentille disparaissent, les surfaces redeviennent celles de glass.css (opaques).
+ */
+
+:root {
+  /* Lueur colorée sous un panneau de hero : teal-900, très diluée. */
+  --hero-glass-glow: color-mix(in srgb, var(--color-teal-900) 22%, transparent);
+  /* Liseré du panneau : le blanc d'un bord de verre éclairé. Décoratif. */
+  --hero-glass-rim: color-mix(in srgb, var(--color-white) 85%, transparent);
+  --hero-glass-rim-soft: color-mix(in srgb, var(--color-white) 40%, transparent);
+  /* Éclat qui traverse le panneau à l'arrivée : même plafond que le reflet (10 %). */
+  --hero-gloss-color: var(--glass-sheen-color);
+  --hero-gloss-duration: 600ms;
+}
+
+@layer components {
+  /* ---- 1. Gouttes de couleur sous le contenu ---- */
+  .hero-liquid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-liquid > span {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    /* Bord fondu sans `filter: blur()` : un dégradé radial ne coûte rien au rendu. */
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--hero-drop) 88%, transparent),
+      color-mix(in srgb, var(--hero-drop) 46%, transparent) 55%,
+      transparent
+    );
+  }
+
+  /* Goutte A : derrière le panneau d'interaction (bas droite) — c'est elle que le verre réfracte. */
+  .hero-liquid > span:nth-child(1) {
+    --hero-drop: var(--scene-accent);
+    inline-size: min(46rem, 80vw);
+    block-size: min(46rem, 80vw);
+    inset-inline-end: -10%;
+    inset-block-end: -22%;
+  }
+
+  /* Goutte B : en haut, au-dessus du titre. */
+  .hero-liquid > span:nth-child(2) {
+    --hero-drop: var(--scene-deep);
+    inline-size: min(38rem, 70vw);
+    block-size: min(38rem, 70vw);
+    inset-inline-start: 18%;
+    inset-block-start: -30%;
+  }
+
+  /* Goutte C : petite, à mi-hauteur, entre les deux colonnes. */
+  .hero-liquid > span:nth-child(3) {
+    --hero-drop: var(--scene-deep);
+    inline-size: min(22rem, 50vw);
+    block-size: min(22rem, 50vw);
+    inset-inline-start: 52%;
+    inset-block-start: 38%;
+  }
+
+  /* Dérive au défilement : les gouttes glissent sous le verre quand la page descend. */
+  @supports (animation-timeline: scroll()) {
+    .hero-liquid > span {
+      animation: hero-liquid-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    .hero-liquid > span:nth-child(2) {
+      animation-name: hero-liquid-drift-up;
+    }
+  }
+
+  /* ---- 2. Panneau de verre liquide ---- */
+  .hero-panel:is(.glass, .glass-strong) {
+    border-color: var(--hero-glass-rim);
+    background-image: linear-gradient(
+      180deg,
+      var(--glass-sheen-color) 0%,
+      transparent 42%,
+      transparent 78%,
+      color-mix(in srgb, var(--color-white) 6%, transparent) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 var(--hero-glass-rim),
+      inset 0 0 0 1px var(--hero-glass-rim-soft),
+      inset 0 -18px 32px -24px
+        color-mix(in srgb, var(--scene-accent, var(--color-teal-100)) 70%, transparent),
+      0 1px 2px var(--hero-glass-glow),
+      0 24px 48px -24px var(--hero-glass-glow);
+  }
+
+  /* L'emplacement du panneau porte l'éclat d'arrivée : il ne défile pas, lui. */
+  .hero-panel-slot {
+    position: relative;
+  }
+
+  /* ---- 3. Éclat d'arrivée, une fois ---- */
+  .hero-gloss {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-gloss::before {
+    content: "";
+    position: absolute;
+    inset-block: -20%;
+    inset-inline-start: 0;
+    inline-size: 45%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      var(--hero-gloss-color) 45%,
+      var(--hero-gloss-color) 55%,
+      transparent
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+    animation: hero-gloss-sweep var(--hero-gloss-duration) var(--ease-out) both;
+  }
+
+  /* ---- 4. Boutons du hero ---- */
+  [data-hero] [data-hero-primary] > a {
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 45%, transparent),
+      inset 0 -2px 0 0 color-mix(in srgb, var(--color-teal-900) 12%, transparent),
+      0 10px 24px -10px color-mix(in srgb, var(--color-action) 70%, transparent);
+  }
+
+  [data-hero] [data-hero-primary] > a:hover {
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 55%, transparent),
+      inset 0 -2px 0 0 color-mix(in srgb, var(--color-teal-900) 12%, transparent),
+      0 14px 30px -10px color-mix(in srgb, var(--color-action) 80%, transparent);
+  }
+
+  [data-hero][data-tone="clair"] [data-hero-secondary] > a {
+    box-shadow:
+      inset 0 1px 0 0 var(--hero-glass-rim),
+      0 8px 20px -12px var(--hero-glass-glow);
+  }
+
+  /* ---- 5. Accueil : lentille, anneau et pastille ---- */
+  .hero-lens,
+  .hero-orbit,
+  .hero-chip {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .hero-lens,
+    .hero-orbit {
+      display: block;
+      position: absolute;
+      border-radius: 50%;
+      /* Même ancrage que la photo détourée (page.tsx) : en haut à droite, 30 vw, 24 rem au plus. */
+      inset-block-start: 9%;
+      inset-inline-end: 1%;
+      inline-size: min(33vw, 27rem);
+      aspect-ratio: 1;
+    }
+
+    /* La lentille : un disque de verre épais, éclairé en haut à gauche. */
+    .hero-lens {
+      background:
+        radial-gradient(
+          120% 90% at 28% 18%,
+          color-mix(in srgb, var(--color-white) 55%, transparent),
+          transparent 46%
+        ),
+        radial-gradient(
+          closest-side,
+          color-mix(in srgb, var(--color-white) 18%, transparent) 70%,
+          color-mix(in srgb, var(--scene-deep) 70%, transparent) 100%
+        );
+      border: 1px solid var(--hero-glass-rim);
+      box-shadow:
+        inset 0 2px 0 0 var(--hero-glass-rim),
+        inset 0 -24px 48px -20px color-mix(in srgb, var(--scene-accent) 80%, transparent),
+        inset 18px 0 40px -28px color-mix(in srgb, var(--color-white) 70%, transparent),
+        0 40px 80px -40px var(--hero-glass-glow);
+      -webkit-backdrop-filter: blur(var(--glass-blur-quiet)) saturate(var(--glass-saturate));
+      backdrop-filter: blur(var(--glass-blur-quiet)) saturate(var(--glass-saturate));
+      animation: hero-lens-in 560ms var(--ease-out) both;
+    }
+
+    /* L'anneau au fil : un trait teal fin, légèrement décalé, comme un fil qui entoure. */
+    .hero-orbit {
+      inset-block-start: calc(9% - 1.25rem);
+      inset-inline-end: calc(1% - 1.25rem);
+      inline-size: calc(min(33vw, 27rem) + 2.5rem);
+      border: var(--thread-width, 2px) solid
+        color-mix(in srgb, var(--color-teal-700) 35%, transparent);
+      border-inline-start-color: transparent;
+      border-block-end-color: color-mix(in srgb, var(--color-action) 45%, transparent);
+      transform: rotate(-18deg);
+    }
+  }
+
+  /* Pastille : grand écran et hauteur confortable seulement, là où elles ne touchent ni le titre
+     ni le panneau du parcours. */
+  @media (min-width: 80rem) and (min-height: 50rem) {
+    .hero-chip {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1rem;
+      border-radius: 999px;
+      font-size: var(--text-small);
+      font-weight: 700;
+      color: var(--color-text);
+      animation: hero-chip-in 560ms var(--ease-out) both;
+    }
+
+    .hero-chip svg {
+      color: var(--color-green-700);
+    }
+
+    /* À cheval sur le bord gauche de la lentille, au-dessus des visages : elle ne mord ni sur le
+       titre (colonne de gauche) ni sur le couple. */
+    .hero-chip[data-chip="1"] {
+      inset-block-start: 12%;
+      inset-inline-end: calc(min(33vw, 27rem) - 6rem);
+    }
+  }
+
+  /* ---- Mouvement réduit, transparence réduite, confort, simulation ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-liquid,
+    .hero-gloss,
+    .hero-lens,
+    .hero-orbit,
+    .hero-chip {
+      display: none !important;
+    }
+
+    .hero-panel:is(.glass, .glass-strong) {
+      background-image: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .hero-liquid,
+    .hero-gloss,
+    .hero-lens {
+      display: none !important;
+    }
+  }
+
+  :root[data-comfort="on"] :is(.hero-liquid, .hero-gloss, .hero-lens, .hero-orbit, .hero-chip),
+  :root[data-motion="reduce"] :is(.hero-liquid, .hero-gloss, .hero-lens, .hero-orbit, .hero-chip) {
+    display: none !important;
+  }
+
+  :root[data-comfort="on"] .hero-panel:is(.glass, .glass-strong),
+  :root[data-motion="reduce"] .hero-panel:is(.glass, .glass-strong) {
+    background-image: none;
+  }
+}
+
+@keyframes hero-liquid-drift {
+  to {
+    transform: translate3d(-6%, -14%, 0) scale(1.08);
+  }
+}
+
+@keyframes hero-liquid-drift-up {
+  to {
+    transform: translate3d(8%, 10%, 0) scale(0.94);
+  }
+}
+
+@keyframes hero-gloss-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-12deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(260%) skewX(-12deg);
+  }
+}
+
+@keyframes hero-lens-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes hero-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media print {
+  .hero-liquid,
+  .hero-gloss,
+  .hero-lens,
+  .hero-orbit,
+  .hero-chip {
+    display: none;
+  }
+}

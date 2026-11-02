@@ -330,3 +330,17 @@ Reflet qui suit le pointeur (une île de mouvement pose les deux variables, rien
   `sand-deep`), tous mesurés ci-dessus, tous destinés aux fonds de scène.
 
 Arcel révise `docs/02` à la prochaine passe ; d'ici là, D-032 et ce document font foi.
+
+## 9. Bannières : verre liquide (D-101)
+
+`src/styles/hero-glass.css` ajoute aux bannières (`HeroSection`, `Hero`) ce que le verre seul ne
+montrait pas sur un aplat :
+
+| Classe | Rôle |
+| --- | --- |
+| `hero-liquid` | Trois gouttes de scène sous le contenu (posées par `HeroSection`), mélanges vers `--scene-deep` et `--scene-accent` ; dérive liée au défilement. |
+| `hero-panel` + `glass`/`glass-strong` | Liseré lumineux, reflet spéculaire (10 % de blanc au plus), lueur intérieure, ombre colorée. |
+| `hero-panel-slot`, `hero-gloss` | Emplacement du panneau et éclat d'arrivée, une fois, 600 ms. |
+| `hero-lens`, `hero-orbit`, `hero-chip` | Accueil seulement : lentille de verre derrière la photo, anneau au fil, pastille de réassurance (décoratifs). |
+
+Tout disparaît en mouvement réduit, transparence réduite, mode confort et à l'impression.

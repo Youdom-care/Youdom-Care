@@ -241,10 +241,12 @@ export function Hero({
       </div>
       {gesture ? (
         <div
-          className={cn(heroRows.panel, heroOrderPanel, heroGapWide, "lg:mt-6")}
+          className={cn(heroRows.panel, heroOrderPanel, heroGapWide, "hero-panel-slot lg:mt-6")}
           data-hero-interaction={interaction === "gesture" ? "" : undefined}
         >
           <div className={heroPanelClass(tint, dark)}>{gesture}</div>
+          {/* Éclat de verre liquide qui traverse le panneau une fois, à l'arrivée (D-101). */}
+          <span aria-hidden="true" className="hero-gloss" />
         </div>
       ) : null}
       <div className={cn(heroRows.actions, heroActionsClass)}>

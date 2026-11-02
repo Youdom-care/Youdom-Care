@@ -78,6 +78,12 @@ export function HeroSection({
        * image passerait sous le texte. `aria-hidden` et `pointer-events-none` : rien à lire, rien
        * à cliquer.
        */}
+      {/* Verre liquide (D-101) : trois gouttes de scène que les panneaux de verre réfractent. */}
+      <div aria-hidden="true" className="hero-liquid" data-hero-liquid="">
+        <span />
+        <span />
+        <span />
+      </div>
       {fond}
       <div className={cn("container-site relative z-10 w-full", innerClassName)}>{children}</div>
     </section>

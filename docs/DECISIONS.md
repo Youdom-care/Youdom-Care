@@ -2292,3 +2292,32 @@ disaient « la photo est là, 207 px de haut », et elles avaient raison.
 (heros aux quatre tailles sur les deux projets, accueil, mobile, mouvement, axe des gabarits
 témoins), dont le contrat mobile de `mobile.spec.ts` qui refuse tout débordement horizontal à
 320 px. Captures relues à 320 et 390.
+
+## D-101 — Verre liquide sur toutes les bannières, lentille de verre à l'accueil (02/11/2026)
+
+Demande d'Arcel : « un effet brillant ou liquid glass sur toutes les zones héros, et un travail
+plus avancé sur la zone héro de l'accueil ». Le verre existait (D-032), mais posé sur un aplat
+coloré il ne réfractait rien : on voyait des cartes claires, pas du verre.
+
+**Ce qui change** (`src/styles/hero-glass.css`, importée après `scenes.css`) :
+
+- **Gouttes de scène** (`.hero-liquid`, posées par `HeroSection` sur les cinq gabarits) : trois
+  disques de couleur sous le contenu, que le flou des panneaux réfracte. Ce sont des mélanges vers
+  `--scene-deep` et `--scene-accent`, comme toutes les couches de scène : le contraste mesuré du
+  texte reste valable sans nouvelle mesure. Elles dérivent avec le défilement (animation liée au
+  défilement, sans durée ni boucle).
+- **Panneau de verre liquide** : liseré lumineux sur tout le tour, reflet spéculaire en haut
+  (10 % de blanc, le plafond de `--glass-sheen-color`), lueur intérieure en bas, ombre colorée.
+- **Éclat d'arrivée** (`.hero-gloss`) : traverse le panneau une seule fois, 600 ms, `transform` et
+  `opacity` seulement — dans le contrat de `tests/e2e/mouvement.spec.ts`.
+- **Boutons du hero** : liseré intérieur et lueur framboise sous le bouton principal, sans toucher
+  à son aplat (texte blanc 4,5:1 intact).
+- **Accueil** : une lentille de verre derrière la photo du couple, un anneau au fil (teal, un
+  quart framboise), une pastille de verre « Évaluation à domicile gratuite » à cheval sur la
+  lentille (à partir de 80 rem de large et 50 rem de haut). Décoratif, sous `aria-hidden` : la
+  réassurance réelle reste dans le hero. Une seconde pastille, à droite, cachait les mains du
+  couple à la capture : retirée.
+
+Mouvement réduit, transparence réduite, mode confort, simulation du styleguide et impression
+retirent gouttes, éclat, lentille, anneau et pastille ; les panneaux redeviennent ceux de
+`glass.css`, opaques.

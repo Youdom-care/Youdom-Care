@@ -1543,3 +1543,11 @@ Arcel tranche : la photo du couple passe sous le texte sur téléphone. Deux ess
 bon, et les deux n'ont été vus qu'à la capture — un fondu qui effaçait les visages, puis une photo
 trop large dont le panneau de verre mangeait la moitié haute. Réduite et posée au bas de la scène,
 elle se lit entière, et le titre est enfin seul sur la couleur de scène.
+
+## 2026-11-02 — Verre liquide sur les bannières (D-101)
+
+Arcel voulait voir le verre. Il était là depuis D-032, mais sur un aplat il n'avait rien à
+réfracter. Trois gouttes de couleur sous chaque bannière, un liseré et un reflet sur les panneaux,
+un éclat qui les traverse une fois à l'arrivée ; à l'accueil, une lentille de verre derrière le
+couple et un anneau au fil. Vérifié à la capture sur l'accueil (1440 px et 375 px), la garde de
+nuit et le pilier Personnes âgées.

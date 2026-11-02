@@ -172,36 +172,64 @@ export default async function Home() {
           aria-label={page.banniere.sur_titre}
           background={
             page.banniere.signature ? (
-              /*
-               * Photo détourée fournie par Arcel, posée en fond de la bannière (27/09/2026) :
-               * ancrée en bas à droite, sous le panneau du parcours, elle ne passe jamais sous le
-               * titre ni sous la promesse. Décorative, donc sans alternative textuelle.
-               */
-              <Image
-                src={page.banniere.signature.photo.src}
-                alt=""
-                aria-hidden="true"
-                width={600}
-                height={550}
-                sizes="(min-width: 80rem) 30rem, (min-width: 40rem) 34vw, 62vw"
-                /*
-                 * 27/09/2026 : la photo était masquée sous 40 rem, Arcel ne la voyait donc jamais
-                 * sur téléphone. Posée ensuite en bas de bannière, elle restait hors de l'écran
-                 * d'arrivée (mesuré : haut à 797 px pour une fenêtre de 812). Elle est maintenant
-                 * ancrée en haut à droite, sur 46 % de la largeur et à 45 % d'opacité : elle se
-                 * voit dès l'arrivée, derrière un titre en gras foncé qui reste lisible.
-                 */
-                /*
-                 * 15/10/2026 (D-099, puis demande d'Arcel le même jour) : sur téléphone, elle
-                 * était posée en haut à droite et passait derrière les dernières lignes du H1.
-                 * Baisser son opacité ne suffisait pas — elle descend donc **sous le texte**,
-                 * ancrée au bas de la scène, derrière le panneau de verre du parcours. Le titre
-                 * est sur la couleur de scène, et rien d'autre. À partir de 40 rem, le réglage
-                 * d'origine reprend : la photo tient la droite de la bannière.
-                 */
-                className="hero-signature absolute right-0 bottom-0 h-auto right-3 w-[40vw] max-w-[11rem] object-contain object-bottom opacity-80 sm:top-[14%] sm:right-[3%] sm:bottom-auto sm:w-[30vw] sm:max-w-[24rem] sm:opacity-100 xl:top-[10%] xl:max-w-[27rem]"
-                priority={false}
-              />
+              <>
+                {/*
+                 * Verre liquide de l'accueil (D-101, demande d'Arcel du 02/11/2026) : une lentille
+                 * de verre derrière le couple, un anneau au fil, et une pastille qui reprend la
+                 * première réassurance. Tout est décoratif (le conteneur est `aria-hidden`) : la
+                 * liste réelle reste dans le hero, lue une seule fois. Une seconde pastille posée
+                 * à droite cachait les mains du couple : elle a été retirée.
+                 */}
+                <span className="hero-lens" />
+                <span className="hero-orbit" />
+                {page.banniere.reassurance.slice(0, 1).map((item, index) => (
+                  <span key={item} className="hero-chip glass-strong" data-chip={index + 1}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m5 12 5 5 9-10" />
+                    </svg>
+                    {item}
+                  </span>
+                ))}
+                {/*
+                 * Photo détourée fournie par Arcel, posée en fond de la bannière (27/09/2026) :
+                 * ancrée en bas à droite, sous le panneau du parcours, elle ne passe jamais sous le
+                 * titre ni sous la promesse. Décorative, donc sans alternative textuelle.
+                 */}
+                <Image
+                  src={page.banniere.signature.photo.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={600}
+                  height={550}
+                  sizes="(min-width: 80rem) 30rem, (min-width: 40rem) 34vw, 62vw"
+                  /*
+                   * 27/09/2026 : la photo était masquée sous 40 rem, Arcel ne la voyait donc jamais
+                   * sur téléphone. Posée ensuite en bas de bannière, elle restait hors de l'écran
+                   * d'arrivée (mesuré : haut à 797 px pour une fenêtre de 812). Elle est maintenant
+                   * ancrée en haut à droite, sur 46 % de la largeur et à 45 % d'opacité : elle se
+                   * voit dès l'arrivée, derrière un titre en gras foncé qui reste lisible.
+                   */
+                  /*
+                   * 15/10/2026 (D-099, puis demande d'Arcel le même jour) : sur téléphone, elle
+                   * était posée en haut à droite et passait derrière les dernières lignes du H1.
+                   * Baisser son opacité ne suffisait pas — elle descend donc **sous le texte**,
+                   * ancrée au bas de la scène, derrière le panneau de verre du parcours. Le titre
+                   * est sur la couleur de scène, et rien d'autre. À partir de 40 rem, le réglage
+                   * d'origine reprend : la photo tient la droite de la bannière.
+                   */
+                  className="hero-signature absolute right-0 bottom-0 h-auto right-3 w-[40vw] max-w-[11rem] object-contain object-bottom opacity-80 sm:top-[14%] sm:right-[3%] sm:bottom-auto sm:w-[30vw] sm:max-w-[24rem] sm:opacity-100 xl:top-[10%] xl:max-w-[27rem]"
+                  priority={false}
+                />
+              </>
             ) : null
           }
         >
