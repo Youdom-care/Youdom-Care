@@ -1544,6 +1544,27 @@ bon, et les deux n'ont été vus qu'à la capture — un fondu qui effaçait les
 trop large dont le panneau de verre mangeait la moitié haute. Réduite et posée au bas de la scène,
 elle se lit entière, et le titre est enfin seul sur la couleur de scène.
 
+## 2026-10-27 — Relecture santé : promesses ramenées au vrai, mises en garde ajoutées
+
+Relecture de tout le contenu santé (26 pages services, 13 articles, lexique, fiches de vie), du
+point de vue d'un professionnel de santé. Elle ne remplace pas la relecture signée attendue :
+`relu_par` reste `null` partout.
+
+Ce qui change. « Intervenants formés / préparés à la maladie » disparaît des pages : E1 n'est pas
+validé, et c'était la promesse la plus engageante du site. À la place, ce qui est vrai : un
+intervenant sélectionné et présenté avant de commencer, et ce qu'il doit connaître. Ajouts de
+sécurité : neuroleptiques et 15 (corps de Lewy), risque suicidaire et 3114 (Huntington), neurologue
+d'abord en cas de poussée (SEP), fièvre sous chimiothérapie, mollet douloureux après une opération,
+soins palliatifs, 3977 pour les aidants, carte Parkinson aux urgences, mandat de protection future.
+Précisions : présence soignante et non médicale en EHPAD, troubles cognitifs possibles dans la SLA,
+directives anticipées opposables au médecin, Alzheimer « et maladies apparentées », 700 000
+personnes autistes (chiffre officiel), recommandation HAS 2012 en source. Corrigés aussi : la phrase
+qui disait les prix publiés, « dans la seconde » en nuit calme, l'exemple 24h/24 tenu par trois
+personnes.
+
+Restent ouverts, faute de réponse : formation réelle des intervenants, référent et cahier de
+liaison (E3), nuits et 24h/24 (E4), cadre légal exact pour les enfants, montants 2026 à revérifier.
+
 ## 2026-11-02 — Verre liquide sur les bannières (D-101)
 
 Arcel voulait voir le verre. Il était là depuis D-032, mais sur un aplat il n'avait rien à

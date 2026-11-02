@@ -135,7 +135,7 @@
         },
         {
           "type": "champ",
-          "libelle": "Allergies ou interdits alimentaires écrits par le médecin",
+          "libelle": "Allergies (aliments, médicaments, latex) et interdits écrits par le médecin",
           "lignes": 2
         },
         {
@@ -156,7 +156,7 @@
       "items": [
         {
           "type": "champ",
-          "libelle": "Où sont rangés les protocoles écrits par le médecin"
+          "libelle": "Où sont rangés les protocoles écrits par le médecin (épilepsie, fausse route…)"
         },
         {
           "type": "champ",
