@@ -2321,3 +2321,9 @@ coloré il ne réfractait rien : on voyait des cartes claires, pas du verre.
 Mouvement réduit, transparence réduite, mode confort, simulation du styleguide et impression
 retirent gouttes, éclat, lentille, anneau et pastille ; les panneaux redeviennent ceux de
 `glass.css`, opaques.
+
+**Complément du 02/11/2026** : sur les pages services, locales et agences, la photo de fond
+couvrait les gouttes et l'effet se voyait peu. La photo du hero y reçoit un cadre de verre épais
+(anneaux d'ombre), une lentille de verre derrière elle et un anneau au fil (blanc sur la scène de
+nuit) — `.hero-media` dans `hero-glass.css`, retirés comme le reste en mouvement réduit et en mode
+confort.

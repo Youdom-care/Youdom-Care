@@ -259,13 +259,81 @@
     }
   }
 
+  /*
+   * ---- 6. Photo de bannière des pages services, locales et agences (02/11/2026) ----
+   * Arcel trouvait l'effet trop discret hors de l'accueil : la photo de fond de ces bannières
+   * couvre les gouttes. La photo du hero (colonne de droite) reçoit donc ce que l'accueil a reçu
+   * autour du couple : un cadre de verre épais (anneaux d'ombre, rien ne change de taille), une
+   * lentille de verre derrière elle et un anneau au fil. Décoratif ; rien n'est posé sur le texte.
+   */
+  .hero-media::before,
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .hero-media::before {
+    inline-size: 135%;
+    translate: -50% -50%;
+    background:
+      radial-gradient(
+        120% 90% at 28% 18%,
+        color-mix(in srgb, var(--color-white) 50%, transparent),
+        transparent 46%
+      ),
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--color-white) 16%, transparent) 68%,
+        color-mix(in srgb, var(--scene-accent) 75%, transparent) 100%
+      );
+    border: 1px solid var(--hero-glass-rim);
+    box-shadow:
+      inset 0 2px 0 0 var(--hero-glass-rim),
+      inset 0 -24px 48px -20px color-mix(in srgb, var(--scene-deep) 80%, transparent),
+      0 40px 80px -40px var(--hero-glass-glow);
+    -webkit-backdrop-filter: blur(var(--glass-blur-quiet)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-quiet)) saturate(var(--glass-saturate));
+    animation: hero-media-lens-in 560ms var(--ease-out) both;
+  }
+
+  .hero-media::after {
+    inline-size: 152%;
+    translate: -50% -50%;
+    rotate: -18deg;
+    border: var(--thread-width) solid color-mix(in srgb, var(--color-teal-700) 35%, transparent);
+    border-inline-start-color: transparent;
+    border-block-end-color: color-mix(in srgb, var(--color-action) 45%, transparent);
+  }
+
+  /* Scène de nuit : l'anneau passe au blanc, la lentille garde son verre clair. */
+  [data-tone="sombre"] .hero-media::after {
+    border-color: color-mix(in srgb, var(--color-white) 45%, transparent);
+    border-inline-start-color: transparent;
+  }
+
+  /* Cadre de verre épais autour de la photo : trois anneaux d'ombre, la photo garde sa taille. */
+  .hero-media .photo-figure {
+    box-shadow:
+      0 0 0 0.5rem color-mix(in srgb, var(--color-white) 38%, transparent),
+      0 0 0 calc(0.5rem + 1px) var(--hero-glass-rim),
+      0 30px 60px -24px var(--hero-glass-glow);
+  }
+
   /* ---- Mouvement réduit, transparence réduite, confort, simulation ---- */
   @media (prefers-reduced-motion: reduce) {
     .hero-liquid,
     .hero-gloss,
     .hero-lens,
     .hero-orbit,
-    .hero-chip {
+    .hero-chip,
+    .hero-media::before,
+    .hero-media::after {
       display: none !important;
     }
 
@@ -283,13 +351,24 @@
   }
 
   :root[data-comfort="on"] :is(.hero-liquid, .hero-gloss, .hero-lens, .hero-orbit, .hero-chip),
-  :root[data-motion="reduce"] :is(.hero-liquid, .hero-gloss, .hero-lens, .hero-orbit, .hero-chip) {
+  :root[data-motion="reduce"] :is(.hero-liquid, .hero-gloss, .hero-lens, .hero-orbit, .hero-chip),
+  :root[data-comfort="on"] .hero-media::before,
+  :root[data-comfort="on"] .hero-media::after,
+  :root[data-motion="reduce"] .hero-media::before,
+  :root[data-motion="reduce"] .hero-media::after {
     display: none !important;
   }
 
   :root[data-comfort="on"] .hero-panel:is(.glass, .glass-strong),
   :root[data-motion="reduce"] .hero-panel:is(.glass, .glass-strong) {
     background-image: none;
+  }
+}
+
+@keyframes hero-media-lens-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
   }
 }
 
@@ -340,7 +419,9 @@
   .hero-gloss,
   .hero-lens,
   .hero-orbit,
-  .hero-chip {
+  .hero-chip,
+  .hero-media::before,
+  .hero-media::after {
     display: none;
   }
 }
