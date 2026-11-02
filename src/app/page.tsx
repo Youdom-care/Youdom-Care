@@ -80,7 +80,6 @@ export default async function Home() {
 
   const journey = page.banniere.parcours;
   const panelPublics = journey ? await loadPanelPublics(journey.choix) : [];
-  const withPanel = new Set(panelPublics.map((p) => p.id));
 
   const telHref = contact.telephone_principal ? toTelHref(contact.telephone_principal) : null;
   const phone =
@@ -264,7 +263,12 @@ export default async function Home() {
                     href: choice.pour
                       ? choice.href
                       : withParam(choice.href, MOTIF_PARAM, choice.id),
-                    panel: withPanel.has(choice.id),
+                    /*
+                     * 02/11/2026, demande d'Arcel : chaque choix mène à sa page dédiée (personnes
+                     * âgées, maladies neurodégénératives, enfants, adultes, aidants). Il ouvrait
+                     * jusque-là le panneau du bloc 2, plus bas sur l'accueil ; ce panneau reste en place.
+                     */
+                    panel: false,
                   }))}
                   panelTitleId={SITUATIONS_ID}
                 />

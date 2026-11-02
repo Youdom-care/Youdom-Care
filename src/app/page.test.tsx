@@ -50,49 +50,29 @@ describe("Accueil (blocs 1 à 8)", () => {
     );
   });
 
-  it("propose le parcours « Pour qui cherchez-vous de l'aide ? » et ouvre le panneau du public choisi", async () => {
-    const user = userEvent.setup();
+  it("propose le parcours « Pour qui cherchez-vous de l'aide ? » et mène chaque choix à sa page", () => {
     render(home);
     const picker = screen.getByRole("group", { name: "Pour qui cherchez-vous de l'aide ?" });
-    const buttons = within(picker).getAllByRole("button");
-    expect(buttons.map((b) => b.textContent)).toEqual([
-      "Pour un parent âgé",
-      "Pour un proche : Alzheimer, Parkinson…",
-      "Pour mon enfant",
-      "Personne en situation de handicap",
-      "Pour moi : j'aide un proche",
-    ]);
-    // Le choix sans panneau mène au rappel avec le motif : la page y affiche son message.
+    // 02/11/2026 : chaque public mène à sa page dédiée, plus au panneau du bloc 2.
+    expect(within(picker).queryAllByRole("button")).toHaveLength(0);
+    const expected: [string, RegExp][] = [
+      ["Pour un parent âgé", /^\/personnes-agees\/?$/],
+      ["Pour un proche : Alzheimer, Parkinson…", /^\/maladies-neurodegeneratives\/?$/],
+      ["Pour mon enfant", /^\/enfants-en-situation-de-handicap\/?$/],
+      ["Personne en situation de handicap", /^\/adultes-en-situation-de-handicap\/?$/],
+      ["Pour moi : j'aide un proche", /^\/aidants\/?$/],
+    ];
+    for (const [name, href] of expected) {
+      expect(within(picker).getByRole("link", { name })).toHaveAttribute(
+        "href",
+        expect.stringMatching(href),
+      );
+    }
+    // Le choix sans page mène au rappel avec le motif : la page y affiche son message.
     expect(within(picker).getByRole("link", { name: "Je ne sais pas encore" })).toHaveAttribute(
       "href",
       expect.stringMatching(/^\/etre-rappele\/?\?motif=inconnu$/),
     );
-
-    await user.click(within(picker).getByRole("button", { name: "Pour un parent âgé" }));
-    const title = screen.getByRole("heading", {
-      level: 2,
-      name: "Vous cherchez de l'aide pour votre parent. Que vivez-vous ?",
-    });
-    expect(title).toHaveFocus();
-    const region = screen.getByRole("region", {
-      name: "Vous cherchez de l'aide pour votre parent. Que vivez-vous ?",
-    });
-    const shown = region.querySelector("[data-panel=personne-agee]");
-    const links = within(shown as HTMLElement).getAllByRole("link");
-    // Trois à cinq situations du pilier, puis « Autre chose ».
-    expect(links.length).toBeGreaterThanOrEqual(4);
-    expect(links.length).toBeLessThanOrEqual(6);
-    expect(links[0]).toHaveTextContent("« Elle est tombée deux fois ce mois-ci. »");
-    expect(links[0]).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^\/personnes-agees\/?#situations$/),
-    );
-    // Une situation qui a sa destination propre (`href` de l'en-tête) y mène directement.
-    const aidant = links.find((link) => /je n'y arrive plus/.test(link.textContent ?? ""));
-    expect(aidant).toHaveAttribute("href", expect.stringMatching(/^\/aidants\/?$/));
-    expect(links[links.length - 1]).toHaveTextContent("Autre chose : je décris ma situation");
-    expect(within(region).getByText("Toutes les situations").tagName).toBe("SUMMARY");
-    expect(region.querySelectorAll("details .situation-card")).toHaveLength(6);
   });
 
   it("rend les semaines types avec le sélecteur segmenté et la photo, les étapes, le prix sans tarif et les proches", async () => {
