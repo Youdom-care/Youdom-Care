@@ -266,6 +266,16 @@
    * autour du couple : un cadre de verre épais (anneaux d'ombre, rien ne change de taille), une
    * lentille de verre derrière elle et un anneau au fil. Décoratif ; rien n'est posé sur le texte.
    */
+  /*
+   * La lentille (135 %) et l'anneau (152 %) débordent de la colonne de droite : sans coupe, ils
+   * dépassaient la fenêtre de 60 px et créaient un défilement horizontal (tests/e2e/hero.spec.ts).
+   * `clip` coupe la largeur seulement : contrairement à `hidden`, il ne crée pas de zone de
+   * défilement et laisse la hauteur (repère de défilement, anneaux de focus) intacte.
+   */
+  .hero-section {
+    overflow-x: clip;
+  }
+
   .hero-media::before,
   .hero-media::after {
     content: "";
