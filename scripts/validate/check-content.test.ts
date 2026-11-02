@@ -17,7 +17,9 @@ describe("check-content", () => {
     expect(joined).toContain("tarifs.json : aucune prestation");
     expect(joined).toContain("legal.raison_sociale");
     expect(joined).toContain("a_confirmer");
-    expect(joined).toContain("E1 a un texte mais valide vaut false");
+    // E1 et E3 sont validés depuis le 28/10/2026 ; E4 attend encore la réponse d'Arcel.
+    expect(joined).toContain("E4 a un texte mais valide vaut false");
+    expect(joined).not.toContain("E1 a un texte mais valide vaut false");
   });
 
   it("accepte un contenu complet en production", () => {
