@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import fs from "node:fs";
+import path from "node:path";
 
 // Le site est statique : pas de nonce CSP possible (il imposerait un rendu dynamique, voir D-013).
 // Les scripts et styles en ligne générés par Next restent donc autorisés, tout le reste est fermé.
@@ -75,6 +77,32 @@ const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/actualites", destination: "/magazine/" },
 ];
 
+/*
+ * « Aide à domicile + sujet » (02/11/2026) : /aide-a-domicile/ est le préfixe des pages
+ * départementales, et une adresse comme /aide-a-domicile/alzheimer/ — celle qu'on tape en
+ * cherchant « aide à domicile Alzheimer » — tombait sur la page introuvable. Chaque pilier et
+ * chaque page service ou pathologie y reçoit une redirection vers sa vraie adresse. Lue dans
+ * content/services/ au démarrage : une page ajoutée est couverte sans une ligne de plus. Aucun
+ * nom ne recoupe un département (essonne, paris, yvelines…), vérifié le même jour.
+ */
+const servicesDir = path.join(process.cwd(), "content", "services");
+const serviceAliases: { source: string; destination: string }[] = fs
+  .readdirSync(servicesDir, { withFileTypes: true })
+  .flatMap((entry): { slug: string; pillar: string | null }[] =>
+    entry.isDirectory()
+      ? fs
+          .readdirSync(path.join(servicesDir, entry.name))
+          .filter((file) => file.endsWith(".mdx"))
+          .map((file) => ({ slug: file.replace(/\.mdx$/, ""), pillar: entry.name }))
+      : entry.name.endsWith(".mdx") && entry.name !== "services.mdx"
+        ? [{ slug: entry.name.replace(/\.mdx$/, ""), pillar: null }]
+        : [],
+  )
+  .map(({ slug, pillar }) => ({
+    source: `/aide-a-domicile/${slug}`,
+    destination: pillar ? `/${pillar}/${slug}/` : `/${slug}/`,
+  }));
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
@@ -95,7 +123,7 @@ const nextConfig: NextConfig = {
    * traite de même ; le 308 conserve en plus la méthode HTTP.
    */
   async redirects() {
-    return legacyRedirects.map(({ source, destination }) => ({
+    return [...legacyRedirects, ...serviceAliases].map(({ source, destination }) => ({
       source: `${source}/`,
       destination,
       permanent: true,
