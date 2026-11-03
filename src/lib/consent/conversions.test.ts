@@ -16,18 +16,22 @@ describe("conversions Google Ads (D-102)", () => {
     delete (window as DataLayerWindow).dataLayer;
   });
 
-  it("demande_envoyee avec le type de formulaire attendu, l'e-mail et le téléphone en +33", () => {
+  it("demande_envoyee avec un type neutre, l'e-mail et le téléphone en +33", () => {
     expect(conversionEvent(lead("neuro", { email: " anne@exemple.fr " }))).toEqual({
       event: "demande_envoyee",
-      form_type: "maladie-neurodegenerative",
+      form_type: "demande-particulier",
       email: "anne@exemple.fr",
       phone: "+33612345678",
     });
-    expect(conversionEvent(lead("aidant"))?.form_type).toBe("relais-aidant");
-    expect(conversionEvent(lead("nuit-24h"))?.form_type).toBe("nuit-et-24h");
-    expect(conversionEvent(lead("sortie-hospitalisation"))?.form_type).toBe(
-      "sortie-d-hospitalisation",
-    );
+    // Jamais la situation de santé (D-102).
+    for (const form of [
+      "aidant",
+      "nuit-24h",
+      "sortie-hospitalisation",
+      "enfant-handicap",
+    ] as const) {
+      expect(conversionEvent(lead(form))?.form_type).toBe("demande-particulier");
+    }
     expect(conversionEvent(lead("contact"))?.form_type).toBe("contact");
   });
 
@@ -46,7 +50,7 @@ describe("conversions Google Ads (D-102)", () => {
   it("pousse l'événement dans dataLayer", () => {
     pushConversion(lead("personne-agee"));
     expect((window as DataLayerWindow).dataLayer).toEqual([
-      { event: "demande_envoyee", form_type: "personne-agee", phone: "+33612345678" },
+      { event: "demande_envoyee", form_type: "demande-particulier", phone: "+33612345678" },
     ]);
   });
 });

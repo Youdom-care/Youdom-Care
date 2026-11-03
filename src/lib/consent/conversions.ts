@@ -8,19 +8,22 @@ import type { LeadPayload } from "@/lib/lead/schema";
  * sont ses balises, soumises au consentement (Consent Mode v2), qui décident de ce qui part chez
  * Google. Sans GTM (prévisualisation, tests), la file reste sur la page.
  *
- * Noms de `form_type` : ceux du cahier des charges d'Arcel (03/11/2026). Le formulaire enfant n'y
- * figurait pas : il reçoit `enfant-handicap`. Les formulaires professionnel et candidature
- * n'envoient rien — ce ne sont pas des clients particuliers.
+ * `form_type` est **neutre** (D-102) : le cahier des charges d'Arcel nommait la situation
+ * (`maladie-neurodegenerative`, `adulte-handicap`…), ce qui ferait partir une donnée de santé
+ * (RGPD, art. 9) chez un annonceur avec l'e-mail et le téléphone — ce que le bandeau ne couvre
+ * pas et que la politique de confidentialité exclut. Arcel n'a pas tranché, la mise en ligne a été
+ * demandée : l'option prudente est prise, réversible en changeant cette table. Les formulaires
+ * professionnel et candidature n'envoient rien — ce ne sont pas des clients particuliers.
  */
 
 const formTypes: Partial<Record<LeadForm, string>> = {
-  "personne-agee": "personne-agee",
-  neuro: "maladie-neurodegenerative",
-  "adulte-handicap": "adulte-handicap",
-  "enfant-handicap": "enfant-handicap",
-  aidant: "relais-aidant",
-  "nuit-24h": "nuit-et-24h",
-  "sortie-hospitalisation": "sortie-d-hospitalisation",
+  "personne-agee": "demande-particulier",
+  neuro: "demande-particulier",
+  "adulte-handicap": "demande-particulier",
+  "enfant-handicap": "demande-particulier",
+  aidant: "demande-particulier",
+  "nuit-24h": "demande-particulier",
+  "sortie-hospitalisation": "demande-particulier",
   contact: "contact",
 };
 

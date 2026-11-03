@@ -2356,7 +2356,8 @@ partie de D-029 reste, elle, sans cookie ni identifiant.
   passer par l'extension Tag Assistant ou trancher ce point.
 - **Pages légales** : /cookies/ liste les traceurs réels ; la politique de confidentialité cite
   Google comme destinataire. Textes à faire valider par un juriste.
-- **Ouvert, à trancher par Arcel** : `form_type` nomme la situation de santé
-  (`maladie-neurodegenerative`, `adulte-handicap`…) et part avec l'e-mail et le téléphone. C'est
-  une donnée de santé (RGPD, art. 9) transmise à un annonceur, ce que le consentement du bandeau
-  ne couvre pas, et que les règles de Google Ads sur les catégories sensibles encadrent.
+- **`form_type` neutre** : le cahier des charges nommait la situation de santé
+  (`maladie-neurodegenerative`, `adulte-handicap`…), qui partirait avec l'e-mail et le téléphone :
+  une donnée de santé (RGPD, art. 9) chez un annonceur, que le bandeau ne couvre pas. Arcel a demandé
+  la mise en ligne sans trancher ; l'option prudente est prise (`demande-particulier`, `contact`),
+  réversible dans `src/lib/consent/conversions.ts`.
