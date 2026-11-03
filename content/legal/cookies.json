@@ -66,7 +66,7 @@
     "paragraphes": [
       "Si vous acceptez la publicité et envoyez une demande, Google reçoit votre adresse e-mail et votre numéro de téléphone sous une forme chiffrée (hachée) qu'il ne peut pas relire, ainsi que le type de formulaire envoyé. Cela sert uniquement à savoir si une annonce a conduit à la demande.",
       "Si vous refusez, Google ne reçoit ni cookie ni identifiant. Il peut recevoir des signaux sans identifiant, que Google utilise pour estimer le nombre de demandes.",
-      "Notre propre mesure, qui compte de façon anonyme quelques gestes sur nos formulaires, reste sans cookie ni identifiant : elle ne dépend pas de ce choix."
+      "Notre propre mesure, qui compte de façon anonyme quelques gestes sur nos formulaires, reste sans cookie ni identifiant : elle ne dépend pas de ce choix. Si votre navigateur envoie le signal « Do Not Track » ou « Global Privacy Control », elle ne compte rien."
     ]
   },
   "bandeau": {

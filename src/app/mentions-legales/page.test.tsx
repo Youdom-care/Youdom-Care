@@ -104,12 +104,13 @@ describe("Pages légales (P8.3)", () => {
     );
   });
 
-  it("cookies : aucun traceur listé, deux réglages locaux, pas de tableau", async () => {
+  it("cookies : les trois traceurs Google, deux réglages locaux, le bouton « Gérer mes cookies »", async () => {
     const { container } = render(await CookiesPage());
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(container.textContent).not.toMatch(forbidden);
-    expect(container.querySelector('[data-traceurs="0"]')).not.toBeNull();
-    expect(container.querySelector("table")).toBeNull();
+    // D-102 : Google Tag Manager, Google Analytics et Google Ads, déposés après accord.
+    expect(container.querySelector('table[data-traceurs="3"]')).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Gérer mes cookies" })).toBeInTheDocument();
     expect(container.querySelectorAll("[data-reglages-locaux] dt")).toHaveLength(2);
     expect(container.textContent).toContain("Do Not Track");
   });
