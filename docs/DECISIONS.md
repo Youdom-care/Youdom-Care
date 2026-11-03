@@ -2327,3 +2327,36 @@ couvrait les gouttes et l'effet se voyait peu. La photo du hero y reçoit un cad
 (anneaux d'ombre), une lentille de verre derrière elle et un anneau au fil (blanc sur la scène de
 nuit) — `.hero-media` dans `hero-glass.css`, retirés comme le reste en mouvement réduit et en mode
 confort.
+
+## D-102 — Google Tag Manager, Google Ads et bandeau de consentement (03/11/2026)
+
+Demande d'Arcel pour le lancement des campagnes Google Ads : charger le conteneur
+`GTM-N9KWNT5V` et la balise Google `AW-17265275892`, envoyer un événement `dataLayer` à chaque
+demande acceptée par le serveur, et un bandeau compatible Consent Mode v2. **Cette décision
+remplace D-029 sur un point** : le site n'est plus « sans script tiers ». La mesure de première
+partie de D-029 reste, elle, sans cookie ni identifiant.
+
+- **Constat** : le message d'Arcel parlait d'un code GTM à remplacer ; il n'y en avait aucun sur
+  le site, et la CSP (`script-src 'self'`) aurait bloqué tout script Google.
+- **Chargement** (`src/components/layout/TagManager/`, en production seulement,
+  `isTagManagerEnabled`) : dans `<head>`, l'état par défaut tout refusé (`ad_storage`,
+  `ad_user_data`, `ad_personalization`, `analytics_storage`) puis le choix déjà enregistré, la
+  balise Google Ads, puis le code officiel de GTM (`gtm.start` / `gtm.js`). Pas de `<noscript>` :
+  sans JavaScript, le visiteur ne peut pas refuser.
+- **Bandeau** (`CookieBanner`, sans prestataire) : « Tout refuser » et « Tout accepter » de même
+  forme, côte à côte ; « Choisir » ouvre deux cases (mesure d'audience, publicité) ; le choix vaut
+  six mois ; « Gérer mes cookies » sur /cookies/ le rouvre. Aucune réponse vaut refus.
+- **Conversions** (`src/lib/consent/conversions.ts`) : `demande_envoyee` (avec `form_type`) ou
+  `rappel_demande`, poussés après la réponse 2xx de `api/lead`, avec l'e-mail et le téléphone en
+  +33 s'ils sont saisis. Professionnel et candidature n'envoient rien. Le formulaire enfant,
+  absent du cahier des charges, envoie `enfant-handicap`.
+- **CSP** : ouverte aux domaines de Google Tag Manager, Analytics et Ads, et à ceux du mode
+  Prévisualiser. `Cross-Origin-Opener-Policy: same-origin` est **gardé** : son retrait a été
+  refusé par le garde-fou de sécurité de l'outil ; si le mode Prévisualiser ne se connecte pas,
+  passer par l'extension Tag Assistant ou trancher ce point.
+- **Pages légales** : /cookies/ liste les traceurs réels ; la politique de confidentialité cite
+  Google comme destinataire. Textes à faire valider par un juriste.
+- **Ouvert, à trancher par Arcel** : `form_type` nomme la situation de santé
+  (`maladie-neurodegenerative`, `adulte-handicap`…) et part avec l'e-mail et le téléphone. C'est
+  une donnée de santé (RGPD, art. 9) transmise à un annonceur, ce que le consentement du bandeau
+  ne couvre pas, et que les règles de Google Ads sur les catégories sensibles encadrent.

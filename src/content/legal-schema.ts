@@ -189,6 +189,20 @@ export const cookiesSchema = z.strictObject({
   }),
   mesure: z.strictObject({ h2: text, paragraphes: paragraphs }),
   bandeau: z.strictObject({ h2: text, texte: text }),
+  /** Libellé du bouton qui rouvre le bandeau de consentement (D-102). */
+  gerer: text,
+  /** Textes du bandeau de consentement (CookieBanner, D-102). */
+  consentement: z.strictObject({
+    titre: text,
+    texte: text,
+    lien: link,
+    refuser: text,
+    accepter: text,
+    personnaliser: text,
+    enregistrer: text,
+    mesure: z.strictObject({ libelle: text, texte: text }),
+    publicite: z.strictObject({ libelle: text, texte: text }),
+  }),
   liens: z.array(link).min(1),
 });
 export type CookiesPage = z.infer<typeof cookiesSchema>;

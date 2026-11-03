@@ -36,8 +36,17 @@ test.describe("Sécurité (P8.5)", () => {
       expect(csp).toContain("connect-src 'self'");
       expect(csp).toContain("object-src 'none'");
       expect(csp).toContain("base-uri 'self'");
-      // Aucun script tiers : ni domaine, ni schéma ouvert dans script-src.
-      expect(csp).not.toMatch(/script-src[^;]*(https?:|\*)/);
+      // D-102 : seuls les domaines de Google Tag Manager, Analytics et Ads sont ouverts dans
+      // script-src ; jamais un schéma entier ni un joker seul.
+      const scriptSrc = /script-src([^;]*)/.exec(csp)?.[1] ?? "";
+      const sources = scriptSrc.trim().split(/\s+/);
+      expect(sources).toEqual(expect.arrayContaining(["'self'", "https://*.googletagmanager.com"]));
+      for (const source of sources) {
+        if (source.startsWith("'")) continue;
+        expect(source, `source de script ${source}`).toMatch(
+          /^https:\/\/(\*\.)?(googletagmanager\.com|tagmanager\.google\.com|www\.googleadservices\.com|googleads\.g\.doubleclick\.net|www\.google\.com)$/,
+        );
+      }
       expect(headers["strict-transport-security"]).toBe(
         "max-age=63072000; includeSubDomains; preload",
       );

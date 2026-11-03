@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Fraunces } from "next/font/google";
 import { ComfortScript } from "@/components/layout/ComfortScript/ComfortScript";
+import { CookieBanner } from "@/components/layout/CookieBanner/CookieBanner";
+import { TagManagerScripts } from "@/components/layout/TagManager/TagManagerScripts";
 import { SiteFooter } from "@/components/layout/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader/SiteHeader";
 import { SiteMobileActionBar } from "@/components/layout/SiteMobileActionBar/SiteMobileActionBar";
@@ -8,6 +10,8 @@ import { AppelClicListener } from "@/components/mesure/AppelClicListener/AppelCl
 import { MotionScript } from "@/components/motion/MotionScript/MotionScript";
 import { PageThread } from "@/components/motion/PageThread/PageThread";
 import { getSiteConfig } from "@/content/loader";
+import { getCookiesPage } from "@/content/legal";
+import { isTagManagerEnabled } from "@/lib/env";
 import { isIndexable } from "@/lib/seo/indexable";
 import { siteVerification } from "@/lib/seo/verification";
 import "@/styles/globals.css";
@@ -36,6 +40,7 @@ const atkinson = Atkinson_Hyperlegible_Next({
 
 const { marque } = getSiteConfig();
 const verification = siteVerification();
+const tagManager = isTagManagerEnabled();
 
 // Valeurs de repli : chaque page fournit les siennes par `pageMetadata` (src/lib/seo/metadata.ts).
 export const metadata: Metadata = {
@@ -53,6 +58,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${atkinson.variable}`}
       suppressHydrationWarning
     >
+      {/* Google Tag Manager (D-102) : état de consentement par défaut, puis GTM, le plus haut possible. */}
+      {tagManager ? (
+        <head>
+          <TagManagerScripts />
+        </head>
+      ) : null}
       {/* La place de la barre d'action mobile est réservée par le pied de page lui-même (P9.6) :
           le fond teal descend ainsi jusqu'au bas du document, sans bande de papier dessous. */}
       <body>
@@ -66,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteMobileActionBar />
         {/* Mesure des clics sur les numéros de téléphone (D-029) : aucun rendu, aucun cookie. */}
         <AppelClicListener />
+        {tagManager ? <CookieBanner texts={getCookiesPage().consentement} /> : null}
       </body>
     </html>
   );

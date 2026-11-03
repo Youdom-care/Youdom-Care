@@ -3,6 +3,7 @@ import type { IdfDepartment, LeadForm, Urgency } from "./forms";
 import { idfDepartments } from "./forms";
 import { leadPayloadSchema, type LeadContact, type LeadPayload, type LeadPlanning } from "./schema";
 import { track } from "@/lib/mesure/client";
+import { pushConversion } from "@/lib/consent/conversions";
 import type { SubmitMeta } from "@/components/forms/MultiStepForm/MultiStepForm";
 
 /*
@@ -99,6 +100,8 @@ export async function sendLead(lead: LeadPayload, meta: SubmitMeta): Promise<voi
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`api/lead : ${response.status}`);
+  // Conversion Google Ads (D-102) : seulement après une réponse 2xx du serveur.
+  pushConversion(lead);
   // Mesure (docs/05 §9) : le formulaire et le département, jamais la commune ni la saisie.
   if (lead.form === "rappel") {
     track("rappel_envoye", {});

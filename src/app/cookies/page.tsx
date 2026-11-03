@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/layout/CookieBanner/CookieBanner";
 import { Section } from "@/components/layout/Section/Section";
 import { LegalHeader } from "@/components/legal/LegalHeader";
 import { Callout } from "@/components/ui/Callout/Callout";
@@ -11,9 +12,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 /*
  * /cookies/ (docs/07 §2, P8.3) : liste réelle des traceurs d'après src/lib/mesure/README.md.
- * Aucun cookie, aucun script tiers, donc aucun bandeau : la page le dit et décrit les deux
- * réglages qui restent sur l'appareil. Si `traceurs.liste` se remplit un jour, le tableau
- * s'affiche à la place de la phrase « aucun ». check-legal compare les scripts tiers du rendu
+ * Depuis D-102, la liste nomme Google Tag Manager, Google Analytics et Google Ads, déposés
+ * seulement après accord ; le bouton « Gérer mes cookies » rouvre le bandeau. check-legal compare les scripts tiers du rendu
  * à cette page. Textes : content/legal/cookies.json.
  */
 
@@ -129,6 +129,9 @@ export default async function CookiesPage() {
           {page.bandeau.h2}
         </Heading>
         <p className="mt-3">{page.bandeau.texte}</p>
+        <div className="mt-5">
+          <CookiePreferencesButton label={page.gerer} />
+        </div>
         <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-8 gap-y-2 p-0">
           {page.liens.map((lien) => (
             <li key={lien.href} className="max-w-none">
