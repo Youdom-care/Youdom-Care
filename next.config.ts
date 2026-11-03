@@ -7,18 +7,21 @@ import path from "node:path";
 //
 // D-102 (03/11/2026) : Google Tag Manager, Google Analytics 4 et Google Ads sont ouverts, d'après la
 // liste de Google (« Use a Content Security Policy » de Tag Manager), plus ce que demande le mode
-// Prévisualiser de Tag Manager (tagmanager.google.com, gstatic, polices Google). Rien ne se charge
+// Prévisualiser de Tag Manager (tagmanager.google.com, tagassistant.google.com, gstatic, polices
+// Google). Rien ne se charge
 // avant l'accord du visiteur : c'est le bandeau qui le décide, pas la CSP.
 const google = {
   script: [
     "https://*.googletagmanager.com",
     "https://tagmanager.google.com",
+    "https://tagassistant.google.com",
     "https://www.googleadservices.com",
     "https://googleads.g.doubleclick.net",
     "https://www.google.com",
   ],
   connect: [
     "https://*.googletagmanager.com",
+    "https://tagassistant.google.com",
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://*.doubleclick.net",
@@ -36,7 +39,11 @@ const google = {
     "https://ssl.gstatic.com",
     "https://www.gstatic.com",
   ],
-  frame: ["https://*.googletagmanager.com", "https://td.doubleclick.net"],
+  frame: [
+    "https://*.googletagmanager.com",
+    "https://tagassistant.google.com",
+    "https://td.doubleclick.net",
+  ],
   style: ["https://tagmanager.google.com", "https://fonts.googleapis.com"],
   font: ["https://fonts.gstatic.com"],
 };
