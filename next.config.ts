@@ -8,8 +8,10 @@ import path from "node:path";
 // D-102 (03/11/2026) : Google Tag Manager, Google Analytics 4 et Google Ads sont ouverts, d'après la
 // liste de Google (« Use a Content Security Policy » de Tag Manager), plus ce que demande le mode
 // Prévisualiser de Tag Manager (tagmanager.google.com, tagassistant.google.com, gstatic, polices
-// Google). Rien ne se charge
-// avant l'accord du visiteur : c'est le bandeau qui le décide, pas la CSP.
+// Google). Le 03/11/2026, Arcel a complété la liste avec celle que Google recommande pour le suivi
+// des appels de Google Ads : `www.gstatic.com/wcm/loader.js`, bloqué jusque-là, remplace le numéro
+// affiché par un numéro de suivi. Rien ne se charge avant l'accord du visiteur : c'est le bandeau
+// qui le décide, pas la CSP.
 const google = {
   script: [
     "https://*.googletagmanager.com",
@@ -18,6 +20,8 @@ const google = {
     "https://www.googleadservices.com",
     "https://googleads.g.doubleclick.net",
     "https://www.google.com",
+    "https://www.gstatic.com",
+    "https://ssl.gstatic.com",
   ],
   connect: [
     "https://*.googletagmanager.com",
@@ -27,6 +31,7 @@ const google = {
     "https://*.doubleclick.net",
     "https://www.googleadservices.com",
     "https://www.google.com",
+    "https://google.com",
     "https://www.google.fr",
     "https://pagead2.googlesyndication.com",
   ],
@@ -34,17 +39,22 @@ const google = {
     "https://*.googletagmanager.com",
     "https://*.google-analytics.com",
     "https://*.doubleclick.net",
+    "https://www.googleadservices.com",
     "https://www.google.com",
     "https://www.google.fr",
-    "https://ssl.gstatic.com",
-    "https://www.gstatic.com",
+    "https://*.gstatic.com",
   ],
   frame: [
     "https://*.googletagmanager.com",
     "https://tagassistant.google.com",
     "https://td.doubleclick.net",
+    "https://bid.g.doubleclick.net",
   ],
-  style: ["https://tagmanager.google.com", "https://fonts.googleapis.com"],
+  style: [
+    "https://www.googletagmanager.com",
+    "https://tagmanager.google.com",
+    "https://fonts.googleapis.com",
+  ],
   font: ["https://fonts.gstatic.com"],
 };
 

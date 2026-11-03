@@ -44,7 +44,7 @@ test.describe("Sécurité (P8.5)", () => {
       for (const source of sources) {
         if (source.startsWith("'")) continue;
         expect(source, `source de script ${source}`).toMatch(
-          /^https:\/\/(\*\.)?(googletagmanager\.com|tagmanager\.google\.com|tagassistant\.google\.com|www\.googleadservices\.com|googleads\.g\.doubleclick\.net|www\.google\.com)$/,
+          /^https:\/\/(\*\.)?(googletagmanager\.com|tagmanager\.google\.com|tagassistant\.google\.com|www\.gstatic\.com|ssl\.gstatic\.com|www\.googleadservices\.com|googleads\.g\.doubleclick\.net|www\.google\.com)$/,
         );
       }
       expect(headers["strict-transport-security"]).toBe(
