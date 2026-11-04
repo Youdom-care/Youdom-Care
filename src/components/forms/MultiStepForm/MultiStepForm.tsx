@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Callout } from "@/components/ui/Callout/Callout";
+import { RadioCards } from "@/components/ui/RadioCards/RadioCards";
 import { cn } from "@/lib/cn";
 import type { LeadForm } from "@/lib/lead/forms";
 import { track } from "@/lib/mesure/client";
@@ -59,7 +60,21 @@ export interface MultiStepFormTexts {
   conservation: string;
   /** Contient {téléphone}. */
   envoi_impossible: string;
+  /** Question « Vous êtes » posée en tête (`askAudience`, 03/11/2026). */
+  vous_etes?: AudienceTexts;
 }
+
+/** Textes de la question « Vous êtes : une famille ou un proche / un candidat à un emploi ». */
+export interface AudienceTexts {
+  question: string;
+  famille: string;
+  candidat: string;
+  erreur: string;
+  /** Page où mène le choix « candidat » : rien n'est envoyé, aucune conversion n'est comptée. */
+  candidat_href: string;
+}
+
+const AUDIENCE_FIELD = "vous_etes";
 
 export interface MultiStepFormProps<T> {
   form: LeadForm;
@@ -73,6 +88,13 @@ export interface MultiStepFormProps<T> {
   phone: string | null;
   /** Étape affichée si aucune saisie n'est conservée (tests, pré-remplissage). */
   initialStep?: number;
+  /**
+   * Pose en tête la question obligatoire « Vous êtes » (texte `texts.vous_etes`). Demande d'Arcel du
+   * 03/11/2026 : des candidats à un emploi remplissaient « Être rappelé » et les demandes, et
+   * comptaient comme des conversions Google Ads. Choisir « candidat » mène à la page de
+   * candidature sans rien envoyer.
+   */
+  askAudience?: boolean;
   className?: string;
 }
 
@@ -124,6 +146,7 @@ export function MultiStepForm<T>({
   successHref,
   phone,
   initialStep = 0,
+  askAudience = false,
   className,
 }: MultiStepFormProps<T>) {
   const router = useRouter();
@@ -134,6 +157,9 @@ export function MultiStepForm<T>({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
   const [honeypot, setHoneypot] = useState("");
+  const [audience, setAudience] = useState("");
+  const audienceTexts = askAudience ? texts.vous_etes : undefined;
+  const formRef = useRef<HTMLFormElement>(null);
   const restored = useRef(false);
   const startedAt = useRef(new Date().toISOString());
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -156,6 +182,15 @@ export function MultiStepForm<T>({
   useEffect(() => {
     if (restored.current) writeStored(form, state);
   }, [form, state]);
+
+  // Un choix « Vous êtes » coché avant l'hydratation (formulaire différé, réseau lent) est repris :
+  // sans cela, il s'effaçait à l'hydratation et le formulaire réclamait une réponse déjà donnée.
+  useEffect(() => {
+    const checked = formRef.current?.querySelector<HTMLInputElement>(
+      `input[name="${AUDIENCE_FIELD}"]:checked`,
+    );
+    if (checked?.value === "famille") queueMicrotask(() => setAudience("famille"));
+  }, []);
 
   // Mesure sans donnée personnelle (docs/05 §9) : le formulaire et le numéro d'étape, rien d'autre.
   useEffect(() => {
@@ -184,7 +219,13 @@ export function MultiStepForm<T>({
   };
 
   const check = (): boolean => {
-    const found = step.validate?.(state.value) ?? {};
+    const found = {
+      // La question « Vous êtes » vient avant les champs de l'étape, son erreur aussi.
+      ...(audienceTexts && state.step === 0 && audience !== "famille"
+        ? { [AUDIENCE_FIELD]: audienceTexts.erreur }
+        : {}),
+      ...(step.validate?.(state.value) ?? {}),
+    };
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -225,6 +266,7 @@ export function MultiStepForm<T>({
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={(event) => void handleSubmit(event)}
       className={cn("grid gap-8", className)}
@@ -289,6 +331,30 @@ export function MultiStepForm<T>({
             ))}
           </ul>
         </div>
+      ) : null}
+
+      {audienceTexts && state.step === 0 ? (
+        <RadioCards
+          id={fieldId(AUDIENCE_FIELD)}
+          name="vous_etes"
+          legend={audienceTexts.question}
+          error={errors[AUDIENCE_FIELD]}
+          options={[
+            { value: "famille", label: audienceTexts.famille },
+            { value: "candidat", label: audienceTexts.candidat },
+          ]}
+          value={audience}
+          onChange={(next) => {
+            setAudience(next);
+            if (next === "candidat") {
+              // Rien n'est envoyé ni compté : la saisie en cours est effacée, la candidature
+              // a son propre formulaire.
+              clearStored(form);
+              router.push(audienceTexts.candidat_href);
+            }
+          }}
+          data-vous-etes=""
+        />
       ) : null}
 
       <div>

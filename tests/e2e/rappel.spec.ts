@@ -21,6 +21,7 @@ test.describe("Formulaire de rappel (P3.5)", () => {
     );
     await page.goto("/etre-rappele/?commune=92062");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await expect(form.getByText("Étape 1 sur 1")).toBeVisible();
     await expect(
       form.getByRole("combobox", { name: "Votre commune ou votre code postal" }),
@@ -88,6 +89,7 @@ test.describe("Formulaire de rappel (P3.5)", () => {
   test("une commune hors Île-de-France bloque l'envoi", async ({ page }) => {
     await page.goto("/etre-rappele/");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await form.getByLabel("Votre prénom").fill("Paul");
     await form.getByLabel("Votre nom").fill("Durand");
     await form.getByLabel("Votre téléphone").fill("01 84 80 17 03");
@@ -97,4 +99,28 @@ test.describe("Formulaire de rappel (P3.5)", () => {
       "Nous intervenons à Paris et en Île-de-France",
     );
   });
+});
+
+test.describe("Question « Vous êtes » (03/11/2026)", () => {
+  for (const chemin of [
+    "/etre-rappele/",
+    "/demande/personne-agee/",
+    "/demande/sortie-d-hospitalisation/",
+  ]) {
+    test(`${chemin} : « Un candidat à un emploi » mène à la candidature, sans conversion`, async ({
+      page,
+    }) => {
+      await page.goto(chemin);
+      const form = page.getByRole("form");
+      await expect(form.getByRole("radiogroup", { name: /Vous êtes/ })).toBeVisible();
+      await form.getByRole("radio", { name: "Un candidat à un emploi" }).check();
+      await expect(page).toHaveURL(/\/recrutement\/postuler\/$/);
+      const events = await page.evaluate(() =>
+        ((window as Window & { dataLayer?: { event?: string }[] }).dataLayer ?? [])
+          .map((entry) => entry.event)
+          .filter((name) => name === "demande_envoyee" || name === "rappel_demande"),
+      );
+      expect(events).toEqual([]);
+    });
+  }
 });

@@ -472,6 +472,14 @@ export const interfaceSchema = z.strictObject({
   }),
   formulaires: z.strictObject({
     accroche: text,
+    /** Question « Vous êtes » en tête des formulaires rappel et demande (03/11/2026). */
+    vous_etes: z.strictObject({
+      question: text,
+      famille: text,
+      candidat: text,
+      erreur: text,
+      candidat_href: text,
+    }),
     etape_pour_qui: text,
     etape_situation: text,
     etape_besoins: text,

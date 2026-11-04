@@ -2361,3 +2361,13 @@ partie de D-029 reste, elle, sans cookie ni identifiant.
   une donnée de santé (RGPD, art. 9) chez un annonceur, que le bandeau ne couvre pas. Arcel a demandé
   la mise en ligne sans trancher ; l'option prudente est prise (`demande-particulier`, `contact`),
   réversible dans `src/lib/consent/conversions.ts`.
+
+## D-103 — « Vous êtes » en tête des formulaires de rappel et de demande (04/11/2026)
+
+Demande d'Arcel : des candidats à un emploi remplissaient « Être rappelé » et les demandes, et
+comptaient comme des conversions Google Ads. Une question obligatoire « Vous êtes : une famille
+ou un proche / un candidat à un emploi » ouvre désormais ces formulaires (`askAudience` de
+`MultiStepForm`, textes `formulaires.vous_etes`), partout où ils apparaissent (pages dédiées,
+pages services, locales et agences). « Candidat » mène à /recrutement/postuler/ sans rien
+envoyer : ni demande, ni `rappel_demande`, ni `demande_envoyee`. Un choix coché avant
+l'hydratation est repris au montage. Le contact et le formulaire professionnel n'ont pas la question.

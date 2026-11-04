@@ -107,6 +107,7 @@ test.describe("Formulaires : chaque étape et l'état d'erreur", () => {
       await page.goto(chemin);
       const form = page.getByRole("form");
       const audit = () => expectNoSeriousAxeViolations(page, testInfo);
+      await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
 
       /*
        * Le cas « enfant » impose « Mon enfant » : pas d'étape « pour qui », donc quatre étapes et
@@ -121,7 +122,7 @@ test.describe("Formulaires : chaque étape et l'état d'erreur", () => {
         await audit();
         await submitInvalid(form);
         await audit();
-        await form.getByRole("radio").first().check();
+        await form.getByRole("radio", { name: "Moi-même" }).check();
         await nextButton(form).click();
       }
 
@@ -180,6 +181,7 @@ test.describe("Formulaires : chaque étape et l'état d'erreur", () => {
   }, testInfo) => {
     await page.goto("/demande/sortie-d-hospitalisation/");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     const audit = () => expectNoSeriousAxeViolations(page, testInfo);
     await expectStep(form, 1, 4);
     await audit();

@@ -5,6 +5,7 @@ test.describe("Formulaires sortie d'hospitalisation, professionnel et contact (P
   test("sortie d'hospitalisation : bandeau 48 h, quatre écrans, axe", async ({ page }) => {
     await page.goto("/demande/sortie-d-hospitalisation/?commune=92062");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await expect(form.getByText("Étape 1 sur 4")).toBeVisible();
     await expect(form.getByText("Sortie dans moins de 48 h ?")).toBeVisible();
     await expectNoSeriousAxeViolations(page);

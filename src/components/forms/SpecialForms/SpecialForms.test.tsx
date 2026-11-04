@@ -89,6 +89,7 @@ describe("formulaires spéciaux", () => {
       "href",
       "tel:+33184801703",
     );
+    fireEvent.click(screen.getByRole("radio", { name: "Une famille ou un proche" }));
     fireEvent.change(screen.getByLabelText(/Date de sortie prévue/), {
       target: { value: "2099-01-10" },
     });

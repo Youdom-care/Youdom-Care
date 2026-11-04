@@ -78,7 +78,10 @@ describe("RappelForm", () => {
     expect(screen.getByText("Étape 1 sur 1")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "J'envoie ma demande" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Il manque quelques informations");
-    expect(screen.getByLabelText("Votre prénom")).toHaveFocus();
+    // La question « Vous êtes » vient en tête : son erreur aussi, et le focus va sur elle.
+    expect(screen.getByRole("alert")).toHaveTextContent("Indiquez si vous êtes une famille");
+    expect(screen.getByRole("radio", { name: "Une famille ou un proche" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("radio", { name: "Une famille ou un proche" }));
 
     fireEvent.change(screen.getByLabelText("Votre prénom"), { target: { value: "Claire" } });
     fireEvent.change(screen.getByLabelText("Votre nom"), { target: { value: "Martin" } });
@@ -113,5 +116,19 @@ describe("RappelForm", () => {
     });
     expect(String(lead["sourcePage"])).not.toContain("?");
     expect(meta).toMatchObject({ honeypot: "" });
+  });
+
+  it("« Un candidat à un emploi » mène à la candidature sans rien envoyer", () => {
+    render(
+      <RappelForm
+        texts={texts}
+        phone="01 84 80 17 03"
+        confidentialiteHref="/politique-de-confidentialite/"
+      />,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Vous êtes :" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Un candidat à un emploi" }));
+    expect(push).toHaveBeenCalledWith("/recrutement/postuler/");
+    expect(sendLead).not.toHaveBeenCalled();
   });
 });

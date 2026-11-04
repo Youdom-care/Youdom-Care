@@ -13,6 +13,7 @@ test.describe("Formulaires détaillés (P3.6)", () => {
   test("nuit et 24h/24 : la semaine est préremplie sur les nuits", async ({ page }) => {
     await page.goto("/demande/nuit-et-24h/");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await form.getByRole("radio", { name: "Mon père ou ma mère" }).check();
     await form.getByRole("button", { name: "Continuer" }).click();
     await form.getByRole("button", { name: "Continuer" }).click();
@@ -29,6 +30,7 @@ test.describe("Formulaires détaillés (P3.6)", () => {
     test(`${cas} : questions de situation du cahier et axe`, async ({ page }) => {
       await page.goto(`/demande/${cas}/`);
       const form = page.getByRole("form");
+      await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
       /*
        * Le cas « enfant » impose « Mon enfant » et n'affiche donc pas l'étape « pour qui » : on
        * ouvre directement sur les questions de situation, en quatre étapes au lieu de cinq (D-093).
@@ -62,6 +64,7 @@ test.describe("Formulaires détaillés (P3.6)", () => {
     );
     await page.goto("/demande/maladie-neurodegenerative/?commune=92062");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await expect(form.getByText("Étape 1 sur 5")).toBeVisible();
     await expectNoSeriousAxeViolations(page);
 

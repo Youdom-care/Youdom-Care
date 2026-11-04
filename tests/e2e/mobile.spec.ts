@@ -379,7 +379,8 @@ test.describe("Tableaux : une liste par ligne sous 48 rem", () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/demande/personne-agee/");
       const form = page.getByRole("form");
-      await form.getByRole("radio").first().check();
+      await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
+      await form.getByRole("radio", { name: "Moi-même" }).check();
       for (let step = 0; step < 3; step += 1) {
         await form.getByRole("button", { name: /^(Continuer|J'envoie)/ }).click();
       }
@@ -405,6 +406,7 @@ test.describe("Formulaires au pouce : chaque étape à chaque largeur", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/demande/personne-agee/");
       const form = page.getByRole("form");
+      await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
       for (let step = 1; step <= 5; step += 1) {
         await expect(form.getByText(`Étape ${step} sur 5`)).toBeVisible();
         expect(
@@ -436,7 +438,7 @@ test.describe("Formulaires au pouce : chaque étape à chaque largeur", () => {
           return out;
         });
         expect(narrow, `champs plus étroits que leur colonne à ${width} px`).toEqual([]);
-        if (step === 1) await form.getByRole("radio").first().check();
+        if (step === 1) await form.getByRole("radio", { name: "Moi-même" }).check();
         if (step === 4) {
           await form.getByRole("radio", { name: "Régulier, chaque semaine" }).check();
           await form.getByRole("radio", { name: "Dans le mois" }).check();

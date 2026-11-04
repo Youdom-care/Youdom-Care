@@ -95,6 +95,9 @@ describe("DetailedForm", () => {
     expect(screen.getByText("Étape 1 sur 5")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
     expect(screen.getByRole("alert")).toHaveTextContent("pour qui vous cherchez de l'aide");
+    // Question « Vous êtes » en tête (03/11/2026) : obligatoire, elle bloque aussi.
+    expect(screen.getByRole("alert")).toHaveTextContent("Indiquez si vous êtes une famille");
+    fireEvent.click(screen.getByRole("radio", { name: "Une famille ou un proche" }));
     fireEvent.click(screen.getByRole("radio", { name: "Mon père ou ma mère" }));
     fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
 

@@ -141,9 +141,9 @@
       "neuro": "Des phrases qui reviennent souvent",
       "personne-agee": "Ce que nous disent les familles",
       "adulte-handicap": "Ce que vous nous dites",
-      "enfant-handicap": "Ça vous parle\u00a0?",
-      "aidant": "Vous aussi\u00a0?",
-      "transverse": "C'est votre situation\u00a0?"
+      "enfant-handicap": "Ça vous parle ?",
+      "aidant": "Vous aussi ?",
+      "transverse": "C'est votre situation ?"
     },
     "actions_h2": "Ce que nous faisons, concrètement",
     "rubriques": {
@@ -344,6 +344,13 @@
       "creneaux_rappel": ["Le matin", "L'après-midi", "En début de soirée"],
       "usage_coordonnees": "Ces coordonnées servent uniquement à vous rappeler.",
       "confidentialite": "Politique de confidentialité"
+    },
+    "vous_etes": {
+      "question": "Vous êtes :",
+      "famille": "Une famille ou un proche",
+      "candidat": "Un candidat à un emploi",
+      "erreur": "Indiquez si vous êtes une famille ou un candidat à un emploi.",
+      "candidat_href": "/recrutement/postuler/"
     }
   },
   "planning": {

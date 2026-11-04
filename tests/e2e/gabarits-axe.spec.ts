@@ -34,6 +34,7 @@ test.describe("Pages témoins : 0 violation axe critique ou sérieuse (docs/07 �
   }) => {
     await page.goto("/demande/personne-agee/");
     const form = page.getByRole("form");
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     const next = () => form.getByRole("button", { name: /Continuer|J'envoie ma demande/ });
 
     await expect(form.getByText("Étape 1 sur 5")).toBeVisible();
@@ -41,7 +42,7 @@ test.describe("Pages témoins : 0 violation axe critique ou sérieuse (docs/07 �
     // Groupe obligatoire vide : résumé annoncé, focus sur le premier bouton radio du groupe.
     await next().click();
     await expect(form.getByRole("alert").first()).toContainText("pour qui vous cherchez");
-    await expect(form.getByRole("radio").first()).toBeFocused();
+    await expect(form.getByRole("radio", { name: "Moi-même" })).toBeFocused();
     await expectNoSeriousAxeViolations(page);
     await form.getByRole("radio", { name: "Mon père ou ma mère" }).check();
     await next().click();

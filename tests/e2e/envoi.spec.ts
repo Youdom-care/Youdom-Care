@@ -64,6 +64,7 @@ test("rappel au clavier jusqu'à la page merci ; l'équipe reçoit l'alerte", as
   const since = new Date().toISOString();
   await page.goto("/etre-rappele/");
   const form = page.getByRole("form");
+  await checkByKeyboard(form, page, "radio", "Une famille ou un proche");
   await fillIdentityByKeyboard(form, page);
   await pickCommuneByKeyboard(form, page, "Votre commune ou votre code postal");
   await form.getByLabel(/Quand préférez-vous être rappelé/).selectOption("Le matin");
@@ -86,6 +87,7 @@ test("demande personne âgée au clavier : cinq étapes, axe, alerte et accusé 
   const since = new Date().toISOString();
   await page.goto("/demande/personne-agee/?commune=92062");
   const form = page.getByRole("form");
+  await checkByKeyboard(form, page, "radio", "Une famille ou un proche");
   await expectNoSeriousAxeViolations(page);
   await checkByKeyboard(form, page, "radio", "Mon père ou ma mère");
   await pressContinue(page, form);
@@ -162,6 +164,7 @@ for (const cas of [
     const since = new Date().toISOString();
     await page.goto(`/demande/${cas}/`);
     const form = page.getByRole("form");
+    await checkByKeyboard(form, page, "radio", "Une famille ou un proche");
     // Le cas « enfant » impose « Mon enfant » : pas d'étape « pour qui », quatre étapes (D-093).
     const sansPourQui = cas === "enfant-handicap";
     const total = sansPourQui ? 4 : 5;
@@ -199,6 +202,7 @@ test("sortie d'hospitalisation et professionnel : envoi réel", async ({ page })
   const since = new Date().toISOString();
   await page.goto("/demande/sortie-d-hospitalisation/?commune=92062");
   let form = page.getByRole("form");
+  await checkByKeyboard(form, page, "radio", "Une famille ou un proche");
   await pressContinue(page, form);
   await expect(form.getByText("Étape 2 sur 4")).toBeVisible();
   await expect(form.getByRole("combobox", { name: "Commune de retour" })).toHaveValue("Puteaux");

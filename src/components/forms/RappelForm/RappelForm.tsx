@@ -141,6 +141,7 @@ export function RappelForm({ texts, phone, confidentialiteHref, initialInsee }: 
   return (
     <MultiStepForm<RappelValue>
       form="rappel"
+      askAudience
       steps={[step]}
       initialValue={initialValue}
       texts={texts}

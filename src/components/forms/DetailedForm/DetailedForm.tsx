@@ -452,6 +452,7 @@ export function DetailedForm({
   return (
     <MultiStepForm<DetailedValue>
       form={definition.id}
+      askAudience
       steps={steps}
       initialValue={initialDetailedValue(definition)}
       texts={texts}

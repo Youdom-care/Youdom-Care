@@ -170,6 +170,7 @@ export function HospitalDischargeForm({
   return (
     <MultiStepForm<HospitalValue>
       form="sortie-hospitalisation"
+      askAudience
       steps={steps}
       initialValue={initialValue}
       texts={texts}
