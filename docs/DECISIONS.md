@@ -2371,3 +2371,32 @@ ou un proche / un candidat à un emploi » ouvre désormais ces formulaires (`as
 pages services, locales et agences). « Candidat » mène à /recrutement/postuler/ sans rien
 envoyer : ni demande, ni `rappel_demande`, ni `demande_envoyee`. Un choix coché avant
 l'hydratation est repris au montage. Le contact et le formulaire professionnel n'ont pas la question.
+
+## D-104 — Photo en fond plein de la bannière, sur téléphone (12/11/2026)
+
+Demande d'Arcel : « je veux l'image en fond complet de la zone hero » sur mobile. Trois mesures
+ont conduit au réglage retenu, toutes prises sur l'accueil à 390×844 :
+
+1. **La photo détourée du couple ne se voyait jamais.** D-099 l'avait ancrée au bas de la scène,
+   sous le texte ; or la scène de l'accueil mesure 1 180 px de haut pour une fenêtre de 844 : son
+   haut tombait à 928 px, soit 145 px sous la ligne de flottaison. Sous 40 rem, elle n'est donc
+   plus posée en fond (`hidden sm:block`) ; à partir de 40 rem, rien ne change.
+2. **Une photo détourée ne peut pas faire un fond plein.** Détourée sur transparence et de format
+   paysage, un cadrage couvrant sur une zone de 390×1 180 n'en garde qu'un morceau de visage. La
+   bannière reçoit donc une **coupe portrait** de la photo de scène « personne âgée accompagnée »
+   (`fond-personne-agee-accompagnee-mobile.jpg`, 737×1 180, 175 ko, recadrée depuis l'originale du
+   site : ce sont les images d'Arcel).
+3. **Le fond tient le premier écran, pas toute la scène** (`block-size: min(100%, 100svh)`) : au-delà,
+   le cadrage couvrant redevient une bande centrale floue. Un dégradé l'efface vers le bas.
+
+Le texte ne se pose jamais sur la photo nue : un voile de scène (`--scene-base`, de 80 % sous le
+titre à 18 % en bas) porte le H1, la promesse et l'action, et la réassurance passe à l'encre
+principale sur cette scène et à cette largeur — en gris secondaire, ces trois lignes tombaient sous
+4,5:1 par-dessus le visage. La règle vit dans `scenes.css` **hors de tout `@layer`**, comme les
+réglages communs de `.hero-fond` qu'elle corrige : posée dans `@layer components`, elle restait sans
+effet quelle que soit sa spécificité (premier essai : photo laissée à 60 % d'opacité et ancrée en bas).
+
+Le chapô mobile est scindé (`chapo_court` + `chapo_suite`, nouveau champ facultatif) : le premier
+reste au-dessus de l'action, le second est rendu après le parcours, comme le prévoyait déjà D-099.
+Sans cela, le panneau du parcours passait entièrement sous la barre d'action.
+

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Commitments, visibleCommitments } from "@/components/blocks/Commitments/Commitments";
@@ -179,6 +180,26 @@ export default async function Home() {
                  * liste réelle reste dans le hero, lue une seule fois. Une seconde pastille posée
                  * à droite cachait les mains du couple : elle a été retirée.
                  */}
+                {/*
+                 * Fond photographique des téléphones (12/11/2026, demande d'Arcel : « l'image en
+                 * fond complet de la zone hero »). Sous 40 rem, la photo détourée du couple ne
+                 * peut pas tenir ce rôle : détourée sur fond transparent, un cadrage couvrant
+                 * n'en garderait qu'un morceau de visage. La bannière reçoit donc la photo de
+                 * scène « personne âgée accompagnée », posée en fond plein par `.hero-fond`
+                 * (scenes.css), comme les bannières des pages services : cadrage couvrant, ancrage
+                 * bas, dégradé qui l'efface sous le titre. Décorative, aucun texte par-dessus.
+                 */}
+                <div
+                  aria-hidden="true"
+                  data-hero-fond="mobile"
+                  className="hero-fond absolute inset-0 z-0 sm:hidden"
+                  style={
+                    {
+                      "--hero-fond":
+                        "url(/images/heros/fonds/fond-personne-agee-accompagnee-mobile.jpg)",
+                    } as CSSProperties
+                  }
+                />
                 <span className="hero-lens" />
                 <span className="hero-orbit" />
                 {page.banniere.reassurance.slice(0, 1).map((item, index) => (
@@ -218,14 +239,15 @@ export default async function Home() {
                    * voit dès l'arrivée, derrière un titre en gras foncé qui reste lisible.
                    */
                   /*
-                   * 15/10/2026 (D-099, puis demande d'Arcel le même jour) : sur téléphone, elle
-                   * était posée en haut à droite et passait derrière les dernières lignes du H1.
-                   * Baisser son opacité ne suffisait pas — elle descend donc **sous le texte**,
-                   * ancrée au bas de la scène, derrière le panneau de verre du parcours. Le titre
-                   * est sur la couleur de scène, et rien d'autre. À partir de 40 rem, le réglage
-                   * d'origine reprend : la photo tient la droite de la bannière.
+                   * 15/10/2026 (D-099) : sur téléphone, elle passait derrière les dernières lignes
+                   * du H1 ; elle avait donc été descendue sous le texte, au bas de la scène.
+                   * 12/11/2026, demande d'Arcel : mesurée à 390×844, elle commençait à 928 px pour
+                   * une fenêtre de 844 — jamais vue sans défiler. Sous 40 rem, elle n'est donc plus
+                   * posée en fond du tout : elle est rendue **en bande sous le titre**
+                   * (`mediaMobile` du Hero), là où elle se voit à l'arrivée sans rien recouvrir.
+                   * À partir de 40 rem, ce fond de bannière reprend, inchangé.
                    */
-                  className="hero-signature absolute right-0 bottom-0 h-auto right-3 w-[40vw] max-w-[11rem] object-contain object-bottom opacity-80 sm:top-[14%] sm:right-[3%] sm:bottom-auto sm:w-[30vw] sm:max-w-[24rem] sm:opacity-100 xl:top-[10%] xl:max-w-[27rem]"
+                  className="hero-signature absolute top-[14%] right-[3%] hidden h-auto w-[30vw] max-w-[24rem] object-contain object-bottom opacity-100 sm:block xl:top-[10%] xl:max-w-[27rem]"
                   priority={false}
                 />
               </>
@@ -237,6 +259,7 @@ export default async function Home() {
             title={page.banniere.h1}
             lead={page.banniere.chapo}
             leadShort={page.banniere.chapo_court}
+            leadExtra={page.banniere.chapo_suite}
             primary={{ label: boutons.rappel, href: navigation.rappel_href }}
             secondary={{ label: boutons.demande_detaillee, href: navigation.demande_href }}
             phone={phone}

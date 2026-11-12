@@ -424,6 +424,73 @@
 }
 
 /*
+ * Fond photographique des téléphones, accueil (12/11/2026, demande d'Arcel : « l'image en fond
+ * complet de la zone hero »). Cette règle vit **ici et hors de tout `@layer`**, comme celles
+ * ci-dessus : une règle posée dans `@layer components` (hero-glass.css) ne peut pas les corriger,
+ * quelle que soit sa spécificité — c'est ce qui avait laissé la photo à 60 % d'opacité, ancrée en
+ * bas, lors du premier essai.
+ *
+ * Deux choses mesurées à 390×844 avant d'arriver à ce réglage :
+ *  - la scène de l'accueil fait 1 180 px de haut pour 390 de large ; un cadrage couvrant d'une
+ *    photo paysage n'y montre qu'une bande centrale floue. Le fond tient donc le **premier écran**
+ *    (`100svh`) et sert une **coupe portrait** de la photo (fichier `-mobile.jpg`) ;
+ *  - le réglage commun ci-dessus (opacité 0,6, photo repoussée au tiers bas) la rendait invisible
+ *    sous le panneau du parcours.
+ * Le texte ne se pose jamais sur la photo nue : le voile de scène (`::after`) est le plus dense là
+ * où vivent le H1 et la promesse, et s'allège sous le panneau de verre. Les contrastes mesurés
+ * (check-contrast.ts) restent donc ceux de la scène.
+ */
+/*
+ * Réassurance de l'accueil sur téléphone : elle tombe au milieu de la photo (les cheveux et le
+ * visage de la personne accompagnée). En gris secondaire, ces trois lignes passaient sous 4,5:1.
+ * Sur cette scène et à cette largeur seulement, elles prennent l'encre principale.
+ */
+@media (max-width: 39.99rem) {
+  [data-scene="aurore"] [data-hero-reassurance] {
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .hero-fond[data-hero-fond="mobile"] {
+    inset-block-end: auto;
+    block-size: min(100%, 100svh);
+    opacity: 1;
+    background-position: center top;
+    background-size: cover;
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0, 0, 0) 0%,
+      rgb(0, 0, 0) 64%,
+      rgba(0, 0, 0, 0.5) 84%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgb(0, 0, 0) 0%,
+      rgb(0, 0, 0) 64%,
+      rgba(0, 0, 0, 0.5) 84%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Voile de scène par-dessus la photo : c'est lui qui porte le texte. */
+  .hero-fond[data-hero-fond="mobile"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--scene-base) 52%, transparent) 0%,
+      color-mix(in srgb, var(--scene-base) 80%, transparent) 14%,
+      color-mix(in srgb, var(--scene-base) 70%, transparent) 52%,
+      color-mix(in srgb, var(--scene-base) 42%, transparent) 72%,
+      color-mix(in srgb, var(--scene-base) 18%, transparent) 100%
+    );
+  }
+}
+
+/*
  * Fil d'Ariane sur une scène sombre — **hors `@layer`**, et c'est tout l'objet de cette règle.
  *
  * La même règle existe dans `@layer components` depuis le 27/09, et elle n'a jamais rien changé :

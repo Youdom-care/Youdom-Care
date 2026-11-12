@@ -996,6 +996,13 @@ export const homePageSchema = z.strictObject({
      * parcours. Absent, le chapô complet est affiché partout.
      */
     chapo_court: text.optional(),
+    /**
+     * Suite du chapô court, rendue **après** le parcours sur téléphone (12/11/2026) : depuis que
+     * la photo du couple occupe une bande sous le titre, un chapô de cinq lignes repoussait le
+     * panneau du parcours entièrement sous la barre d'action. Le texte n'est pas perdu, il est
+     * déplacé ; sur grand écran, il est déjà dans `chapo`.
+     */
+    chapo_suite: text.optional(),
     lien_telephone: text.includes("{téléphone}"),
     reassurance: z.array(text).min(1),
     /** D-036 : mention légale du crédit d'impôt retirée du hero ; champs facultatifs. */

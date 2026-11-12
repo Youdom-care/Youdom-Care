@@ -1572,3 +1572,21 @@ réfracter. Trois gouttes de couleur sous chaque bannière, un liseré et un ref
 un éclat qui les traverse une fois à l'arrivée ; à l'accueil, une lentille de verre derrière le
 couple et un anneau au fil. Vérifié à la capture sur l'accueil (1440 px et 375 px), la garde de
 nuit et le pilier Personnes âgées.
+
+## 2026-11-12 — La bannière de l'accueil a enfin une photo sur téléphone (D-104)
+
+Arcel : « la zone hero sur mobile, je veux l'image en fond ». Mesure d'abord, à 390×844 : la photo
+du couple existait bien dans la page, à 928 px du haut — 145 px **sous** la ligne de flottaison.
+Personne ne l'avait jamais vue sur un téléphone ; le premier écran était du texte, du haut en bas.
+
+Deux essais écartés, consignés parce qu'ils expliquent le réglage final : une bande photo sous le
+titre, avec un disque de verre (le disque floutait le H1 et ce n'était pas « un fond ») ; puis la
+photo de scène posée telle quelle, qui restait invisible — la règle correctrice vivait dans
+`@layer components`, battue par les réglages non layerisés de `scenes.css`.
+
+Retenu : une coupe portrait de la photo « personne âgée accompagnée », en fond plein du premier
+écran, sous un voile de scène dégradé qui garde le titre, la promesse, l'action et la réassurance
+sur une couleur. Le chapô mobile est scindé en deux pour rendre le haut du parcours visible à
+l'arrivée. Vérifié à la capture en 390×844 et 360×640 ; à 360×640, la compaction reprend la main
+comme avant. Rien ne change à partir de 40 rem : le couple détouré garde sa place à droite.
+
