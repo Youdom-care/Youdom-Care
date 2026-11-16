@@ -5,7 +5,7 @@
     "description": "L'APA à domicile : pour qui après 60 ans, ce qu'elle finance en aide ménagère et en auxiliaire de vie, montants par GIR et démarche au Département."
   },
   "ariane": "APA",
-  "h1": "APA à domicile : l'allocation pour rester chez soi après 60 ans",
+  "h1": "APA à domicile : comment elle paie votre aide à domicile après 60 ans",
   "chapo": "L'allocation personnalisée d'autonomie finance une partie de l'aide dont une personne âgée a besoin pour continuer à vivre chez elle. Conditions, montants et démarche, Conditions, montants et démarche, d'après service-public.gouv.fr.",
   "maj": "2026-09-20",
   "sources": [
@@ -60,6 +60,14 @@
         "Ressources mensuelles jusqu'à 933,89 € : aucune participation.",
         "De 933,89 € à 3 439,31 € : participation progressive, de 0 à 90 % du plan d'aide.",
         "Au-delà de 3 439,31 € : participation de 90 % du plan d'aide."
+      ]
+    },
+    {
+      "h2": "APA et aide ménagère : ce qui est pris en charge",
+      "paragraphes": [
+        "Le plan d'aide décidé par le département ne se limite pas à la toilette et au lever. Il peut financer les heures d'une aide ménagère : le ménage, le linge, les courses, la préparation des repas — tout ce qui rend la maison tenable quand on ne peut plus le faire seul.",
+        "Ce sont les mêmes heures, assurées par la même auxiliaire de vie, dans le même planning. La distinction entre « aide ménagère » et « aide à la personne » tient à ce qui est fait pendant l'heure, pas à deux services différents.",
+        "Le portage de repas, les aides techniques, l'adaptation du logement et le relais de l'aidant peuvent également y figurer. Ce que le plan couvre exactement est écrit dedans : nous le lisons avec vous et nous le traduisons en semaine concrète."
       ]
     },
     {
