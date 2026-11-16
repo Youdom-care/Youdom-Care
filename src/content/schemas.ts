@@ -1035,7 +1035,12 @@ export const homePageSchema = z.strictObject({
           icone: homeIconName,
         }),
       )
-      .length(6),
+      /*
+       * Sept depuis le 16/11/2026 (demande d'Arcel) : la septième mène à la garde-malade, page la
+       * plus vue du site et jusque-là sans aucun lien depuis l'accueil. La grille est en trois
+       * colonnes à partir de 64 rem : 3 + 3 + 1, la dernière carte occupant sa ligne.
+       */
+      .length(7),
   }),
   engagements: z.strictObject({
     h2: text,

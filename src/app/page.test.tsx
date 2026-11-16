@@ -14,7 +14,7 @@ beforeAll(async () => {
 describe("Accueil (métadonnées, P5.1)", () => {
   it("porte le titre et la description de docs/01 §8 et une canonique absolue", () => {
     const metadata = generateMetadata();
-    expect(metadata.title).toBe("Aide à domicile spécialisée à Paris et en Île-de-France");
+    expect(metadata.title).toBe("Youdom Care : aide à domicile à Paris et en Île-de-France");
     expect(String(metadata.description).length).toBeGreaterThanOrEqual(140);
     expect(String(metadata.description).length).toBeLessThanOrEqual(155);
     expect(metadata.alternates?.canonical).toBe("https://www.youdom-care.com/");
@@ -23,7 +23,7 @@ describe("Accueil (métadonnées, P5.1)", () => {
 });
 
 describe("Accueil (blocs 1 à 8)", () => {
-  it("rend la bannière, les six situations, les engagements et le bloc neuro", () => {
+  it("rend la bannière, les sept situations, les engagements et le bloc neuro", () => {
     render(home);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Vivre chez soi, bien entouré. Même quand la maladie ou le handicap s'installent.",
@@ -35,9 +35,9 @@ describe("Accueil (blocs 1 à 8)", () => {
     );
 
     const situations = screen.getByRole("region", { name: "Que vivez-vous en ce moment ?" });
-    expect(within(situations).getAllByRole("article")).toHaveLength(6);
-    expect(within(situations).getAllByRole("link")).toHaveLength(6);
-    expect(situations.querySelectorAll(".situation-card svg[data-icon]")).toHaveLength(6);
+    expect(within(situations).getAllByRole("article")).toHaveLength(7);
+    expect(within(situations).getAllByRole("link")).toHaveLength(7);
+    expect(situations.querySelectorAll(".situation-card svg[data-icon]")).toHaveLength(7);
 
     const engagements = screen.getByRole("region", { name: "Ce qui change avec Youdom Care" });
     expect(within(engagements).getAllByRole("listitem")).toHaveLength(4);

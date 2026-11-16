@@ -125,6 +125,13 @@
         "lien": "Voir les solutions pour les aidants",
         "href": "/aidants/",
         "icone": "aidant"
+      },
+      {
+        "citation": "Elle est malade, elle ne peut pas rester seule",
+        "texte": "Une grippe qui traîne, une convalescence, une maladie fatigante : quelqu'un reste auprès d'elle.",
+        "lien": "Voir la garde-malade à domicile",
+        "href": "/services/garde-malade/",
+        "icone": "garde-malade"
       }
     ]
   },
