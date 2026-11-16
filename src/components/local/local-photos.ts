@@ -108,6 +108,17 @@ export const localHeroPhotos: Record<TerritoryKind, Photo> = {
  * équipe — une photo de personnes sur cette page se lirait comme « voici vos intervenants à
  * Puteaux », ce qu'aucune illustration libre de droit ne peut dire. Elle reste donc d'ambiance.
  */
+/*
+ * Bannière des pages d'agence. **Les deux agences partagent cette image**, et c'est un pis-aller :
+ * c'est une entrée d'immeuble d'illustration, pas la porte de l'agence. Pour le référencement
+ * local comme pour la confiance, une photo réelle de chaque agence vaut mieux qu'une image de
+ * banque, et c'est aussi ce que demande une fiche Google Business Profile
+ * (`docs/google-business-profile.md`).
+ *
+ * `[À COMPLÉTER : photo réelle de l'agence de Puteaux, 49-51 quai de Dion-Bouton]` — et idéalement
+ * de celle de Paris. Tant qu'elles manquent, cette image reste : une bannière vide serait pire, et
+ * le texte alternatif ne prétend pas montrer l'agence.
+ */
 export const agencyPhoto: Photo = {
   src: "/images/ambiance/entree-portes-carrelage.jpg",
   alt: "Une entrée d'immeuble avec un sol carrelé et une porte en bois vitrée",
