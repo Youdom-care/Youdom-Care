@@ -1590,3 +1590,24 @@ sur une couleur. Le chapô mobile est scindé en deux pour rendre le haut du par
 l'arrivée. Vérifié à la capture en 390×844 et 360×640 ; à 360×640, la compaction reprend la main
 comme avant. Rien ne change à partir de 40 rem : le couple détouré garde sa place à droite.
 
+## 2026-11-12 — Consentement : pourquoi Tag Manager affichait 0 % (D-105, D-106)
+
+Neuf jours à 0 % de consentement, et aucune conversion. La mesure a donné quatre réponses, dont
+une qu'on ne pouvait voir qu'en lisant le HTML servi : `gtag.js` était rendu **avant** l'état de
+consentement par défaut, Next hissant les scripts `async`. Le code source avait le bon ordre ; la
+page, non. Le chargeur est maintenant injecté par le script d'état par défaut lui-même.
+
+La deuxième réponse tient en un nom : le site poussait `consentement_mis_a_jour`, le conteneur
+n'écoute que `consent_update`. Les balises ne se rejouaient donc jamais après une acceptation —
+elles ne connaissaient que l'état du chargement, refusé par défaut. D'où 0 %, sans que rien ne soit
+cassé côté navigateur.
+
+Vérifié en contexte neuf : `G100` puis `G111` après acceptation, et `G111` dès la première requête
+au rechargement. Reste, hors du code : `rappel_demande` n'a aucun déclencheur dans le conteneur, et
+aucune balise GA4 n'y est publiée — le bouton principal du site ne peut donc pas remonter de
+conversion, quoi qu'on fasse ici.
+
+Au passage, « Ma demande » devient « Ma situation » dans la barre mobile, le libellé complet
+« Je décris ma situation » restant le nom accessible : 93 px pour 113 px disponibles, là où
+« Décrire ma situation » en demandait 152.
+

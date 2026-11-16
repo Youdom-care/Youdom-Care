@@ -2400,3 +2400,51 @@ Le chapô mobile est scindé (`chapo_court` + `chapo_suite`, nouveau champ facul
 reste au-dessus de l'action, le second est rendu après le parcours, comme le prévoyait déjà D-099.
 Sans cela, le panneau du parcours passait entièrement sous la barre d'action.
 
+## D-105 — Consentement : l'ordre de chargement, l'événement et les régions (12/11/2026)
+
+Arcel : Tag Manager annonçait **0 % de consentement depuis neuf jours**, et aucune conversion
+Google Ads ne remontait. Quatre causes, mesurées sur la production avant toute correction.
+
+**1. `gtag.js` se chargeait avant l'état par défaut.** Dans le `<head>` servi, la balise
+`<script async src=".../gtag/js">` apparaissait **avant** le script `gtag('consent','default', …)` :
+Next hisse les scripts `async`, et l'ordre du JSX n'est donc pas celui de la page. C'est exactement
+l'ordre que Consent Mode v2 interdit. Le chargeur est désormais **injecté par** le script d'état
+par défaut (`consentDefaultScript`), après les `default` et après la reprise du choix enregistré :
+l'ordre ne dépend plus du rendu.
+
+**2. Tag Manager n'avait rien à écouter après une acceptation.** Le clic poussait
+`consentement_mis_a_jour`, qu'aucun déclencheur du conteneur n'écoute. Les balises ne se
+déclenchaient donc qu'au chargement, toujours sous l'état par défaut — d'où un taux de
+consentement de 0 % alors que l'acceptation fonctionnait côté navigateur. Le site pousse
+maintenant `consent_update` (avec `consentement_mesure` et `consentement_publicite`), au clic
+**et** au chargement d'un visiteur ayant déjà répondu ; l'ancien événement reste poussé pour ne
+casser aucun déclencheur en place.
+
+**3. Région.** Le refus par défaut est borné aux 27 États de l'Union, à l'Islande, au
+Liechtenstein, à la Norvège, au Royaume-Uni et à la Suisse (`CONSENT_DENIED_REGIONS`) ;
+l'acceptation est l'état par défaut ailleurs. À noter : le site s'adresse à Paris et à
+l'Île-de-France, donc l'écrasante majorité des visites reste soumise au refus par défaut — ce
+réglage ne change presque rien au taux mesuré.
+
+**4. `url_passthrough`** est activé avec `ads_data_redaction` : sans cookie publicitaire, le
+`gclid` continue de voyager dans l'URL entre les pages, sans quoi un clic Ads perd son origine.
+
+Contrôle en contexte neuf (équivalent navigation privée), avant / après :
+aucune requête de mesure sans choix ; `G100` puis **`G111`** après « Tout accepter » ; et
+**`G111` dès la première requête** au rechargement d'un visiteur consentant.
+
+**Ce qui reste à faire dans l'interface de Tag Manager**, hors du code : le conteneur publié
+`GTM-N9KWNT5V` n'a de déclencheur que pour `demande_envoyee`. **`rappel_demande` n'en a aucun** :
+le formulaire de rappel, qui est l'action principale du site, ne remonte donc aucune conversion.
+Aucune balise GA4 n'y est publiée non plus, alors que le bandeau annonce une mesure de
+fréquentation (à brancher, ou à retirer du texte du bandeau).
+
+## D-106 — « Ma situation » dans la barre d'action mobile (12/11/2026)
+
+Arcel : « Ma demande » n'est pas un appel à l'action, il faut quelque chose dans l'esprit de
+« Je décris ma situation ». La case mesure 130 px à 390 px de large, soit 113 px de texte une fois
+les marges retirées (texte 16 px gras, une ligne). Mesures : « Ma demande » 96 px, « Ma situation »
+93 px, « Mon besoin » 86 px, « Je décris » 69 px, « Décrire ma situation » **152 px — ne tient
+pas**. Retenu : **« Ma situation »** à l'écran, **« Je décris ma situation »** comme nom accessible
+(le mécanisme `barre_mobile.court` existait déjà). Contenu seulement, aucun code.
+
