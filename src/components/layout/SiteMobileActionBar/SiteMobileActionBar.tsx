@@ -14,12 +14,25 @@ export function SiteMobileActionBar() {
       ? { display: formatFrenchPhone(contact.telephone_principal), href: telHref }
       : null;
 
+  /*
+   * Nom accessible du bouton d'appel : « Appeler Youdom Care au 01 84 80 17 03 ». Le libellé
+   * affiché reste « Appeler » — la case fait 130 px — mais un lecteur d'écran, lui, annonce qui
+   * on appelle et à quel numéro, comme le fait déjà le lien d'appel de l'en-tête. Le jeton
+   * `{téléphone}` est remplacé ici, seul endroit qui connaisse le numéro mis en forme.
+   */
+  const texts = {
+    ...barre_mobile,
+    appeler: phone
+      ? barre_mobile.appeler.replace("{téléphone}", phone.display)
+      : barre_mobile.court.appeler,
+  };
+
   return (
     <MobileActionBar
       phone={phone}
       callbackHref={navigation.rappel_href}
       requestHref={navigation.demande_href}
-      texts={barre_mobile}
+      texts={texts}
     />
   );
 }

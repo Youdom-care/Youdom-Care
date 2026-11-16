@@ -1,7 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MobileActionBar } from "./MobileActionBar";
+
+/** Chemin courant : la barre se retire des pages qui portent déjà un formulaire. */
+const pathname = vi.hoisted(() => ({ value: "/" }));
+vi.mock("next/navigation", () => ({ usePathname: () => pathname.value }));
 
 const props = {
   phone: { display: "01 84 80 17 03", href: "tel:+33184801703" },
@@ -74,5 +78,30 @@ describe("MobileActionBar", () => {
     for (const link of screen.getAllByRole("link")) {
       expect(link.className).toContain("min-h-14");
     }
+  });
+
+  it("annonce qui l'on appelle et à quel numéro, sans allonger le libellé affiché", () => {
+    render(
+      <MobileActionBar
+        {...props}
+        texts={{ ...props.texts, appeler: "Appeler Youdom Care au 01 84 80 17 03" }}
+      />,
+    );
+    const lien = screen.getByRole("link", { name: "Appeler Youdom Care au 01 84 80 17 03" });
+    expect(lien).toHaveAttribute("href", "tel:+33184801703");
+    // L'écran, lui, ne porte que le libellé court : la case fait 130 px à 390 px de large.
+    expect(lien).toHaveTextContent(/^Appeler$/);
+  });
+
+  it("ne s'affiche pas sur les pages qui portent déjà un formulaire", () => {
+    for (const chemin of ["/etre-rappele/", "/demande/", "/demande/personne-agee/", "/contact/"]) {
+      pathname.value = chemin;
+      const { unmount } = render(<MobileActionBar {...props} />);
+      expect(screen.queryByRole("navigation", { name: "Actions rapides" })).toBeNull();
+      unmount();
+    }
+    pathname.value = "/";
+    render(<MobileActionBar {...props} />);
+    expect(screen.getByRole("navigation", { name: "Actions rapides" })).toBeInTheDocument();
   });
 });

@@ -255,7 +255,7 @@
   },
   "barre_mobile": {
     "nom": "Actions rapides",
-    "appeler": "Appeler",
+    "appeler": "Appeler Youdom Care au {téléphone}",
     "rappel": "Être rappelé(e)",
     "demande": "Je décris ma situation",
     "court": {

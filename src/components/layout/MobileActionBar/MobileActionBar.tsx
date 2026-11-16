@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -38,6 +39,18 @@ export interface MobileActionBarProps {
 
 const textEntry = new Set(["INPUT", "TEXTAREA", "SELECT"]);
 
+/*
+ * Pages où la barre ne s'affiche pas : celles qui portent déjà un formulaire. Le visiteur y est
+ * en train de répondre ; une barre qui propose les deux mêmes actions, en recouvrant le bas de
+ * l'écran, ne fait que gêner. Elle se retire déjà quand un champ prend le focus (voir plus bas) ;
+ * ici elle ne paraît pas du tout.
+ */
+const formPaths = ["/etre-rappele", "/demande", "/recrutement/postuler", "/contact"];
+
+function isFormPage(pathname: string | null): boolean {
+  return pathname !== null && formPaths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 function isTextEntry(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && textEntry.has(target.tagName);
 }
@@ -65,6 +78,7 @@ function accessibleName(full: string, short: string): string | undefined {
 
 export function MobileActionBar({ phone, callbackHref, requestHref, texts }: MobileActionBarProps) {
   const [fieldActive, setFieldActive] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onFocusIn = (event: FocusEvent) => setFieldActive(isTextEntry(event.target));
@@ -76,6 +90,8 @@ export function MobileActionBar({ phone, callbackHref, requestHref, texts }: Mob
       document.removeEventListener("focusout", onFocusOut);
     };
   }, []);
+
+  if (isFormPage(pathname)) return null;
 
   // `inert` retire la barre du focus et de l'arbre d'accessibilité tant qu'un champ est actif.
   return (
