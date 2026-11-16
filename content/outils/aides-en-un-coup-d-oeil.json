@@ -2,7 +2,7 @@
   "id": "aides-en-un-coup-d-oeil",
   "seo": {
     "titre": "Les aides à domicile en un coup d'œil : le mémo à imprimer",
-    "description": "Mémo gratuit à imprimer : APA, PCH, AEEH, crédit d'impôt, CESU préfinancé, aide après hospitalisation. Pour qui, combien, à qui s'adresser, montants datés."
+    "description": "Mémo gratuit à imprimer : APA, PCH, AEEH, crédit d'impôt, Cesu préfinancé, aide après hospitalisation. Pour qui, combien, à qui s'adresser, montants datés."
   },
   "ariane": "Les aides en un coup d'œil",
   "h1": "Les aides en un coup d'œil",
@@ -52,7 +52,7 @@
         {
           "type": "info",
           "libelle": "Pour qui",
-          "texte": "les personnes de 60 ans et plus en perte d'autonomie, qui vivent à domicile."
+          "texte": "les personnes de 60 ans et plus qui a besoin d'aide, qui vivent à domicile."
         },
         {
           "type": "info",
@@ -135,14 +135,14 @@
       ]
     },
     {
-      "h2": "CESU préfinancés",
+      "h2": "Cesu préfinancés",
       "aide": "cesu",
       "intro": "Règles publiées par service-public.gouv.fr, vérifiées le 6 février 2026.",
       "items": [
         {
           "type": "info",
           "libelle": "Pour qui",
-          "texte": "les salariés, agents et retraités dont l'employeur, le comité social ou la caisse propose des CESU préfinancés."
+          "texte": "les salariés, agents et retraités dont l'employeur, le comité social ou la caisse propose des Cesu préfinancés."
         },
         {
           "type": "info",

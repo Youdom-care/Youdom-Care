@@ -25,8 +25,8 @@
     {
       "h2": "Qui y a droit ?",
       "paragraphes": [
-        "Les personnes âgées d'au moins 60 ans, en perte d'autonomie, qui vivent à leur domicile, chez un proche, chez un accueillant familial ou en résidence autonomie, en France.",
-        "La perte d'autonomie est évaluée avec la grille AGGIR : l'APA concerne les GIR 1 à 4 (le GIR 1 correspond à la perte d'autonomie la plus forte)."
+        "Les personnes âgées d'au moins 60 ans, qui a besoin d'aide, qui vivent à leur domicile, chez un proche, chez un accueillant familial ou en résidence autonomie, en France.",
+        "le besoin d'aide est évalué avec la grille AGGIR : l'APA concerne les GIR 1 à 4 (le GIR 1 correspond au besoin d'aide le plus fort)."
       ]
     },
     {
@@ -91,7 +91,7 @@
       },
       {
         "titre": "Le département accuse réception sous 10 jours.",
-        "texte": "Une équipe évalue ensuite la perte d'autonomie à domicile."
+        "texte": "Une équipe évalue ensuite le besoin d'aide à domicile."
       },
       {
         "titre": "La décision arrive dans les 2 mois suivant le dossier complet.",

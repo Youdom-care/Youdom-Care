@@ -15,7 +15,7 @@
     {
       "id": "apa",
       "nom": "APA, l'allocation personnalisée d'autonomie",
-      "pour_qui": "Les personnes de 60 ans et plus en perte d'autonomie, qui vivent à domicile.",
+      "pour_qui": "Les personnes de 60 ans et plus qui a besoin d'aide, qui vivent à domicile.",
       "comment": "Demande auprès du conseil départemental, avec une évaluation à domicile.",
       "page": "/tarifs-et-aides/apa/",
       "source": {
@@ -47,8 +47,8 @@
     },
     {
       "id": "cesu",
-      "nom": "CESU préfinancés",
-      "pour_qui": "Les salariés, agents et retraités dont l'employeur, le comité social ou la caisse propose des CESU préfinancés.",
+      "nom": "Cesu préfinancés",
+      "pour_qui": "Les salariés, agents et retraités dont l'employeur, le comité social ou la caisse propose des Cesu préfinancés.",
       "comment": "Auprès de l'organisme qui les distribue ; ils règlent tout ou partie des prestations.",
       "page": "/tarifs-et-aides/cesu/",
       "source": {

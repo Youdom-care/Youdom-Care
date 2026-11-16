@@ -247,7 +247,7 @@
         "titre": "Nous vous présentons la bonne personne.",
         "icone": "deux-personnes",
         "texte": "Vous rencontrez l'intervenant avant de commencer.",
-        "texte_engagement": "Si le courant ne passe pas, nous changeons.",
+        "texte_engagement": "Si le courant ne passe pas, nous vous proposons quelqu'un d'autre.",
         "engagement": "E2"
       },
       {
@@ -275,7 +275,7 @@
         "APA",
         "PCH",
         "AEEH",
-        "CESU",
+        "Cesu",
         "aides après une hospitalisation",
         "crédit d'impôt de 50 %"
       ],

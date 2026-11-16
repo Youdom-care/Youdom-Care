@@ -112,7 +112,9 @@ describe("Accueil (blocs 1 à 8)", () => {
     const etapes = screen.getByRole("region", { name: "Comment ça commence" });
     const steps = within(etapes).getAllByRole("listitem");
     expect(steps).toHaveLength(4);
-    expect(steps[2]).toHaveTextContent("Si le courant ne passe pas, nous changeons.");
+    expect(steps[2]).toHaveTextContent(
+      "Si le courant ne passe pas, nous vous proposons quelqu'un d'autre.",
+    );
     // Icônes des nœuds du fil (accueil.json) : étapes, engagements, stades.
     expect(steps[0]?.querySelector('[data-icon="telephone"]')).not.toBeNull();
     expect(steps[2]?.querySelector('[data-icon="deux-personnes"]')).not.toBeNull();

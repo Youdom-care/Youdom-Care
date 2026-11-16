@@ -24,7 +24,9 @@ describe("Comment ça marche", () => {
     const etapes = screen.getByRole("region", { name: "Comment ça commence" });
     const steps = within(etapes).getAllByRole("listitem");
     expect(steps).toHaveLength(4);
-    expect(steps[2]).toHaveTextContent("Si le courant ne passe pas, nous changeons.");
+    expect(steps[2]).toHaveTextContent(
+      "Si le courant ne passe pas, nous vous proposons quelqu'un d'autre.",
+    );
 
     const suivi = screen.getByRole("region", { name: "Le suivi, concrètement" });
     expect(within(suivi).getAllByRole("listitem")).toHaveLength(3);

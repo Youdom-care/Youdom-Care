@@ -2,7 +2,7 @@
   "_lisezmoi": "Page « Tarifs et aides » (docs/03 §9, docs/07 §1). Les prix viennent exclusivement de content/tarifs.json : tant qu'il est vide, le tableau, les exemples et les frais sont masqués et la page ne montre que le devis gratuit et les aides. Les exemples mensuels sont calculés (src/lib/pricing) sur 52/12 semaines par mois.",
   "seo": {
     "titre": "Tarifs de l'aide à domicile et toutes les aides financières",
-    "description": "Prix TTC par prestation et par mode, exemples mensuels, devis gratuit, et les aides APA, PCH, AEEH, CESU, crédit d'impôt qui réduisent le reste à charge."
+    "description": "Prix TTC par prestation et par mode, exemples mensuels, devis gratuit, et les aides APA, PCH, AEEH, Cesu, crédit d'impôt qui réduisent le reste à charge."
   },
   "ariane": "Tarifs et aides",
   "h1": "Tarifs et aides : ce que vous paierez vraiment",
