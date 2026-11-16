@@ -166,6 +166,11 @@ export function localTitle(
   if (data.kind !== "departement" && data.kind !== "region" && cp) {
     return fill(texts.h1_code_postal, { lieu, cp });
   }
+  // Département : le numéro, que les visiteurs tapent (« aide à domicile 94 »).
+  if (data.kind === "departement") {
+    const code = data.departement ?? data.code;
+    if (code) return fill(texts.h1_departement, { lieu, code });
+  }
   return fill(texts.h1, { lieu });
 }
 

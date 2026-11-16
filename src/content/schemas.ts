@@ -623,6 +623,12 @@ export const interfaceSchema = z.strictObject({
     }),
     h1: text.includes("{lieu}"),
     h1_code_postal: text.includes("{lieu}").includes("{cp}"),
+    /*
+     * H1 des pages départementales (16/11/2026) : il porte le numéro du département. La Search
+     * Console montrait « aide à domicile 94 » en position 72 et « aide à domicile 93 » en 74,
+     * alors que le numéro ne figurait ni dans le titre ni dans le H1 de ces pages.
+     */
+    h1_departement: text.includes("{lieu}").includes("{code}"),
     /**
      * Quatre formulations de la puce d'évaluation, réparties par département : la même puce sur
      * les 131 pages locales se lisait comme un gabarit (audit des Hero du 13/10/2026, D-090).

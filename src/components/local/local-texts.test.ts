@@ -55,7 +55,7 @@ describe("local-texts", () => {
     ).toBe("à Javel");
   });
 
-  it("compose le H1 de docs/04 §4 : code postal pour une commune ou un arrondissement, pas pour un département", () => {
+  it("compose le H1 de docs/04 §4 : code postal pour une commune, numéro pour un département", () => {
     expect(
       localTitle(
         {
@@ -85,7 +85,7 @@ describe("local-texts", () => {
         { kind: "departement", nom: "Hauts-de-Seine", code: "92", departement: "92" },
         texts,
       ),
-    ).toBe("Aide à domicile dans les Hauts-de-Seine");
+    ).toBe("Aide à domicile dans les Hauts-de-Seine (92)");
     expect(localTitle({ kind: "commune", nom: "Sans-Code", code: "92000" }, texts)).toBe(
       "Aide à domicile à Sans-Code",
     );
