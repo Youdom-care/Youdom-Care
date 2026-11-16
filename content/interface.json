@@ -257,11 +257,11 @@
     "nom": "Actions rapides",
     "appeler": "Appeler",
     "rappel": "Être rappelé(e)",
-    "demande": "Ma demande",
+    "demande": "Je décris ma situation",
     "court": {
       "appeler": "Appeler",
       "rappel": "Rappel",
-      "demande": "Ma demande"
+      "demande": "Ma situation"
     }
   },
   "rail_conversion": {

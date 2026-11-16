@@ -6,9 +6,11 @@ import { cn } from "@/lib/cn";
 
 /*
  * Barre d'action mobile (docs/02 §7, docs/design/CONCEPT.md §7) : fixe en bas, trois voies de
- * contact toujours visibles (Appeler · Être rappelé(e) · Ma demande). Les libellés affichés sont les
- * libellés courts de `barre_mobile.court` (« Appeler · Rappel · Ma demande »), sur une ligne à
- * 375 px (texte 15 px, icônes 22 px) ; le libellé complet reste le nom accessible (`aria-label`).
+ * contact toujours visibles (Appeler · Être rappelé(e) · Je décris ma situation). Les libellés
+ * affichés sont les libellés courts de `barre_mobile.court` (« Appeler · Rappel · Ma situation »),
+ * sur une ligne à 375 px (texte 15 px, icônes 22 px) ; le libellé complet reste le nom accessible
+ * (`aria-label`). La case mesure 130 px à 390 px de large, soit 113 px de texte : « Ma situation »
+ * y tient (93 px), « Décrire ma situation » non (152 px, mesuré le 12/11/2026).
  * Chaque cible fait 56 px de haut, la barre ajoute `safe-area-inset-bottom`. L'élément du milieu
  * est le seul framboise. Elle se retire dès qu'un champ de saisie a le focus pour ne jamais le
  * masquer. Cachée à partir de 64 rem (le rail de conversion prend le relais sur ordinateur).
