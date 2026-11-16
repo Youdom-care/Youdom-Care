@@ -83,7 +83,7 @@ describe("LexiqueTemplate", () => {
     expect(within(official).queryByRole("link")).toBeNull();
     expect(official.querySelector('a[href^="http"]')).toBeNull();
     expect(official).toHaveTextContent(term.lien_officiel.libelle);
-    expect(official).toHaveTextContent("vérifiée le 1 juin 2026");
+    expect(official).toHaveTextContent("vérifiée le 1er juin 2026");
     expect(official).toHaveTextContent("consultée le 27 septembre 2026");
 
     const linked = screen.getByRole("navigation", { name: "Sur ce site" });

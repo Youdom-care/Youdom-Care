@@ -38,7 +38,7 @@ describe("SourcesList", () => {
     const pills = Array.from(container.querySelectorAll(".bg-teal-50"));
     expect(pills.map((pill) => pill.textContent)).toEqual(["service-public.gouv.fr", "urssaf.fr"]);
     expect(pills[0]).toHaveClass("text-teal-800");
-    const dates = screen.getByText(/vérifiée le 1 juin 2026 · consultée le 20 septembre 2026/);
+    const dates = screen.getByText(/vérifiée le 1er juin 2026 · consultée le 20 septembre 2026/);
     expect(dates).toHaveClass("tabular-figures");
     expect(screen.getByText(/^consultée le 20 septembre 2026$/)).toBeInTheDocument();
     expect(container.querySelector(".sources-review")).toBeNull();
@@ -51,7 +51,7 @@ describe("SourcesList", () => {
         sources={sources}
         review={{
           author: "Par la loop, rédaction",
-          reviewer: "Relu par A. B., infirmière, le 1 juin 2026",
+          reviewer: "Relu par A. B., infirmière, le 1er juin 2026",
           updated: "Mise à jour le 20 septembre 2026",
         }}
       />,
@@ -79,5 +79,14 @@ describe("SourcesList", () => {
       "text-warning",
     );
     expect(screen.queryByText(/Relu par/)).toBeNull();
+  });
+});
+
+describe("formatFrenchDate", () => {
+  it("écrit « 1er » pour le premier du mois, et des chiffres pour les autres", () => {
+    expect(formatFrenchDate("2026-06-01")).toBe("1er juin 2026");
+    expect(formatFrenchDate("2026-07-01")).toBe("1er juillet 2026");
+    expect(formatFrenchDate("2026-06-02")).toBe("2 juin 2026");
+    expect(formatFrenchDate("2026-01-21")).toBe("21 janvier 2026");
   });
 });

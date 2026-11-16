@@ -12,7 +12,7 @@
   "etat": {
     "h2": "État de conformité",
     "statut": "non_conforme",
-    "texte": "Le site {url} est non conforme avec le référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1 : aucun audit complet des 106 critères n'a encore été réalisé. Un audit interne partiel a été mené le {date}, d'abord sur onze pages représentatives, puis étendu le même jour à tous les gabarits du site (quarante-cinq pages, sur mobile et sur ordinateur) ; ses résultats sont publiés ci-dessous. L'audit complet, par un tiers, est prévu avant l'ouverture du site au public.",
+    "texte": "Le site {url} est non conforme avec le référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1 : aucun audit complet des 106 critères n'a encore été réalisé. Un audit interne partiel a été mené le {date}, d'abord sur onze pages représentatives, puis étendu le même jour à tous les gabarits du site (quarante-cinq pages, sur mobile et sur ordinateur) ; ses résultats sont publiés ci-dessous. L'audit complet, par un organisme extérieur, n'a pas encore été réalisé ; sa date sera publiée ici dès qu'elle sera fixée.",
     "criteres_testes": 60,
     "criteres_conformes": 50,
     "criteres_non_conformes": 2,

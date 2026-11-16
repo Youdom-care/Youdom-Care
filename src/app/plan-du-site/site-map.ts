@@ -70,6 +70,7 @@ export const siteMapGroupOrder: readonly SiteMapGroupId[] = [
   "services",
   "aidants",
   "formulaires",
+  "contact",
   "territoires",
   "entreprise",
   "magazine",
@@ -84,6 +85,7 @@ const lookupOrder: readonly SiteMapGroupId[] = [
   "legal",
   "outils",
   "formulaires",
+  "contact",
   "pour_qui",
   "services",
   "aidants",
@@ -244,6 +246,13 @@ function groupBuilders(): Record<SiteMapGroupId, () => Promise<SiteMapEntry[]>> 
             { href: "/demande/professionnel/", label: specialForms.professionnel.ariane },
           ],
         },
+      ];
+    },
+
+    // Nous contacter : le rappel et le contact, qui ne sont pas des demandes détaillées.
+    contact: async () => {
+      const specialForms = getSpecialForms();
+      return [
         { href: navigation.rappel_href, label: getCallbackPage().ariane },
         { href: navigation.contact_href, label: specialForms.contact.ariane },
       ];
@@ -325,17 +334,24 @@ function groupBuilders(): Record<SiteMapGroupId, () => Promise<SiteMapEntry[]>> 
         {
           href: MAGAZINE_PATH,
           label: magazinePage.ariane,
-          children: articleRubriques.map((rubrique) => {
-            const children = articlesOfRubrique(articles, rubrique).map((article) => ({
-              href: article.chemin,
-              label: article.meta.titre,
-            }));
-            return {
-              href: rubriquePath(rubrique),
-              label: rubriqueLabels[rubrique],
-              ...(children.length > 0 ? { children } : {}),
-            };
-          }),
+          children: articleRubriques
+            .map((rubrique) => {
+              const children = articlesOfRubrique(articles, rubrique).map((article) => ({
+                href: article.chemin,
+                label: article.meta.titre,
+              }));
+              return {
+                href: rubriquePath(rubrique),
+                label: rubriqueLabels[rubrique],
+                ...(children.length > 0 ? { children } : {}),
+              };
+            })
+            /*
+             * Une rubrique sans article n'est pas listée (16/11/2026) : « Dans les coulisses »
+             * figurait au plan du site, seule, et menait à une page de liste vide. Elle
+             * réapparaîtra d'elle-même dès qu'un article y sera publié.
+             */
+            .filter((rubrique) => rubrique.children !== undefined),
         },
         // Lexique du Fil (docs/06 §6, P7.2) : l'index seulement, les termes sont sur la page même.
         { href: "/lexique/", label: getLexiquePage().ariane },

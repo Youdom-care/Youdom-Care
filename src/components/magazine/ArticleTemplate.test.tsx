@@ -150,7 +150,7 @@ describe("ArticleTemplate", () => {
     const { container } = render(<ArticleTemplate data={dataFor(troisieme, pool)} />);
     const trust = container.querySelector("[data-confiance]");
     expect(trust).toHaveTextContent(
-      "Relu par Relectrice Fictive, fonction fictive, le 1 septembre 2026",
+      "Relu par Relectrice Fictive, fonction fictive, le 1er septembre 2026",
     );
     expect(trust).not.toHaveTextContent("Relecture professionnelle à venir");
     expect(screen.queryByText(/attend sa relecture/)).toBeNull();

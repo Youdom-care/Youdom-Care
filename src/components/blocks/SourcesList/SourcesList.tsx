@@ -34,7 +34,13 @@ export interface SourcesReview {
 const frenchDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
 
 export function formatFrenchDate(iso: string): string {
-  return frenchDate.format(new Date(`${iso}T12:00:00`));
+  const rendu = frenchDate.format(new Date(`${iso}T12:00:00`));
+  /*
+   * Le premier jour du mois s'écrit « 1er » en français, et `Intl` rend « 1 ». On lisait donc
+   * « vérifiée le 1 juin 2026 » sous les sources, et « le 1 juillet 2026 » sur les pages d'aides
+   * (relevé le 16/11/2026). Seul le 1 est concerné : les autres quantièmes s'écrivent en chiffres.
+   */
+  return rendu.replace(/^1 /, "1er ");
 }
 
 /** Domaine lisible d'une source : « service-public.gouv.fr » (sans « www. »). */

@@ -59,7 +59,7 @@ describe("Pages par aide", () => {
     // 27/09/2026 : les sources officielles sont nommées et datées, sans lien sortant.
     expect(sources.querySelector('a[href^="https://www.service-public"]')).toBeNull();
     expect(within(sources).getAllByText(/service-public\.gouv\.fr/).length).toBeGreaterThan(0);
-    expect(within(sources).getByText(/vérifiée le 1 juin 2026/)).toBeInTheDocument();
+    expect(within(sources).getByText(/vérifiée le 1er juin 2026/)).toBeInTheDocument();
     expect(within(sources).getByRole("link", { name: "Toutes les aides" })).toBeInTheDocument();
   });
 

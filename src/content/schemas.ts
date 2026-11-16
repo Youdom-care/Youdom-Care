@@ -1495,6 +1495,9 @@ export const siteMapPageSchema = z.strictObject({
     services: text,
     aidants: text,
     formulaires: text,
+    /* Séparé des formulaires le 16/11/2026 : « Être rappelé(e) » et « Contact » ne sont pas des
+       demandes détaillées, et les ranger ensemble brouillait les deux. */
+    contact: text,
     territoires: text,
     entreprise: text,
     magazine: text,
