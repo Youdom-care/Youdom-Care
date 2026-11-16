@@ -9,7 +9,17 @@ import path from "node:path";
  */
 
 export const LOGO_DIR = "/images/marque/";
-export const logoCandidates = ["logo.svg", "logo.png"] as const;
+/*
+ * 16/11/2026 : le logo existe depuis le début sous le nom « logo-youdom-care.png », que cette
+ * liste ne contenait pas. `Organization.logo` était donc omis de toutes les pages, alors que le
+ * fichier était là — c'est ce logo que Google affiche à côté du nom du site.
+ */
+export const logoCandidates = [
+  "logo-youdom-care.svg",
+  "logo-youdom-care.png",
+  "logo.svg",
+  "logo.png",
+] as const;
 
 /** Chemin web du premier logo trouvé (« /images/marque/logo.svg »), ou null. */
 export function findLogo(dir: string = path.join(process.cwd(), "public", "images", "marque")) {

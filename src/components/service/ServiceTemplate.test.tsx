@@ -66,6 +66,7 @@ function data(overrides: Partial<ServiceTemplateData> = {}): ServiceTemplateData
     specialForms: getSpecialForms(),
     budget: null,
     linkedTitles: { "/exemple/": "Pilier fictif", "/exemple/soeur-un/": "Sœur une" },
+    crumbs: [{ label: "Pilier fictif", href: "/exemple/" }, { label: "Page fictive" }],
     linkedIcons: { "/exemple/": "public-neuro", "/exemple/soeur-un/": "memoire" },
     sousPages: [],
     caregiverQuestion: null,

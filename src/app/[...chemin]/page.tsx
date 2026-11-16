@@ -69,6 +69,38 @@ export async function buildServiceData(chemin: string): Promise<ServiceTemplateD
   const pricing = getPricing();
   const all = await listServicePages();
   const linkedTitles = Object.fromEntries(all.map((p) => [p.meta.chemin, p.meta.h1]));
+  /*
+   * Fil d'Ariane (16/11/2026) : il reprenait le H1 de chaque page, et un H1 n'est pas un nom de
+   * rubrique. On lisait « Accueil › Vivre chez soi avec une maladie neurodégénérative › Maladie
+   * d'Alzheimer : garder ses repères, et sa maison », ou pire, sur les pages enfants, « Accueil ›
+   * Vous ne devriez pas avoir à tout réexpliquer chaque semaine ». Le fil nomme désormais la
+   * rubrique — « Accueil › Maladies neurodégénératives › Alzheimer » — avec, dans l'ordre : le
+   * libellé court de la page, celui du menu, et le H1 en dernier recours. Les pages services
+   * reçoivent en plus le palier « Nos services », qui leur manquait.
+   */
+  const libelleCourt = (meta: (typeof all)[number]["meta"]) =>
+    meta.type === "pilier"
+      ? texts.service.publics[meta.public]
+      : (meta.libelle_court ??
+        navigation.principale
+          .flatMap((item) => item.enfants ?? [])
+          .find((child) => child.href === meta.chemin)?.libelle ??
+        meta.h1);
+  const parent = page.meta.pilier ? all.find((p) => p.meta.chemin === page.meta.pilier) : null;
+  const crumbs = [
+    ...(parent ? [{ label: libelleCourt(parent.meta), href: parent.meta.chemin }] : []),
+    ...(!parent && page.meta.chemin.startsWith("/services/")
+      ? [
+          {
+            label:
+              navigation.principale.find((item) => item.id === "services")?.libelle ??
+              texts.service.publics.transverse,
+            href: "/services/",
+          },
+        ]
+      : []),
+    { label: libelleCourt(page.meta) },
+  ];
   const linkedIcons = Object.fromEntries(all.map((p) => [p.meta.chemin, p.meta.icone]));
   // Sous-pages d'un pilier (liens-icônes sous le hero) : par `ordre`, puis par chemin.
   const sousPages = all
@@ -104,6 +136,7 @@ export async function buildServiceData(chemin: string): Promise<ServiceTemplateD
     specialForms: getSpecialForms(),
     budget: budgetBasis(pricing.prestations, pricing.credit_impot_taux),
     linkedTitles,
+    crumbs,
     linkedIcons,
     sousPages,
     caregiverQuestion: firstQuestion

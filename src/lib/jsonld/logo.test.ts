@@ -15,9 +15,14 @@ describe("jsonld/findLogo", () => {
     await rm(dir, { recursive: true, force: true });
   });
 
-  it("renvoie null tant qu'aucun fichier de logo n'existe (Q-CONTENU-6)", () => {
+  it("renvoie null quand le dossier ne contient aucun logo (Q-CONTENU-6)", () => {
     expect(findLogo(dir)).toBeNull();
-    expect(findLogo()).toBeNull();
+  });
+
+  it("trouve le logo réel du dépôt, sous son nom de fichier", () => {
+    // 16/11/2026 : « logo-youdom-care.png » existait sans être reconnu, et Organization.logo
+    // était omis de tout le site. Ce test interdit que ça recommence.
+    expect(findLogo()).toBe("/images/marque/logo-youdom-care.png");
   });
 
   it("renvoie le chemin web du premier logo trouvé, le SVG d'abord", async () => {

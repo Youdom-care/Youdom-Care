@@ -112,6 +112,8 @@ export interface ServiceTemplateData {
   budget: BudgetBasis | null;
   /** Titres des pages liées (pilier, sœurs), par chemin. */
   linkedTitles: Record<string, string>;
+  /** Fil d'Ariane, libellés courts calculés par la route (16/11/2026). */
+  crumbs: { label: string; href?: string }[];
   /** Icônes des pages liées (pilier, sœurs), par chemin ; registre `Icon`. */
   linkedIcons: Record<string, string | undefined>;
   /** Sous-pages du pilier, dans l'ordre d'affichage (liens-icônes sous le hero). */
@@ -182,6 +184,7 @@ export function ServiceTemplate({ data }: { data: ServiceTemplateData }) {
     specialForms,
     budget,
     linkedTitles,
+    crumbs,
     linkedIcons,
     sousPages,
     caregiverQuestion,
@@ -195,12 +198,7 @@ export function ServiceTemplate({ data }: { data: ServiceTemplateData }) {
   const relevantAids = page.aides
     .map((id) => aids.find((aid) => aid.id === id))
     .filter((aid): aid is NonNullable<typeof aid> => aid !== undefined);
-  const crumbs = [
-    ...(page.pilier
-      ? [{ label: linkedTitles[page.pilier] ?? t.publics[page.public], href: page.pilier }]
-      : []),
-    { label: page.h1 },
-  ];
+
   const formTexts = {
     ...texts.formulaires,
     recherche: texts.recherche_commune,

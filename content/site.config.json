@@ -144,7 +144,9 @@
     "facebook": null,
     "instagram": null,
     "linkedin": null,
-    "youtube": null
+    "youtube": null,
+    "google_paris": null,
+    "google_puteaux": null
   },
   "a_confirmer": [
     "contact.telephone_principal",

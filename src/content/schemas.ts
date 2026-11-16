@@ -129,6 +129,13 @@ export const siteConfigSchema = z.strictObject({
     instagram: z.url().nullable(),
     linkedin: z.url().nullable(),
     youtube: z.url().nullable(),
+    /*
+     * Fiches Google Business Profile des deux agences (16/11/2026) : elles alimentent le `sameAs`
+     * d'`Organization`, qui est le lien entre le site et la fiche aux yeux de Google. À renseigner
+     * dès que les fiches existent (docs/google-business-profile.md). Nulles, elles n'émettent rien.
+     */
+    google_paris: z.url().nullable(),
+    google_puteaux: z.url().nullable(),
   }),
   /*
    * Couverture géographique, confirmée par Arcel le 27/09/2026 : les auxiliaires de vie
