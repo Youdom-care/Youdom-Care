@@ -27,7 +27,7 @@
     "paragraphes": [
       "Nous ne recueillons que ce qui sert à vous répondre. Les questions sur la santé sont facultatives et posées simplement. Nous vous demandons de ne pas détailler un état de santé dans les champs libres.",
       "Ce site ne conserve aucune donnée. Ce que vous envoyez part par e-mail vers l'équipe concernée ; le site n'en garde pas de copie. Aucune information personnelle n'apparaît dans les adresses des pages, les objets d'e-mail ni les journaux techniques.",
-      "Nous ne vendons ni ne louons vos données. Si vous acceptez les cookies publicitaires, nous utilisons votre adresse e-mail et votre numéro de téléphone, chiffrés, pour savoir si une annonce Google a conduit à votre demande : rien de plus."
+      "Nous ne vendons ni ne louons vos données. Si vous acceptez les cookies publicitaires, nous utilisons votre adresse e-mail et votre numéro de téléphone, chiffrés, pour savoir si une annonce Google a conduit à votre demande. La balise de Google peut relever de la même façon, et sous la même forme chiffrée, les coordonnées que vous saisissez dans le formulaire : prénom, nom, commune. Rien de ce que vous nous dites de votre situation ou de votre santé n'est transmis."
     ]
   },
   "finalites": {
@@ -100,7 +100,7 @@
       "le prestataire de messagerie qui achemine nos e-mails, comme tout courrier électronique ;",
       "l'hébergeur du site, Vercel Inc., société établie aux États-Unis, qui fait transiter techniquement votre demande vers notre messagerie sans en garder de copie ;",
       "si l'éditeur l'active, un outil de suivi des demandes où la demande est recopiée pour être traitée par l'équipe.",
-      "si vous avez accepté les cookies correspondants, Google Ireland Limited (Google Analytics et Google Ads) : le type de formulaire envoyé, votre adresse e-mail et votre numéro de téléphone sous une forme chiffrée (hachée), pour mesurer l'efficacité de nos annonces. Google peut transférer ces données aux États-Unis, dans le cadre de transfert de données UE–États-Unis."
+      "si vous avez accepté les cookies correspondants, Google Ireland Limited (Google Analytics et Google Ads) : le type de formulaire envoyé, ainsi que vos coordonnées sous une forme chiffrée (hachée) — adresse e-mail, numéro de téléphone, et le cas échéant prénom, nom et commune —, pour mesurer l'efficacité de nos annonces. Google peut transférer ces données aux États-Unis, dans le cadre de transfert de données UE–États-Unis."
     ],
     "fin": "Personne d'autre. Nous ne vendons rien à des annonceurs ni à des courtiers en données."
   },

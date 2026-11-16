@@ -1626,3 +1626,20 @@ Vérifié en contexte neuf : hit GA4 vers `region1.google-analytics.com` avec le
 `gcs=G100` sans consentement, `gcs=G111` après acceptation et au rechargement. L'erreur `eval()`
 aperçue au passage venait de React en développement, pas de Tag Manager.
 
+## 2026-11-16 — Le conteneur remis d'aplomb, et un texte rendu exact (D-108)
+
+Longue séance de lecture du conteneur publié, à chaque publication d'Arcel. Trois états fautifs ont
+été attrapés au passage, qu'aucune interface ne signalait : une conversion branchée sur **toutes
+les pages** (`gtm.js`), puis la même branchée sur **tous les clics** (`gtm.click`), et entre les
+deux, `demande_envoyee` qui avait perdu son déclencheur. État final vérifié : `demande_envoyee`
+et `rappel_demande` ont chacun leur conversion, avec des libellés distincts, et rien d'autre ne se
+déclenche. Le formulaire de rappel, action principale du site, remonte enfin.
+
+Je m'étais trompé en chemin en annonçant des libellés manquants : ils étaient compilés en gabarit,
+pas en texte simple, et ma lecture ne voyait que le texte simple.
+
+Reste le drapeau de collecte automatique des conversions optimisées, que le passage en méthode
+« Google Tag Manager » n'a pas fait retomber. On n'a pas insisté : la politique de confidentialité
+dit maintenant ce qui part réellement, et garde la seule promesse qui compte — aucune donnée de
+santé chez un annonceur.
+

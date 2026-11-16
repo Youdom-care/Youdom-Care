@@ -2477,3 +2477,25 @@ Analytics (`*.google-analytics.com`, `_ga`) : rien à y changer.
 Reste entier, et hors du code : `rappel_demande` n'a de déclencheur dans **aucun** des deux
 conteneurs. Le formulaire de rappel ne remonte toujours aucune conversion.
 
+## D-108 — Ce qui part chez Google est écrit tel qu'il est (16/11/2026)
+
+La lecture du conteneur publié a montré que la variable des conversions optimisées (`__awec`)
+porte `isAutoCollectPiiEnabledFlag: true` à côté de son mode manuel : la balise de Google peut
+donc relever d'elle-même, dans la page, des coordonnées en plus de l'e-mail et du téléphone que le
+site lui fournit. Les formulaires demandant aussi prénom, nom et commune, le « rien de plus » de la
+politique de confidentialité n'était plus exact.
+
+Le réglage a été cherché du côté de Google Ads (suivi avancé des conversions, méthode passée de
+« Balise Google » à « Google Tag Manager »), sans effet : après republication du conteneur, le
+drapeau reste à `true`. Plutôt que de poursuivre, c'est le **texte** qui est rendu exact :
+
+- `principes` : le « rien de plus » est retiré ; la phrase nomme les coordonnées que la balise peut
+  relever (prénom, nom, commune) et affirme ce qui, lui, est garanti par le code — **rien de la
+  situation ni de la santé n'est transmis** (`form_type` neutre, D-102, `conversions.ts`) ;
+- `destinataires` : la liste de ce qui part chez Google Ireland Limited inclut ces coordonnées,
+  toujours sous forme hachée et toujours sous condition d'acceptation des cookies publicitaires.
+
+Une promesse qu'on ne peut pas tenir ne se garde pas, même quand elle flatte. Celle qui compte pour
+ce site — aucune donnée de santé chez un annonceur — ne dépend d'aucun réglage Google : elle est
+dans le code, et elle est intacte.
+
