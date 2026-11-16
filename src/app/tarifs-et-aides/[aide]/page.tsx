@@ -13,6 +13,7 @@ import { Prose } from "@/components/ui/Prose/Prose";
 import { themeBlocks, ThemeLinksBlock } from "@/components/blocks/RelatedLinks/ThemeLinks";
 import { getAidPage, listAidPageIds } from "@/content/aid-pages";
 import { getInterfaceTexts, getNavigation, getPricingPage } from "@/content/loader";
+import { CreditImpotSimulator } from "@/components/blocks/CreditImpotSimulator/CreditImpotSimulator";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 /*
@@ -110,6 +111,17 @@ export default async function AidDetailPage({ params }: AidPageProps) {
                 </Prose>
               </section>
             ))}
+            {/*
+             * Simulateur (16/11/2026) : seulement sur le crédit d'impôt, seule aide dont le montant
+             * se calcule à partir d'une dépense que la personne connaît. Pour l'APA ou la PCH, le
+             * montant est décidé par le département ou la MDPH : un simulateur y laisserait croire
+             * à un droit acquis.
+             */}
+            {page.id === "credit-d-impot-et-avance-immediate" ? (
+              <div className="mt-10">
+                <CreditImpotSimulator verifieLe={page.maj} rappelHref={navigation.rappel_href} />
+              </div>
+            ) : null}
           </div>
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <Callout variant="retenir" title={page_aide.a_retenir}>
