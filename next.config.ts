@@ -120,6 +120,16 @@ const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/confidentialite", destination: "/politique-de-confidentialite/" },
   { source: "/mentions", destination: "/mentions-legales/" },
   { source: "/metiers", destination: "/recrutement/" },
+  /*
+   * Relevées dans la Search Console du 08/10 au 14/11/2026 : encore indexées, toutes en 404.
+   * `/metiers` ne couvre pas ses sous-chemins — une règle par adresse, pas de joker : un joker
+   * masquerait une vraie page portant ce préfixe si elle était créée un jour.
+   */
+  { source: "/metiers/garde-nuit", destination: "/services/garde-de-nuit/" },
+  { source: "/clients/join-us-content", destination: "/recrutement/" },
+  { source: "/commitment", destination: "/a-propos/nos-engagements/" },
+  /* Espace client de l'ancien site : il n'a pas d'équivalent, l'accueil est la page la plus utile. */
+  { source: "/login", destination: "/" },
   { source: "/recrutement/offres", destination: "/recrutement/" },
   { source: "/services-pour-personnes-agees", destination: "/personnes-agees/" },
   {
