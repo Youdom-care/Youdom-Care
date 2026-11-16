@@ -2448,3 +2448,32 @@ les marges retirées (texte 16 px gras, une ligne). Mesures : « Ma demande » 9
 pas**. Retenu : **« Ma situation »** à l'écran, **« Je décris ma situation »** comme nom accessible
 (le mécanisme `barre_mobile.court` existait déjà). Contenu seulement, aucun code.
 
+## D-107 — Deux conteneurs Tag Manager : Ads et mesure d'audience (16/11/2026)
+
+Arcel a fourni l'extrait d'un second conteneur, `GTM-MWR6DXSB`, et demandé de **garder les deux**.
+Inspection des deux conteneurs publiés avant toute modification :
+
+| | `GTM-N9KWNT5V` | `GTM-MWR6DXSB` |
+| --- | --- | --- |
+| Balises | balise Google Ads, 2 conversions, éditeur de liens | 1 balise Google (GA4) |
+| Identifiant | `AW-17265275892` | `G-0R7J57F4M0` |
+| `demande_envoyee` | déclencheur présent | absent |
+
+C'est donc la mesure d'audience qui manquait (D-105), mais dans un conteneur séparé. Remplacer
+l'un par l'autre aurait supprimé la seule conversion Ads qui fonctionne : les deux sont chargés.
+
+**L'extrait fourni par Google n'a pas été collé tel quel**, et c'est le cœur de cette décision : il
+charge `gtm.js` en `async` **avant** de définir `dataLayer` et `gtag`, donc avant tout
+`gtag('consent','default', …)` — précisément le défaut corrigé par D-105 ; il lui manque en outre
+le `dataLayer.push({'gtm.start': …})` du code officiel. Les deux conteneurs sont donc insérés par
+`gtmScript`, après l'état de consentement, avec **un seul** événement de démarrage : la file
+`dataLayer` est commune, chaque conteneur la lit, et un seul bandeau les commande tous les deux.
+
+Vérifié en contexte neuf : les deux conteneurs se chargent ; le hit GA4 part vers
+`region1.google-analytics.com/g/collect` avec `tid=G-0R7J57F4M0`, en `gcs=G100` sans consentement
+et en **`gcs=G111`** après acceptation, rechargement compris. CSP et page cookies couvraient déjà
+Analytics (`*.google-analytics.com`, `_ga`) : rien à y changer.
+
+Reste entier, et hors du code : `rappel_demande` n'a de déclencheur dans **aucun** des deux
+conteneurs. Le formulaire de rappel ne remonte toujours aucune conversion.
+

@@ -69,7 +69,11 @@ describe("consentement Google (D-102)", () => {
     const gtm = gtmScript();
     expect(gtm).toContain("event:'gtm.js'");
     expect(gtm).toContain("'gtm.start'");
+    // Deux conteneurs : les conversions Ads et la mesure d'audience (16/11/2026).
     expect(gtm).toContain('"GTM-N9KWNT5V"');
+    expect(gtm).toContain('"GTM-MWR6DXSB"');
+    // Un seul événement de démarrage, quel que soit le nombre de conteneurs.
+    expect(gtm.match(/gtm\.start/g)).toHaveLength(1);
     expect(googleAdsConfigScript()).toBe(
       "gtag('js',new Date());gtag('config',\"AW-17265275892\");",
     );

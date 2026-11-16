@@ -1611,3 +1611,18 @@ Au passage, « Ma demande » devient « Ma situation » dans la barre mobile, le
 « Je décris ma situation » restant le nom accessible : 93 px pour 113 px disponibles, là où
 « Décrire ma situation » en demandait 152.
 
+## 2026-11-16 — Le second conteneur, celui qui manquait (D-107)
+
+Arcel a collé l'extrait d'un conteneur `GTM-MWR6DXSB`. Inspection avant d'agir : il ne porte qu'une
+balise Google GA4, `G-0R7J57F4M0` — exactement la mesure d'audience absente relevée quatre jours
+plus tôt, mais dans un conteneur à part. Les deux sont donc chargés, pas échangés : échanger aurait
+emporté la seule conversion Ads qui fonctionne.
+
+L'extrait lui-même n'a pas été repris : il charge `gtm.js` avant de définir `dataLayer`, soit le
+défaut corrigé par D-105. Les deux conteneurs passent par le script ordonné, un seul `gtm.start`
+pour une file commune.
+
+Vérifié en contexte neuf : hit GA4 vers `region1.google-analytics.com` avec le bon identifiant,
+`gcs=G100` sans consentement, `gcs=G111` après acceptation et au rechargement. L'erreur `eval()`
+aperçue au passage venait de React en développement, pas de Tag Manager.
+

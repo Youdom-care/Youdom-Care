@@ -6,7 +6,8 @@ import { consentDefaultScript, googleAdsConfigScript, gtmScript } from "@/lib/co
  *  1. l'état de consentement par défaut — refusé dans l'EEE, au Royaume-Uni et en Suisse, accepté
  *     ailleurs — puis le choix déjà enregistré, puis le chargement de `gtag.js` ;
  *  2. la configuration du compte Google Ads ;
- *  3. le code officiel de GTM, qui pousse `gtm.start` / `gtm.js` (déclencheur « All Pages »).
+ *  3. le code officiel de GTM, qui pousse `gtm.start` / `gtm.js` (déclencheur « All Pages ») et
+ *     charge les **deux** conteneurs : les conversions Google Ads et la mesure d'audience GA4.
  * L'ordre compte : Consent Mode v2 exige que l'état par défaut précède toute balise Google.
  *
  * Les trois sont des scripts **en ligne**, et c'est voulu (12/11/2026). Le chargeur `gtag.js` était

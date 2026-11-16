@@ -12,6 +12,17 @@
 
 export const GTM_ID = "GTM-N9KWNT5V";
 
+/**
+ * Second conteneur, celui de la mesure d'audience (16/11/2026, demande d'Arcel : « je veux garder
+ * les deux »). Il ne porte qu'une balise Google GA4 (`G-0R7J57F4M0`) ; les conversions Google Ads
+ * restent dans `GTM_ID`. Les deux partagent la même file `dataLayer` et le même état de
+ * consentement : un seul bandeau les commande tous les deux.
+ */
+export const GTM_ANALYTICS_ID = "GTM-MWR6DXSB";
+
+/** Conteneurs chargés sur le site, dans cet ordre. */
+export const GTM_IDS = [GTM_ID, GTM_ANALYTICS_ID] as const;
+
 /** Compte Google Ads (balise Google gtag.js, demandée par Arcel le 03/11/2026). */
 export const GOOGLE_ADS_ID = "AW-17265275892";
 
@@ -208,12 +219,20 @@ export function consentDefaultScript(adsId: string = GOOGLE_ADS_ID): string {
   ].join("");
 }
 
-/** Code officiel de Google Tag Manager (balise `<head>`), identifiant compris. */
-export function gtmScript(id: string = GTM_ID): string {
+/**
+ * Code officiel de Google Tag Manager, étendu aux deux conteneurs (16/11/2026). L'événement de
+ * démarrage `gtm.js` n'est poussé **qu'une fois** : la file est commune, chaque conteneur la lit.
+ * Les deux balises sont insérées par ce script, donc après l'état de consentement par défaut —
+ * l'ordre que Consent Mode v2 exige, et que l'extrait fourni par Google ne garantit pas quand il
+ * est collé tel quel (la balise `async` y précède la définition de `dataLayer`).
+ */
+export function gtmScript(ids: readonly string[] = GTM_IDS): string {
   return (
-    "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});" +
-    "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';" +
-    "j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);" +
-    `})(window,document,'script','dataLayer',${JSON.stringify(id)});`
+    "(function(w,d,s,l,ids){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});" +
+    "var f=d.getElementsByTagName(s)[0],dl=l!='dataLayer'?'&l='+l:'';" +
+    "for(var n=0;n<ids.length;n++){var j=d.createElement(s);j.async=true;" +
+    "j.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(ids[n])+dl;" +
+    "f.parentNode.insertBefore(j,f);}" +
+    `})(window,document,'script','dataLayer',${JSON.stringify([...ids])});`
   );
 }
