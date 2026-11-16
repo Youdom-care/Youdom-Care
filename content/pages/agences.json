@@ -20,14 +20,14 @@
   "agences": {
     "paris-12": {
       "seo": {
-        "titre": "Agence Youdom Care Paris, rue de Lyon : aide à domicile",
-        "description": "L'agence Youdom Care de Paris, rue de Lyon dans le 12e : adresse, téléphone, arrondissements suivis et rappel gratuit par un conseiller pour votre aide."
+        "titre": "Notre agence d'aide à domicile à Paris 12e, rue de Lyon",
+        "description": "L'agence Youdom Care de Paris, 61 rue de Lyon : adresse, téléphone, arrondissements suivis et rappel gratuit par un conseiller pour votre aide à domicile."
       }
     },
     "puteaux": {
       "seo": {
-        "titre": "Agence Youdom Care de Puteaux : aide à domicile dans le 92",
-        "description": "L'agence Youdom Care des Hauts-de-Seine, quai de Dion-Bouton à Puteaux : adresse, téléphone, communes suivies et rappel gratuit pour votre aide."
+        "titre": "Agence d'aide à domicile à Puteaux (92), Hauts-de-Seine",
+        "description": "L'agence Youdom Care des Hauts-de-Seine, quai de Dion-Bouton à Puteaux : adresse, téléphone, communes suivies et rappel gratuit par un conseiller."
       }
     }
   }
