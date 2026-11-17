@@ -60,7 +60,19 @@ export default async function CookiesPage() {
             data-traceurs="0"
           />
         ) : (
-          <div className="mt-6 overflow-x-auto">
+          /*
+           * Zone qui défile horizontalement sous 48 rem : elle doit être atteignable au clavier,
+           * sinon son contenu est hors de portée de qui n'a pas de souris (axe
+           * `scrollable-region-focusable`, relevé le 17/11/2026 sur /cookies/ à 390 et 320 px).
+           * `tabIndex={0}` la rend focusable ; le `role="region"` et son nom disent ce qu'elle
+           * contient quand le focus y entre.
+           */
+          <div
+            className="mt-6 overflow-x-auto"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="traceurs"
+          >
             <table
               className="w-full border-collapse text-left text-small"
               data-traceurs={page.traceurs.liste.length}

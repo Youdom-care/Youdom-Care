@@ -29,7 +29,7 @@ test.describe("Fumée", () => {
     );
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "Aide à domicile spécialisée à Paris et en Île-de-France",
+      "Youdom Care : aide à domicile à Paris et en Île-de-France",
     );
   });
 

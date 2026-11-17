@@ -293,6 +293,12 @@ test.describe("Corrections de l'audit P8.4 reprises en phase 9", () => {
     );
     await page.goto("/etre-rappele/?commune=92062");
     const form = page.getByRole("form");
+    /*
+     * Depuis D-103 (04/11/2026), le rappel s'ouvre par « Vous êtes ». Sans réponse, l'envoi est
+     * refusé avant toute requête : ce test attendait une réponse 503 qui ne partait jamais. Il
+     * échouait déjà sur `main` pour cette raison.
+     */
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await form.getByLabel("Votre prénom").fill("Test");
     await form.getByLabel("Votre nom").fill("Essai");
     await form.getByLabel("Votre téléphone").fill("06 00 00 00 00");

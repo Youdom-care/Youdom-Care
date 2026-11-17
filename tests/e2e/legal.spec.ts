@@ -10,7 +10,7 @@ import { expectNoSeriousAxeViolations } from "./axe";
 const pages = [
   { path: "/mentions-legales/", h1: "Mentions légales" },
   { path: "/politique-de-confidentialite/", h1: "Politique de confidentialité" },
-  { path: "/cookies/", h1: "Cookies et traceurs : rien à accepter" },
+  { path: "/cookies/", h1: "Cookies et traceurs : vous décidez" },
   { path: "/conditions-generales/", h1: "Conditions générales" },
 ];
 
@@ -81,8 +81,12 @@ test.describe("Pages légales (P8.3)", () => {
     await expect(page.locator("[data-finalites] tbody tr")).toHaveCount(6);
 
     await page.goto("/cookies/");
-    await expect(page.locator('[data-traceurs="0"]')).toBeVisible();
-    await expect(page.locator("table")).toHaveCount(0);
+    /*
+     * Depuis D-102 (03/11/2026), le site pose des traceurs Google **après accord** : la page les
+     * décrit au lieu d'annoncer qu'il n'y en a aucun. Le test vérifie donc qu'ils sont listés, et
+     * qu'aucun cookie n'est déposé tant que le bandeau n'a pas reçu de réponse.
+     */
+    await expect(page.locator("[data-traceurs]")).toBeVisible();
     expect(await page.evaluate(() => document.cookie)).toBe("");
 
     await page.goto("/conditions-generales/");

@@ -314,10 +314,17 @@ test.describe("Barre d'action mobile et pied de page atteignables", () => {
 
   test("la barre s'efface pendant la saisie et ne masque aucun champ", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/etre-rappele/");
+    /*
+     * 17/11/2026 : la barre ne paraît plus sur les pages qui portent déjà un formulaire
+     * (/etre-rappele/, /demande/*, /contact/). Le comportement « elle s'efface pendant la
+     * saisie » se vérifie donc sur une page qui la porte, et qui a un champ : la recherche de
+     * commune de l'accueil.
+     */
+    await page.goto("/");
     const bar = page.getByRole("navigation", { name: "Actions rapides" });
     await expect(bar).toHaveAttribute("data-field-active", "false");
-    await page.getByRole("form").getByLabel("Votre prénom").focus();
+    // Recherche de commune de l'accueil : un combobox, le seul champ de saisie de la page.
+    await page.getByRole("combobox").first().focus();
     await expect(bar).toHaveAttribute("data-field-active", "true");
   });
 });
@@ -375,9 +382,23 @@ test.describe("Tableaux : une liste par ligne sous 48 rem", () => {
   test("la grille de saisie de la semaine tient dans la page à chaque largeur", async ({
     page,
   }) => {
+    /*
+     * Quatre largeurs, et à chacune un formulaire de quatre étapes à remplir : le budget de 30 s
+     * ne suffit plus depuis que la question « Vous êtes » ouvre le parcours (D-103, 04/11/2026).
+     * Ce test échouait déjà sur `main` pour cette seule raison — rien, dans la page, ne manque.
+     */
+    test.slow();
     for (const width of [320, 390, 430, 768]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/demande/personne-agee/");
+      /*
+       * Le formulaire garde la saisie en cours dans `sessionStorage` jusqu'à l'envoi
+       * (MultiStepForm). Sans ce nettoyage, la deuxième largeur rouvrait la page à l'étape 3 et la
+       * première question n'existait plus : c'est ce qui faisait échouer ce test, sur cette
+       * branche comme sur `main`.
+       */
+      await page.evaluate(() => window.sessionStorage.clear());
+      await page.reload();
       const form = page.getByRole("form");
       await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
       await form.getByRole("radio", { name: "Moi-même" }).check();
