@@ -4,7 +4,7 @@ import communes from "../../data/idf-communes.json";
 import { expectNoSeriousAxeViolations } from "./axe";
 
 test.describe("Accueil (P2.1)", () => {
-  test("blocs 1 à 4 : textes de docs/01, six situations, engagements, neuro, axe", async ({
+  test("blocs 1 à 4 : textes de docs/01, sept situations, engagements, neuro, axe", async ({
     page,
     isMobile,
   }) => {
@@ -23,8 +23,8 @@ test.describe("Accueil (P2.1)", () => {
     }
 
     const situations = page.getByRole("region", { name: "Que vivez-vous en ce moment ?" });
-    await expect(situations.locator(".situation-card")).toHaveCount(6);
-    await expect(situations.getByRole("link")).toHaveCount(6);
+    await expect(situations.locator(".situation-card")).toHaveCount(7);
+    await expect(situations.getByRole("link")).toHaveCount(7);
 
     const engagements = page.getByRole("region", { name: "Ce qui change avec Youdom Care" });
     await expect(engagements.locator("li[data-engagement]")).toHaveCount(4);
@@ -140,7 +140,7 @@ test.describe("Accueil (P4b.3 parcours « Pour qui cherchez-vous de l'aide ? »)
     // Aucune révélation n'est armée : rien n'est caché, même sous le pli.
     await expect(page.locator(".m-reveal[data-reveal]")).toHaveCount(0);
     const cards = page.locator(".situation-card");
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(7);
     for (const card of await cards.all()) {
       await expect(card).toHaveCSS("opacity", "1");
     }
@@ -164,7 +164,7 @@ test.describe("Accueil (P4b.3 sans JavaScript)", () => {
     await expect(links.first()).toHaveAttribute("href", /^\/personnes-agees\/?$/);
     await expect(links.last()).toHaveAttribute("href", /^\/etre-rappele\/\?motif=inconnu$/);
     const situations = page.getByRole("region", { name: "Que vivez-vous en ce moment ?" });
-    await expect(situations.locator(".situation-card")).toHaveCount(6);
+    await expect(situations.locator(".situation-card")).toHaveCount(7);
     await expect(situations.locator(".situation-card").first()).toBeVisible();
     await expect(situations.locator("[data-panel]")).toHaveCount(5);
     await expect(situations.locator("[data-panel]").first()).toBeHidden();

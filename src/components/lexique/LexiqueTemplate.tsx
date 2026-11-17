@@ -111,6 +111,20 @@ export function LexiqueTemplate({ data }: { data: LexiqueTemplateData }) {
           <div className="max-w-3xl">
             <Prose data-explication>
               <Body />
+              {/*
+               * Renvoi vers la page de référence de l'aide (17/11/2026) : une cible de 48 px de
+               * haut, et non un lien en ligne de 22 px — le contrat mobile exige 44 px.
+               */}
+              {term.renvoi ? (
+                <p className="m-0 mt-5">
+                  <Link
+                    href={term.renvoi.href}
+                    className="inline-flex min-h-12 items-center font-bold"
+                  >
+                    {term.renvoi.libelle}
+                  </Link>
+                </p>
+              ) : null}
             </Prose>
 
             <section aria-labelledby="pour-qui" className="mt-10">

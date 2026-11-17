@@ -62,8 +62,20 @@ export default async function AgencyRoute({ params }: AgencyRouteProps) {
   const { slug } = await params;
   const data = await buildAgencyData(slug);
   if (!data) notFound();
-  const jsonLd = localBusiness(data.agency, getSiteConfig(), {
+  const config = getSiteConfig();
+  /*
+   * Fiche Google de cette agence (17/11/2026) : « google_paris » pour l'agence paris-12,
+   * « google_puteaux » pour celle de Puteaux. Une agence sans fiche n'émet pas de `sameAs`.
+   */
+  const ficheGoogle =
+    data.agency.id === "paris-12"
+      ? config.reseaux_sociaux.google_paris
+      : data.agency.id === "puteaux"
+        ? config.reseaux_sociaux.google_puteaux
+        : null;
+  const jsonLd = localBusiness(data.agency, config, {
     geo: agencyCoordinates(data.agency.id),
+    sameAs: ficheGoogle,
   });
   return (
     <>

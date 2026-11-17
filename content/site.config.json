@@ -11,22 +11,22 @@
     "telephone_principal": "01 84 80 17 03",
     "telephone_mobile": "06 67 22 45 07",
     "email": "contact@youdom-care.com",
-    "horaires_accueil_telephonique": null,
+    "horaires_accueil_telephonique": "7 h 30 – 19 h 30",
     "astreinte_24_7": null,
     "delai_rappel": null
   },
   "legal": {
-    "raison_sociale": null,
-    "forme_juridique": null,
+    "raison_sociale": "Youdom-Services",
+    "forme_juridique": "SAS (société par actions simplifiée)",
     "capital": null,
-    "siege_social": null,
+    "siege_social": "61 rue de Lyon, 75012 Paris",
     "rcs": null,
     "siret": "918 366 600 00016",
     "code_ape": "8810A",
     "tva_intracommunautaire": null,
     "numero_sap": "SAP918366600",
     "autorisations": [],
-    "directeur_publication": null,
+    "directeur_publication": "Arcel Pepemssie",
     "mediateur_consommation": null,
     "hebergeur": {
       "nom": "Vercel Inc.",
@@ -92,7 +92,7 @@
       "code_insee": "75112",
       "departement": "75",
       "telephone": null,
-      "horaires": null,
+      "horaires": "7 h 30 – 19 h 30",
       "coordonnees": null
     },
     {
@@ -104,7 +104,7 @@
       "code_insee": "92062",
       "departement": "92",
       "telephone": null,
-      "horaires": null,
+      "horaires": "7 h 30 – 19 h 30",
       "coordonnees": null
     }
   ],
@@ -145,8 +145,9 @@
     "instagram": null,
     "linkedin": null,
     "youtube": null,
-    "google_paris": null,
-    "google_puteaux": null
+    "google_marque": "https://share.google/PNYZakH4j2BPyvc5Q",
+    "google_paris": "https://share.google/z7YMTtMZetWhWOvN4",
+    "google_puteaux": "https://share.google/f4Pt5yHwtZwvpP6PA"
   },
   "a_confirmer": [
     "contact.telephone_principal",

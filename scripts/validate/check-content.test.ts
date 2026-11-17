@@ -15,7 +15,8 @@ describe("check-content", () => {
     const { errors } = await runContentCheck({ rootDir, prod: true });
     const joined = errors.join("\n");
     expect(joined).toContain("tarifs.json : aucune prestation");
-    expect(joined).toContain("legal.raison_sociale");
+    // Renseignée le 17/11/2026 ; le RCS, lui, manque toujours.
+    expect(joined).toContain("legal.rcs");
     expect(joined).toContain("a_confirmer");
     // E1 et E3 sont validés depuis le 28/10/2026 ; E4 attend encore la réponse d'Arcel.
     expect(joined).toContain("E4 a un texte mais valide vaut false");

@@ -37,15 +37,17 @@ describe("Pages légales (P8.3)", () => {
     expect(within(editeur).getByText("Youdom Care")).toBeInTheDocument();
     expect(within(editeur).getByText("918 366 600 00016")).toBeInTheDocument();
     expect(within(editeur).getByText("8810A")).toBeInTheDocument();
+    // Renseignés le 17/11/2026 : ils sont affichés.
     for (const label of [
       "Raison sociale",
       "Forme juridique",
-      "Capital social",
       "Siège social",
-      "Immatriculation",
-      "TVA intracommunautaire",
       "Directeur de la publication",
     ]) {
+      expect(within(editeur).getByText(label)).toBeInTheDocument();
+    }
+    // Encore inconnus : masqués plutôt qu'inventés.
+    for (const label of ["Capital social", "Immatriculation", "TVA intracommunautaire"]) {
       expect(within(editeur).queryByText(label)).not.toBeInTheDocument();
     }
     expect(within(editeur).getByRole("link", { name: "contact@youdom-care.com" })).toHaveAttribute(
@@ -82,8 +84,8 @@ describe("Pages légales (P8.3)", () => {
     expect(container.textContent).not.toMatch(forbidden);
     const responsable = screen.getByRole("region", { name: "Qui est responsable de vos données" });
     expect(within(responsable).getByText("Youdom Care")).toBeInTheDocument();
-    expect(within(responsable).queryByText("Raison sociale")).not.toBeInTheDocument();
-    expect(within(responsable).queryByText("Siège social")).not.toBeInTheDocument();
+    expect(within(responsable).getByText("Raison sociale")).toBeInTheDocument();
+    expect(within(responsable).getByText("Siège social")).toBeInTheDocument();
     expect(container.querySelectorAll("[data-finalites] tbody tr")).toHaveLength(6);
     expect(container.textContent).toContain("consentement explicite");
     expect(

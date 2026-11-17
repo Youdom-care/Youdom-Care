@@ -51,7 +51,8 @@ describe("check-legal", () => {
       prod: false,
     });
     expect(errors).toEqual([]);
-    expect(warnings.some((w) => w.includes("legal.raison_sociale"))).toBe(true);
+    // Renseignée le 17/11/2026 ; le RCS reste à fournir.
+    expect(warnings.some((w) => w.includes("legal.rcs"))).toBe(true);
     expect(warnings.some((w) => w.includes("legal.mediateur_consommation"))).toBe(true);
     expect(warnings.some((w) => w.includes("legal.autorisations"))).toBe(true);
   });
@@ -65,11 +66,7 @@ describe("check-legal", () => {
     });
     const joined = errors.join("\n");
     for (const field of [
-      "legal.raison_sociale",
-      "legal.forme_juridique",
-      "legal.siege_social",
       "legal.rcs",
-      "legal.directeur_publication",
       "legal.mediateur_consommation",
       "legal.hebergeur.adresse",
       "legal.hebergeur.contact",
@@ -201,7 +198,7 @@ describe("check-legal", () => {
       expect(preview.errors).toEqual([]);
       expect(preview.warnings.length).toBeGreaterThan(0);
       const prod = await runLegalCheck({ rootDir: tmpRoot, prod: true });
-      expect(prod.errors.some((e) => e.includes("legal.raison_sociale"))).toBe(true);
+      expect(prod.errors.some((e) => e.includes("legal.rcs"))).toBe(true);
     });
 
     it("échoue sans rendu", async () => {

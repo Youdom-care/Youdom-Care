@@ -61,10 +61,10 @@ describe("AgencyTemplate (P6.6)", () => {
     // Le contrat de D-089 ne tient pas à la formulation : le chapô ne porte pas l'adresse de voie.
     expect(chapo.textContent).not.toMatch(/quai de Dion-Bouton|92800/);
     expect(document.querySelector("main")).toHaveAttribute("data-agence-page", "puteaux");
-    // Téléphone et horaires de l'agence sont null dans site.config.json : ni affichés, ni inventés.
+    // Le téléphone propre à l'agence reste null : ni affiché, ni inventé.
     expect(screen.queryByText("Téléphone de l'agence")).not.toBeInTheDocument();
-    expect(screen.queryByText("Horaires")).not.toBeInTheDocument();
-    expect(document.querySelector("[data-agence-horaires]")).toBeNull();
+    // Les horaires, eux, sont renseignés depuis le 17/11/2026.
+    expect(screen.getByText("Horaires")).toBeInTheDocument();
     // Le standard, lui, est connu et proposé.
     expect(screen.getByText("Standard")).toBeInTheDocument();
     // D-036 : plus aucun lien d'itinéraire, ni dans le hero, ni dans l'encart d'agence.

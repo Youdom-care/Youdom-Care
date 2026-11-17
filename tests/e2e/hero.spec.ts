@@ -14,7 +14,7 @@ import { expectNoSeriousAxeViolations } from "./axe";
  *        et la première commande de l'interaction immédiate (`[data-hero-interaction]`) : les deux
  *        doivent tenir dans la fenêtre ;
  *      · en dessous, la **barre d'action mobile** (`[data-mobile-action-bar]`), fixée en bas et donc
- *        visible en permanence, porte « Ma demande ». C'est elle qui est mesurée. Le hero reste
+ *        visible en permanence, porte « Ma situation ». C'est elle qui est mesurée. Le hero reste
  *        conçu pour la compaction maximale (D-058), mais sous 64 rem la hauteur visible d'un
  *        téléphone ne peut pas porter le titre, la promesse, l'interaction, l'action et le repère :
  *        les trois leviers possibles étaient tous des décisions du commanditaire (docs/PLAN.md
@@ -114,8 +114,8 @@ for (const { nom, width, height } of tailles) {
          */
         const bar = page.getByRole("navigation", { name: "Actions rapides" });
         if (await bar.isVisible()) {
-          const action = bar.getByRole("link", { name: "Ma demande" });
-          await expect(action, "barre d'action mobile : « Ma demande » absente").toBeVisible();
+          const action = bar.getByRole("link", { name: "Je décris ma situation" });
+          await expect(action, "barre d'action mobile : « Ma situation » absente").toBeVisible();
           const box = await action.boundingBox();
           expect(box, "barre d'action mobile : sans boîte").not.toBeNull();
           // La barre est fixe, en bas : son action tient dans la fenêtre, par construction.

@@ -21,6 +21,8 @@ import {
 export interface LocalBusinessOptions {
   /** Coordonnées géocodées (data/agences.geo.json) ; null si absentes. */
   geo?: { lat: number; lng: number } | null;
+  /** Fiche Google Business Profile de cette agence (17/11/2026) ; null si elle n'existe pas. */
+  sameAs?: string | null;
 }
 
 const dayNames: Record<string, string> = {
@@ -116,6 +118,7 @@ export function localBusiness(
     telephone: telephone ?? undefined,
     email: filled(config.contact.email) ? config.contact.email : undefined,
     openingHoursSpecification: hours ?? undefined,
+    sameAs: filled(options.sameAs) ? [options.sameAs] : undefined,
     parentOrganization: { "@id": organizationId(siteUrl) },
     areaServed: zone ? { "@type": "AdministrativeArea", name: zone.nom } : undefined,
   });

@@ -47,7 +47,7 @@ test.describe("Lexique (P7.2)", () => {
     // et faisait échouer ce parcours depuis (docs/AUDIT_GLOBAL.md §9).
     await expect(official).toContainText("service-public.gouv.fr");
     await expect(official.getByRole("link", { name: /service-public/ })).toHaveCount(0);
-    await expect(official).toContainText(/consultée le \d+ \w+ 2026/);
+    await expect(official).toContainText(/consultée le \d+(?:er)? \w+ 2026/);
     await expect(
       page.getByRole("navigation", { name: "Sur ce site" }).getByRole("link"),
     ).toHaveCount(4);

@@ -130,10 +130,12 @@ export const siteConfigSchema = z.strictObject({
     linkedin: z.url().nullable(),
     youtube: z.url().nullable(),
     /*
-     * Fiches Google Business Profile des deux agences (16/11/2026) : elles alimentent le `sameAs`
-     * d'`Organization`, qui est le lien entre le site et la fiche aux yeux de Google. À renseigner
-     * dès que les fiches existent (docs/google-business-profile.md). Nulles, elles n'émettent rien.
+     * Fiches Google Business Profile (renseignées le 17/11/2026). Elles disent à Google que le
+     * site et la fiche désignent la même entreprise. La fiche de marque alimente le `sameAs`
+     * d'`Organization` ; celle de chaque agence alimente le `sameAs` de son `LocalBusiness`, pour
+     * que chaque page agence soit rattachée à sa propre fiche et non à celle de l'autre.
      */
+    google_marque: z.url().nullable(),
     google_paris: z.url().nullable(),
     google_puteaux: z.url().nullable(),
   }),

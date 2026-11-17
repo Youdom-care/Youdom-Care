@@ -47,14 +47,16 @@ test.describe("Pages légales (P8.3)", () => {
     }
   });
 
-  test("mentions légales : SIRET et hébergeur affichés, champs inconnus absents, crédits présents", async ({
+  test("mentions légales : identité et hébergeur affichés, champs inconnus absents, crédits présents", async ({
     page,
   }) => {
     await page.goto("/mentions-legales/");
     const editeur = page.getByRole("region", { name: "Éditeur du site" });
     await expect(editeur.getByText("918 366 600 00016")).toBeVisible();
-    await expect(editeur.getByText("Raison sociale")).toHaveCount(0);
-    await expect(editeur.getByText("Directeur de la publication")).toHaveCount(0);
+    // Renseignés le 17/11/2026 : ils sont affichés. Le RCS et le médiateur manquent toujours.
+    await expect(editeur.getByText("Raison sociale")).toHaveCount(1);
+    await expect(editeur.getByText("Directeur de la publication")).toHaveCount(1);
+    await expect(editeur.getByText("Immatriculation")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Hébergement" })).toContainText("Vercel Inc.");
     await expect(page.getByRole("region", { name: "Médiation de la consommation" })).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Services à la personne" })).toContainText(

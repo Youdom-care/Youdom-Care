@@ -9,7 +9,11 @@
     "description": "L'APA, allocation personnalisée d'autonomie, l'essentiel : pour qui après 60 ans, ce qu'elle finance à domicile et comment la demander au département."
   },
   "definition": "L'APA est une aide versée par le département pour financer une partie de l'aide à domicile des personnes de 60 ans et plus qui a besoin d'aide.",
-  "explication": "L'allocation personnalisée d'autonomie s'adresse aux personnes qui vivent chez elles, chez un proche, chez un accueillant familial ou en résidence autonomie. Le département évalue le besoin d'aide avec la grille AGGIR. Seuls les GIR 1 à 4 ouvrent le droit à l'APA.\n\nUne équipe médico-sociale vient à domicile. Elle établit un plan d'aide : heures d'aide à domicile, portage de repas, aides techniques, adaptation du logement, relais pour l'aidant. Le montant maximal dépend du GIR. Une participation peut rester à votre charge selon vos ressources.\n\nNous vous aidons à traduire le plan d'aide en semaine concrète : qui vient, quand, pour quoi. Nous ne décidons pas à la place du département.\n\n**[Tout savoir pour payer votre aide à domicile avec l'APA](/tarifs-et-aides/apa/)**",
+  "explication": "L'allocation personnalisée d'autonomie s'adresse aux personnes qui vivent chez elles, chez un proche, chez un accueillant familial ou en résidence autonomie. Le département évalue le besoin d'aide avec la grille AGGIR. Seuls les GIR 1 à 4 ouvrent le droit à l'APA.\n\nUne équipe médico-sociale vient à domicile. Elle établit un plan d'aide : heures d'aide à domicile, portage de repas, aides techniques, adaptation du logement, relais pour l'aidant. Le montant maximal dépend du GIR. Une participation peut rester à votre charge selon vos ressources.\n\nNous vous aidons à traduire le plan d'aide en semaine concrète : qui vient, quand, pour quoi. Nous ne décidons pas à la place du département.",
+  "renvoi": {
+    "libelle": "Tout savoir pour payer votre aide à domicile avec l'APA",
+    "href": "/tarifs-et-aides/apa/"
+  },
   "pour_qui": "Les personnes de 60 ans et plus qui vivent à domicile et ont besoin d'aide pour les gestes du quotidien, ainsi que les proches qui préparent le dossier.",
   "lien_officiel": {
     "libelle": "service-public.gouv.fr — Allocation personnalisée d'autonomie (Apa) à domicile",

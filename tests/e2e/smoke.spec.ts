@@ -13,7 +13,7 @@ test.describe("Fumée", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle("Aide à domicile spécialisée à Paris et en Île-de-France");
+    await expect(page).toHaveTitle("Youdom Care : aide à domicile à Paris et en Île-de-France");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       /Alzheimer, Parkinson, handicap, grand âge/,

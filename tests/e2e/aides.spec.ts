@@ -10,7 +10,7 @@ const pages = [
   { path: "/tarifs-et-aides/apa/", h1: /APA à domicile/, amount: "811,52 € par mois" },
   { path: "/tarifs-et-aides/pch/", h1: /PCH/, amount: "25,00 € l'heure" },
   { path: "/tarifs-et-aides/aeeh/", h1: /AEEH/, amount: "153,01 € par mois" },
-  { path: "/tarifs-et-aides/cesu/", h1: /CESU préfinancé/, amount: "2 591 € par an" },
+  { path: "/tarifs-et-aides/cesu/", h1: /Cesu préfinancés/, amount: "2 591 € par an" },
   {
     path: "/tarifs-et-aides/aides-apres-hospitalisation/",
     h1: /Aides après une hospitalisation/,
@@ -30,7 +30,7 @@ test.describe("Pages par aide (P2.7)", () => {
           ? p.getByText(page.amount, { exact: true })
           : p.getByText(page.amount);
       await expect(amount.first()).toBeVisible();
-      await expect(p.getByText(/vérifiée le \d+ \w+ 2026/).first()).toBeVisible();
+      await expect(p.getByText(/vérifiée le \d+(?:er)? \w+ 2026/).first()).toBeVisible();
       await expect(p.getByRole("link", { name: "Toutes les aides" })).toHaveAttribute(
         "href",
         "/tarifs-et-aides/",

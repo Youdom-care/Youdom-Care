@@ -46,7 +46,14 @@ export function organization(
   const telephone = internationalPhone(contact.telephone_principal);
   const email = filled(contact.email) ? contact.email : undefined;
   const siret = filled(legal.siret) ? legal.siret.replace(/\s+/g, "") : undefined;
-  const sameAs = Object.values(reseaux_sociaux).filter((value): value is string => filled(value));
+  /*
+   * `sameAs` de l'organisation : les réseaux et la fiche Google **de la marque**. Les fiches des
+   * deux agences sont rattachées à leur propre page par le `sameAs` de leur `LocalBusiness`
+   * (17/11/2026) : les mettre toutes ici dirait à Google que l'entreprise et chacune de ses
+   * agences sont la même entité.
+   */
+  const { google_paris: _paris, google_puteaux: _puteaux, ...marqueEtReseaux } = reseaux_sociaux;
+  const sameAs = Object.values(marqueEtReseaux).filter((value): value is string => filled(value));
 
   const contactPoint: JsonLdObject | undefined =
     telephone || email

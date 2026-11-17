@@ -132,9 +132,10 @@ test.describe("Agences (P6.6)", () => {
     );
     const cards = page.locator("[data-agences] [data-agence]");
     await expect(cards).toHaveCount(agences.length);
-    // Téléphone et horaires des agences sont null : jamais affichés ; le standard, oui.
+    // Le téléphone propre aux agences reste null : jamais affiché ; le standard, oui.
     await expect(page.getByText("Téléphone de l'agence")).toHaveCount(0);
-    await expect(page.getByText("Horaires", { exact: true })).toHaveCount(0);
+    // Horaires renseignés le 17/11/2026 : une ligne par agence.
+    await expect(page.getByText("Horaires", { exact: true })).toHaveCount(agences.length);
     await expect(page.locator("[data-agences]").getByText("Standard")).toHaveCount(agences.length);
     // D-036 : plus aucun lien d'itinéraire vers un service de carte externe.
     await expect(page.locator("[data-agences] [data-agence-itineraire]")).toHaveCount(0);
@@ -156,7 +157,8 @@ test.describe("Agences (P6.6)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Youdom Care Hauts-de-Seine");
     await expect(page.locator("main")).toHaveAttribute("data-agence-page", "puteaux");
     await expect(page.getByText("49-51 quai de Dion-Bouton, 92800 Puteaux").first()).toBeVisible();
-    await expect(page.locator("[data-agence-horaires]")).toHaveCount(0);
+    // Horaires renseignés le 17/11/2026 : l'encart les affiche.
+    await expect(page.locator("[data-agence-horaires]")).toHaveCount(1);
     await expect(page.getByRole("link", { name: /Itinéraire/ })).toHaveCount(0);
     await expect(page.locator('a[href*="openstreetmap"]')).toHaveCount(0);
     await expect(page.getByRole("form")).toBeVisible();

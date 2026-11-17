@@ -26,10 +26,11 @@ describe("jsonld/organization", () => {
     });
     expect(node?.areaServed).toHaveLength(8);
     expect(node?.areaServed).toContainEqual({ "@type": "AdministrativeArea", name: "Paris" });
-    // Faits inconnus ou fichiers absents : omis, jamais null ni vides.
-    expect(node).not.toHaveProperty("legalName");
-    expect(node).not.toHaveProperty("logo");
-    expect(node).not.toHaveProperty("sameAs");
+    // Renseignés depuis le 17/11/2026 : raison sociale et fiche Google de la marque.
+    expect(node).toMatchObject({ legalName: "Youdom-Services" });
+    expect(node?.sameAs).toEqual(["https://share.google/PNYZakH4j2BPyvc5Q"]);
+    // Faits inconnus ou fichiers absents : omis, jamais null ni vides. L'adresse postale reste
+    // réservée aux LocalBusiness des pages agences.
     expect(node).not.toHaveProperty("address");
     expect(JSON.stringify(node)).not.toMatch(/null|""|\[\]|\{\}/);
   });
@@ -39,6 +40,7 @@ describe("jsonld/organization", () => {
       c.legal.raison_sociale = "Youdom Care SAS";
       c.reseaux_sociaux.linkedin = "https://www.linkedin.com/company/exemple";
       c.reseaux_sociaux.facebook = null;
+      c.reseaux_sociaux.google_marque = null;
     });
     const node = organization(config, { logo: "/logo.svg" });
     expect(node).toMatchObject({

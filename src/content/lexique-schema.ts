@@ -46,6 +46,13 @@ export const lexiqueTermSchema = z
     definition: text,
     /** Explication en Markdown minimal (paragraphes, listes), 120 à 250 mots avec la définition et « pour qui ». */
     explication: text,
+    /*
+     * Renvoi vers la page de référence de l'aide (17/11/2026). C'était un lien en gras à la fin
+     * de l'explication : rendu en ligne dans un paragraphe, il mesurait 22 px de haut, sous le
+     * minimum de 44 px exigé par le contrat mobile (tests/e2e/mobile.spec.ts). En donnée
+     * structurée, le gabarit lui donne la hauteur d'une vraie cible.
+     */
+    renvoi: z.strictObject({ libelle: text, href: internalPath }).optional(),
     pour_qui: text,
     /** Lien officiel (service-public.fr, CNSA, ministère, département…), réellement ouvert. */
     lien_officiel: sourceSchema,

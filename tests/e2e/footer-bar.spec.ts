@@ -48,7 +48,7 @@ test.describe("Pied de page et barre mobile (P1.6)", () => {
     await expect(bar).toHaveAttribute("inert", "");
     await page.getByLabel("Votre prénom").blur();
     await expect(bar).toHaveAttribute("data-field-active", "false");
-    await expect(bar.getByRole("link", { name: "Ma demande" })).toBeVisible();
+    await expect(bar.getByRole("link", { name: "Je décris ma situation" })).toBeVisible();
   });
 
   test("la barre mobile est absente sur grand écran", async ({ page, isMobile }) => {

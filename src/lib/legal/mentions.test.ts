@@ -8,18 +8,20 @@ describe("mentions légales générées depuis site.config.json", () => {
   const config = getSiteConfig();
   const labels = getMentionsLegales().editeur.libelles;
 
-  it("n'affiche que les champs renseignés : nom commercial, SIRET, APE, téléphone, e-mail", () => {
+  it("n'affiche que les champs renseignés (17/11/2026 : raison sociale, forme, siège, directeur)", () => {
     const ids = editorEntries(config, labels).map((e) => e.id);
-    expect(ids).toEqual(["nom_commercial", "siret", "code_ape", "telephone", "email"]);
-    for (const id of [
+    expect(ids).toEqual([
+      "nom_commercial",
       "raison_sociale",
       "forme_juridique",
-      "capital",
       "siege_social",
-      "rcs",
-      "tva_intracommunautaire",
+      "siret",
+      "code_ape",
+      "telephone",
+      "email",
       "directeur_publication",
-    ]) {
+    ]);
+    for (const id of ["capital", "rcs", "tva_intracommunautaire"]) {
       expect(ids).not.toContain(id);
     }
     const values = editorEntries(config, labels).map((e) => e.value);
@@ -41,6 +43,8 @@ describe("mentions légales générées depuis site.config.json", () => {
     expect(entries.map((e) => e.id)).toEqual([
       "nom_commercial",
       "raison_sociale",
+      "forme_juridique",
+      "siege_social",
       "rcs",
       "siret",
       "code_ape",
@@ -70,11 +74,7 @@ describe("mentions légales générées depuis site.config.json", () => {
 
   it("liste les champs obligatoires manquants avant la mise en ligne, autorisations comprises", () => {
     expect(missingLegalFields(config)).toEqual([
-      "legal.raison_sociale",
-      "legal.forme_juridique",
-      "legal.siege_social",
       "legal.rcs",
-      "legal.directeur_publication",
       "legal.mediateur_consommation",
       "legal.hebergeur.adresse",
       "legal.hebergeur.contact",

@@ -13,7 +13,7 @@ function agency(patch: Partial<Agency> = {}): Agency {
 }
 
 describe("AgencyCard", () => {
-  it("affiche le nom et l'adresse ; masque téléphone, horaires nuls et tout itinéraire", () => {
+  it("affiche le nom, l'adresse et les horaires ; masque le téléphone nul et tout itinéraire", () => {
     render(<AgencyCard agency={agency()} texts={texts} href="/agences/puteaux/" />);
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(
       "Youdom Care Hauts-de-Seine",
@@ -21,7 +21,9 @@ describe("AgencyCard", () => {
     expect(screen.getByText("49-51 quai de Dion-Bouton, 92800 Puteaux")).toBeInTheDocument();
     expect(screen.queryByText("Téléphone de l'agence")).not.toBeInTheDocument();
     expect(screen.queryByText("Standard")).not.toBeInTheDocument();
-    expect(screen.queryByText("Horaires")).not.toBeInTheDocument();
+    // Horaires renseignés le 17/11/2026 : la carte les affiche.
+    expect(screen.getByText("Horaires")).toBeInTheDocument();
+    expect(screen.getByText(/7\s*h\s*30\s*–\s*19\s*h\s*30/)).toBeInTheDocument();
     // D-036 : plus aucun lien vers un service de carte externe.
     expect(screen.queryByRole("link", { name: /Itinéraire/ })).not.toBeInTheDocument();
     expect(document.querySelector('a[href*="openstreetmap"]')).toBeNull();
