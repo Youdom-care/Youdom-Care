@@ -1,0 +1,415 @@
+{
+  "_lisezmoi": "Fichier produit par `pnpm data:local` (scripts/data/local) à partir des sources ouvertes listées dans `sources` : ne pas modifier à la main (docs/04 §5). Chaque fait porte sa source et sa date de collecte.",
+  "code": "92064",
+  "kind": "commune",
+  "nom": "Saint-Cloud",
+  "chemin": "/aide-a-domicile/hauts-de-seine/saint-cloud/",
+  "slug": "saint-cloud",
+  "departement": "92",
+  "departement_nom": "Hauts-de-Seine",
+  "codes_postaux": [
+    "92210"
+  ],
+  "parent": "92",
+  "epci": {
+    "code": "200054781",
+    "nom": "Métropole du Grand Paris"
+  },
+  "centre": {
+    "lat": 48.844,
+    "lng": 2.2032
+  },
+  "superficie_ha": 750.91,
+  "population": 29855,
+  "demographie": {
+    "millesime": "2022",
+    "population": 29859,
+    "part_60_74": 13.6,
+    "part_75_89": 7.9,
+    "part_90_plus": 2.1,
+    "part_75_plus": 9.9,
+    "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+    "collected_at": "2026-11-18"
+  },
+  "agence_proche": {
+    "id": "puteaux",
+    "distance_km": 5.5
+  },
+  "communes_voisines": [
+    {
+      "code": "92033",
+      "nom": "Garches",
+      "slug": "garches",
+      "distance_km": 1.3,
+      "page": false
+    },
+    {
+      "code": "92072",
+      "nom": "Sèvres",
+      "slug": "sevres",
+      "distance_km": 2.4,
+      "page": true
+    },
+    {
+      "code": "92012",
+      "nom": "Boulogne-Billancourt",
+      "slug": "boulogne-billancourt",
+      "distance_km": 3,
+      "page": true
+    },
+    {
+      "code": "92076",
+      "nom": "Vaucresson",
+      "slug": "vaucresson",
+      "distance_km": 3,
+      "page": false
+    },
+    {
+      "code": "92047",
+      "nom": "Marnes-la-Coquette",
+      "slug": "marnes-la-coquette",
+      "distance_km": 3,
+      "page": false
+    },
+    {
+      "code": "92073",
+      "nom": "Suresnes",
+      "slug": "suresnes",
+      "distance_km": 3.2,
+      "page": true
+    },
+    {
+      "code": "92077",
+      "nom": "Ville-d'Avray",
+      "slug": "ville-d-avray",
+      "distance_km": 3.2,
+      "page": false
+    },
+    {
+      "code": "92063",
+      "nom": "Rueil-Malmaison",
+      "slug": "rueil-malmaison",
+      "distance_km": 3.5,
+      "page": true
+    }
+  ],
+  "vague": 1,
+  "motif_vague": "demande",
+  "facts": [
+    {
+      "type": "demographie",
+      "label": "Part des 60-74 ans",
+      "value": "13,6 % de la population",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Part des 75 ans et plus",
+      "value": "9,9 % de la population (75-89 ans : 7,9 % ; 90 ans ou plus : 2,1 %)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Population (2022)",
+      "value": "29 859 habitants (Saint-Cloud)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "point-information",
+      "label": "CLIC GERICO",
+      "address": "38/40 boulevard de la République, 92210 ST CLOUD",
+      "telephone": "01 47 71 34 42",
+      "url": "http://www.clicgerico.fr",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/points-dinformations-locaux-pour-les-personnes-agees/",
+      "source_label": "CNSA, data.gouv.fr — points d'information locaux (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "point-information",
+      "label": "Point d'information local dédié aux personnes âgées - Saint-Cloud",
+      "address": "3 bis rue des Avelines, Centre local d'information et de coordination Gérico, 92210 Saint-Cloud",
+      "commune_insee": "92064",
+      "telephone": "01 47 71 34 42",
+      "url": "https://www.pour-les-personnes-agees.gouv.fr",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/hauts-de-seine/e95a25fe-6931-4a56-b88c-786947974fd3",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ccas",
+      "label": "Centre communal d'action sociale (CCAS) - Saint-Cloud",
+      "address": "13 Place Charles de Gaulle, 92210 Saint-Cloud",
+      "commune_insee": "92064",
+      "telephone": "01 41 12 89 66",
+      "url": "https://www.saintcloud.fr/le-ccas",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/hauts-de-seine/c8344372-b953-4998-b557-e47d41fd7923",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "mdph",
+      "label": "Maison départementale des personnes handicapées (MDPH) - Hauts-de-Seine",
+      "address": "12 avenue Léonard-de-Vinci, Esplanade Mona-Lisa, 92400 Courbevoie",
+      "commune_insee": "92026",
+      "telephone": "01 41 91 92 50",
+      "url": "https://mdphenligne.cnsa.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/hauts-de-seine/3f9f35ee-4761-47c3-8643-bf7b11fcecb4",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "aide-departementale",
+      "label": "Conseil départemental - Hauts-de-Seine",
+      "address": "57 rue des Longues Raies, Hôtel du département, 92000 Nanterre",
+      "commune_insee": "92050",
+      "telephone": "0 806 00 00 92",
+      "url": "https://www.hauts-de-seine.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/hauts-de-seine/68ae9287-fc9e-48b6-a8d6-8e9b669ff131",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "accueil-jour",
+      "label": "Résidence de Longchamp",
+      "value": "EHPAD · Accueil de jour · Hébergement temporaire — 93 places",
+      "address": "3 Avenue de Longchamp, 92210 ST CLOUD",
+      "telephone": "01 41 12 41 50",
+      "url": "http://www.domusvi.com/maison-retraite/hauts-de-seine-92-st-cloud-28212.html/",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "residence-autonomie",
+      "label": "Résidence Les Heures Claires",
+      "value": "Résidence autonomie — 81 places",
+      "address": "2 Rue Henri Regnault, 92210 ST CLOUD",
+      "telephone": "01 47 71 09 11",
+      "url": "http://www.arpavie.fr",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "residence-autonomie",
+      "label": "Résidence Les Jours Heureux",
+      "value": "Résidence autonomie — 60 places",
+      "address": "9 Avenue de Fouilleuse, 92210 ST CLOUD",
+      "telephone": "01 47 71 00 58",
+      "url": "http://www.arepa.org",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ehpad",
+      "label": "EHPAD Résidences Lelegard",
+      "value": "EHPAD — 85 places",
+      "address": "1 rue Lelegard, 92210 ST CLOUD",
+      "telephone": "01 77 70 75 02",
+      "url": "http://www.ch4v.fr/personnes-agees/residence-laval-pasteur/presentation-laval-pasteur",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CENTRE HOSPITALIER DES QUATRE VILLES",
+      "value": "Centre Hospitalier (C.H.)",
+      "address": "3 place SILLY, 92210 ST CLOUD",
+      "commune_insee": "92064",
+      "telephone": "01 77 70 70 70",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CLCC INSTITUT CURIE CENTRE RENE HUGUENIN",
+      "value": "Centre de Lutte Contre Cancer",
+      "address": "35 rue DAILLY, 92210 ST CLOUD",
+      "commune_insee": "92064",
+      "telephone": "01 47 11 15 15",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CLINIQUE CHIRURGICALE DU VAL D OR",
+      "value": "Etablissement de Soins Chirurgicaux",
+      "address": "14 rue PASTEUR, 92210 ST CLOUD",
+      "commune_insee": "92064",
+      "telephone": "01 47 11 77 47",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "transport-adapte",
+      "label": "PAM Île-de-France — transport à la demande pour personnes à mobilité réduite",
+      "value": "Service régional d'Île-de-France Mobilités couvrant les huit départements. Réservation au 0800 00 18 18 (service et appel gratuits, 7 h à 20 h), inscription en ligne ou par courrier. Ouvert notamment aux titulaires d'une carte mobilité inclusion mention invalidité ou d'une carte d'invalidité (taux ≥ 80 %) et aux personnes âgées classées en GIR 1 à 4.",
+      "address": "Agence commerciale : 24 allée Vivaldi, 75012 Paris",
+      "telephone": "0800 00 18 18",
+      "url": "https://pam.iledefrance-mobilites.fr/",
+      "source_url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "source_label": "Île-de-France Mobilités — PAM (pages « éligibilité » et « agences PAM »)",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APEI de la Boucle de la Seine",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "1 boulevard Charles de GAULLE, 92707 COLOMBES CEDEX",
+      "telephone": "01 42 42 19 91",
+      "url": "https://www.apei-bs.asso.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APEI de Meudon",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "35 RUE CHARLES DESVERGNES, 92190 MEUDON",
+      "telephone": "01 46 26 63 28",
+      "url": "http://apeimeudon92.odns.fr/Site-APEI/",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APEI la Maison du Phare",
+      "value": "Réseau Unapei — association de parents non gestionnaire",
+      "address": "13 rue des Poissonniers, 92200 NEUILLY SUR SEINE",
+      "telephone": "01 46 24 49 65",
+      "url": "https://www.apeilamaisonduphare.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Alzheimer Hauts-de-Seine",
+      "value": "Association départementale France Alzheimer : accueil et écoute des familles",
+      "address": "94 avenue Achille Peretti, 92200 Neuilly-sur-Seine",
+      "telephone": "01 46 24 68 31",
+      "url": "https://www.francealzheimer.org/hautsdeseine/",
+      "source_url": "https://www.francealzheimer.org/hautsdeseine/",
+      "source_label": "France Alzheimer — page « Contactez votre association locale » et page départementale",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Parkinson — Comité des Hauts-de-Seine (92)",
+      "value": "Comité départemental de bénévoles (Saint-Cloud)",
+      "telephone": "06 33 46 24 84",
+      "url": "https://www.franceparkinson.fr/comite-92/",
+      "source_url": "https://www.franceparkinson.fr/les-comites/",
+      "source_label": "France Parkinson — page « Les comités »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Intercommunalité",
+      "value": "Métropole du Grand Paris",
+      "source_url": "https://geo.api.gouv.fr/departements/92/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "source_label": "API Découpage administratif (geo.api.gouv.fr)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Mairie - Saint-Cloud",
+      "address": "13 place Charles-de-Gaulle, 92211 Saint-Cloud Cedex",
+      "commune_insee": "92064",
+      "telephone": "01 47 71 53 00",
+      "url": "https://www.saintcloud.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/hauts-de-seine/602c5247-fa8a-4728-a602-79a2817921cf",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    }
+  ],
+  "generated_at": "2026-11-18",
+  "sources": [
+    {
+      "label": "API Découpage administratif (geo.api.gouv.fr)",
+      "url": "https://geo.api.gouv.fr/departements/92/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Insee — recensement de la population (base communale)",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Annuaire de l'administration (DILA), base de données locales — département 92",
+      "url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/exports/json?where=startswith(code_insee_commune%2C%2292%22)&select=nom%2Cpivot%2Ccode_insee_commune%2Cadresse%2Ctelephone%2Csite_internet%2Curl_service_public%2Cadresse_courriel%2Cdate_modification",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "CNSA — Points d'informations locaux pour les personnes âgées (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/points-dinformations-locaux-pour-les-personnes-agees/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "CNSA — Etablissements EHPAD, ESLD, résidences autonomie, accueils de jour (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "FINESS — extraction du fichier des établissements (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Unapei — carte des associations et établissements (carto.unapei.org)",
+      "url": "https://carto.unapei.org/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Île-de-France Mobilités — PAM Île-de-France",
+      "url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Alzheimer — associations départementales",
+      "url": "https://www.francealzheimer.org/association/qui-sommes-nous/contactez-votre-association-locale/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Parkinson — comités",
+      "url": "https://www.franceparkinson.fr/les-comites/",
+      "collected_at": "2026-09-20"
+    }
+  ]
+}

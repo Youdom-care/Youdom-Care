@@ -1,0 +1,398 @@
+{
+  "_lisezmoi": "Fichier produit par `pnpm data:local` (scripts/data/local) à partir des sources ouvertes listées dans `sources` : ne pas modifier à la main (docs/04 §5). Chaque fait porte sa source et sa date de collecte.",
+  "code": "94052",
+  "kind": "commune",
+  "nom": "Nogent-sur-Marne",
+  "chemin": "/aide-a-domicile/val-de-marne/nogent-sur-marne/",
+  "slug": "nogent-sur-marne",
+  "departement": "94",
+  "departement_nom": "Val-de-Marne",
+  "codes_postaux": [
+    "94130"
+  ],
+  "parent": "94",
+  "epci": {
+    "code": "200054781",
+    "nom": "Métropole du Grand Paris"
+  },
+  "centre": {
+    "lat": 48.837,
+    "lng": 2.4811
+  },
+  "superficie_ha": 279.86,
+  "population": 32455,
+  "demographie": {
+    "millesime": "2022",
+    "population": 32998,
+    "part_60_74": 14.9,
+    "part_75_89": 7.3,
+    "part_90_plus": 1.5,
+    "part_75_plus": 8.7,
+    "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+    "collected_at": "2026-11-18"
+  },
+  "agence_proche": {
+    "id": "paris-12",
+    "distance_km": 8.3
+  },
+  "communes_voisines": [
+    {
+      "code": "94033",
+      "nom": "Fontenay-sous-Bois",
+      "slug": "fontenay-sous-bois",
+      "distance_km": 1.6,
+      "page": true
+    },
+    {
+      "code": "94058",
+      "nom": "Le Perreux-sur-Marne",
+      "slug": "le-perreux-sur-marne",
+      "distance_km": 1.9,
+      "page": false
+    },
+    {
+      "code": "94042",
+      "nom": "Joinville-le-Pont",
+      "slug": "joinville-le-pont",
+      "distance_km": 2.1,
+      "page": false
+    },
+    {
+      "code": "94015",
+      "nom": "Bry-sur-Marne",
+      "slug": "bry-sur-marne",
+      "distance_km": 3,
+      "page": false
+    },
+    {
+      "code": "94080",
+      "nom": "Vincennes",
+      "slug": "vincennes",
+      "distance_km": 3.3,
+      "page": true
+    },
+    {
+      "code": "94069",
+      "nom": "Saint-Maurice",
+      "slug": "saint-maurice",
+      "distance_km": 3.5,
+      "page": false
+    },
+    {
+      "code": "94017",
+      "nom": "Champigny-sur-Marne",
+      "slug": "champigny-sur-marne",
+      "distance_km": 3.6,
+      "page": true
+    },
+    {
+      "code": "93049",
+      "nom": "Neuilly-Plaisance",
+      "slug": "neuilly-plaisance",
+      "distance_km": 3.7,
+      "page": false
+    }
+  ],
+  "vague": 1,
+  "motif_vague": "demande",
+  "facts": [
+    {
+      "type": "demographie",
+      "label": "Part des 60-74 ans",
+      "value": "14,9 % de la population",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Part des 75 ans et plus",
+      "value": "8,7 % de la population (75-89 ans : 7,3 % ; 90 ans ou plus : 1,5 %)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Population (2022)",
+      "value": "32 998 habitants (Nogent-sur-Marne)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ccas",
+      "label": "Centre communal d'action sociale (CCAS) - Nogent-sur-Marne",
+      "address": "70 Rue des Héros Nogentais, 94130 Nogent-sur-Marne",
+      "commune_insee": "94052",
+      "telephone": "01 48 71 52 40",
+      "url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/d2eaaad2-4691-4713-9688-61b9b099e55e",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/d2eaaad2-4691-4713-9688-61b9b099e55e",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "mdph",
+      "label": "Maison départementale des personnes handicapées (MDPH) - Val-de-Marne",
+      "address": "Immeuble Solidarité, 7-9 voie Félix Éboué, 94046 Créteil Cedex",
+      "commune_insee": "94028",
+      "telephone": "01 43 99 79 00",
+      "url": "https://www.valdemarne.fr/a-votre-service/handicap/maison-departementale-des-personnes-handicapees-mdph",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/98a4d3a3-3d62-452e-a9da-d7263de81bc2",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "aide-departementale",
+      "label": "Conseil départemental - Val-de-Marne",
+      "address": "21 avenue du Général-de-Gaulle, Hôtel du département, 94000 Créteil",
+      "commune_insee": "94028",
+      "telephone": "3994",
+      "url": "https://www.valdemarne.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/b5c9510a-5e42-49fc-928c-db92caf8b76b",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "accueil-jour",
+      "label": "EHPAD Fondation Lepoutre Nogent",
+      "value": "EHPAD · Accueil de jour · Unité Alzheimer — 36 places",
+      "address": "5 rue Émile-Zola, 94130 NOGENT SUR MARNE",
+      "telephone": "01 45 14 31 00",
+      "url": "http://www.fondation-favier.fr/index.aspx",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "residence-autonomie",
+      "label": "Foyer-Logement le cèdre",
+      "value": "Résidence autonomie — 46 places",
+      "address": "6 Rue Jean Soulès, 94130 NOGENT SUR MARNE",
+      "telephone": "01 48 73 47 12",
+      "url": "http://www.ville-nogentsurmarne.fr",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ehpad",
+      "label": "EHPAD Maison nationale des artistes",
+      "value": "EHPAD · Hébergement temporaire — 75 places",
+      "address": "14 Rue Charles VII, 94130 NOGENT SUR MARNE",
+      "telephone": "01 48 71 28 08",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ehpad",
+      "label": "Maison de retraite Africa",
+      "value": "EHPAD · Hébergement temporaire · Unité Alzheimer — 82 places",
+      "address": "22 Rue de Plaisance, 94130 NOGENT SUR MARNE",
+      "telephone": "01 48 71 19 94",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "ATELIER THERAPEUTIQUE ARC EN CIEL CH LES MURETS",
+      "value": "Centre Hospitalier (C.H.)",
+      "address": "66 rue DE COULMIERS, 94130 NOGENT SUR MARNE",
+      "commune_insee": "94052",
+      "telephone": "01 48 71 40 72",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CMP NOGENT SUR MARNE - 94G02",
+      "value": "Centre Hospitalier (C.H.)",
+      "address": "66 rue COULMIERS, 94130 NOGENT SUR MARNE",
+      "commune_insee": "94052",
+      "telephone": "01 48 71 02 07",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "HOPITAL DE JOUR NOGENT POLE 94G02",
+      "value": "Centre Hospitalier (C.H.)",
+      "address": "3 rue GUSTAVE LEBEGUE, 94130 NOGENT SUR MARNE",
+      "commune_insee": "94052",
+      "telephone": "01 48 73 41 82",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "HOPITAL PRIVE ARMAND BRILLARD",
+      "value": "Etablissement de Soins Pluridisciplinaire",
+      "address": "3 avenue WATTEAU, 94130 NOGENT SUR MARNE",
+      "commune_insee": "94052",
+      "telephone": "01 86 86 12 12",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "transport-adapte",
+      "label": "PAM Île-de-France — transport à la demande pour personnes à mobilité réduite",
+      "value": "Service régional d'Île-de-France Mobilités couvrant les huit départements. Réservation au 0800 00 18 18 (service et appel gratuits, 7 h à 20 h), inscription en ligne ou par courrier. Ouvert notamment aux titulaires d'une carte mobilité inclusion mention invalidité ou d'une carte d'invalidité (taux ≥ 80 %) et aux personnes âgées classées en GIR 1 à 4.",
+      "address": "Agence commerciale : 24 allée Vivaldi, 75012 Paris",
+      "telephone": "0800 00 18 18",
+      "url": "https://pam.iledefrance-mobilites.fr/",
+      "source_url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "source_label": "Île-de-France Mobilités — PAM (pages « éligibilité » et « agences PAM »)",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "ADPED 94 l'Haÿ-Les-Roses, Chevilly-Larue, Fresnes et Rungis",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "1 ALLEE DES FLEURS, 94260 FRESNES",
+      "telephone": "01 46 68 30 62",
+      "url": "http://adped94.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APF France handicap — Délégation du Val-de-Marne",
+      "value": "Délégation départementale ; dd.94@apf.asso.fr",
+      "address": "34 rue de Brie, 94000 Créteil",
+      "telephone": "01 42 07 17 25",
+      "url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "source_url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "source_label": "APF France handicap Île-de-France — pages « Présentation du territoire »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APOGEI 94",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "70 AVENUE DU GENERAL DE GAULLE, 94000 CRETEIL",
+      "telephone": "01 42 07 52 90",
+      "url": "http://www.apogei94.com",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "ETAI Kremlin-Bicêtre",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "5-9 RUE MARCEL PAUL, 94800 VILLEJUIF",
+      "telephone": "01 83 62 39 35",
+      "url": "http://www.etai.asso.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Alzheimer Val-de-Marne",
+      "value": "Association départementale France Alzheimer : accueil et écoute des familles, sur rendez-vous",
+      "address": "4 rue du Maréchal Vaillant, 94130 Nogent-sur-Marne",
+      "telephone": "01 48 72 87 82",
+      "url": "https://www.francealzheimer.org/valdemarne/",
+      "source_url": "https://www.francealzheimer.org/valdemarne/",
+      "source_label": "France Alzheimer — page « Contactez votre association locale » et page départementale",
+      "collected_at": "2026-09-20",
+      "in_territory": true
+    },
+    {
+      "type": "autre",
+      "label": "Intercommunalité",
+      "value": "Métropole du Grand Paris",
+      "source_url": "https://geo.api.gouv.fr/departements/94/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "source_label": "API Découpage administratif (geo.api.gouv.fr)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Mairie - Nogent-sur-Marne",
+      "address": "Place Roland-Nungesser, 94130 Nogent-sur-Marne",
+      "commune_insee": "94052",
+      "telephone": "01 43 24 62 00",
+      "url": "https://ville-nogentsurmarne.com",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/31e5e522-16d2-4da5-bb2c-45e35e6ff585",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    }
+  ],
+  "generated_at": "2026-11-18",
+  "sources": [
+    {
+      "label": "API Découpage administratif (geo.api.gouv.fr)",
+      "url": "https://geo.api.gouv.fr/departements/94/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Insee — recensement de la population (base communale)",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Annuaire de l'administration (DILA), base de données locales — département 94",
+      "url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/exports/json?where=startswith(code_insee_commune%2C%2294%22)&select=nom%2Cpivot%2Ccode_insee_commune%2Cadresse%2Ctelephone%2Csite_internet%2Curl_service_public%2Cadresse_courriel%2Cdate_modification",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "CNSA — Etablissements EHPAD, ESLD, résidences autonomie, accueils de jour (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "FINESS — extraction du fichier des établissements (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Unapei — carte des associations et établissements (carto.unapei.org)",
+      "url": "https://carto.unapei.org/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Île-de-France Mobilités — PAM Île-de-France",
+      "url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Alzheimer — associations départementales",
+      "url": "https://www.francealzheimer.org/association/qui-sommes-nous/contactez-votre-association-locale/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "APF France handicap Île-de-France — territoires",
+      "url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "collected_at": "2026-09-20"
+    }
+  ]
+}

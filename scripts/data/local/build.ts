@@ -60,6 +60,8 @@ export interface BuildInputs {
   unapei: UnapeiData;
   /** Décisions de la Base Adresse Nationale par adresse normalisée (ban.ts) ; absent : pas de géocodage. */
   ban?: BanLookup;
+  /** Communes ajoutées à la main (seed > regle_vague_1 > communes_ajoutees). */
+  extraCodes?: readonly string[];
   today: string;
 }
 
@@ -167,7 +169,7 @@ function demographyFacts(counts: AgeCounts | null, insee: InseeData | null, nom:
 export function buildTerritories(inputs: BuildInputs): BuildResult {
   const { geo, agencies, zones, insee, today } = inputs;
   const communes = geo.communes.map(toTerritoryCommune);
-  const wave = selectWave1(communes, agencies);
+  const wave = selectWave1(communes, agencies, { extraCodes: inputs.extraCodes });
   const zoneByCode = new Map(zones.map((z) => [z.code, z]));
   const centres = new Map(geo.communes.map((c) => [c.code, { nom: c.nom, centre: c.centre }]));
   const geoSource = (dep: DepartementCode, kind: TerritoryKind): SourceRef => ({
@@ -540,7 +542,7 @@ function dedupeSources(sources: readonly SourceRef[]): SourceRef[] {
 
 export interface Seed {
   departements: { code: string; nom: string; slug: string; agences: string[] }[];
-  regle_vague_1: { communes_des_agences: string[] };
+  regle_vague_1: { communes_des_agences: string[]; communes_ajoutees?: { codes: string[] } };
   paris: {
     code_insee_commune: string;
     arrondissements: {

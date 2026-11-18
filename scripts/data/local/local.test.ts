@@ -101,6 +101,17 @@ describe("sélection de la vague 1", () => {
     expect(wave.get("92078")).toBe("proximite");
     expect(wave.has("92001")).toBe(false);
   });
+
+  it("ajoute les communes demandées, sans écraser un motif plus fort ni inventer de commune", () => {
+    const withExtra = selectWave1(fixtures, agencies, {
+      topByDepartement: 3,
+      radiusKm: 5,
+      extraCodes: ["92001", "92050", "99999"],
+    });
+    expect(withExtra.get("92001")).toBe("demande");
+    expect(withExtra.get("92050")).toBe("population");
+    expect(withExtra.has("99999")).toBe(false);
+  });
 });
 
 describe("agence de département et voisins", () => {

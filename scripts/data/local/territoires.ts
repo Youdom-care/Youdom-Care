@@ -6,7 +6,8 @@ import { type DepartementCode, PARIS_COMMUNE } from "./geo-api";
  * - communes des agences (Paris 12e compte pour Paris : l'arrondissement 75112) ;
  * - les 8 communes les plus peuplées de chaque département hors Paris ;
  * - toute commune dont le centre est à moins de 5 km à vol d'oiseau d'une agence ;
- * - les 20 arrondissements de Paris.
+ * - les 20 arrondissements de Paris ;
+ * - les communes demandées par Arcel (`regle_vague_1.communes_ajoutees` du seed, 18/11/2026).
  * Puis : agence la plus proche et communes voisines par distance réelle.
  */
 
@@ -27,11 +28,18 @@ export interface Agency {
   coordonnees: LatLng;
 }
 
-export type WaveMotif = "commune-agence" | "arrondissement" | "population" | "proximite";
+export type WaveMotif =
+  | "commune-agence"
+  | "arrondissement"
+  | "population"
+  | "proximite"
+  | "demande";
 
 export interface WaveOptions {
   topByDepartement?: number;
   radiusKm?: number;
+  /** Codes INSEE ajoutés à la main (seed > regle_vague_1 > communes_ajoutees). */
+  extraCodes?: readonly string[];
 }
 
 /** Communes de la vague 1 avec leur motif (priorité : agence > arrondissement > population > proximité). */
@@ -73,6 +81,10 @@ export function selectWave1(
     if (c.type !== "commune" || c.code === PARIS_COMMUNE || !c.centre) continue;
     const centre = c.centre;
     if (agencies.some((a) => distanceKm(centre, a.coordonnees) < radius)) set(c.code, "proximite");
+  }
+  const known = new Set(communes.filter((c) => c.type === "commune").map((c) => c.code));
+  for (const code of options.extraCodes ?? []) {
+    if (known.has(code)) set(code, "demande");
   }
   return selected;
 }

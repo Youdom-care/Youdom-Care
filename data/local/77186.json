@@ -1,0 +1,373 @@
+{
+  "_lisezmoi": "Fichier produit par `pnpm data:local` (scripts/data/local) à partir des sources ouvertes listées dans `sources` : ne pas modifier à la main (docs/04 §5). Chaque fait porte sa source et sa date de collecte.",
+  "code": "77186",
+  "kind": "commune",
+  "nom": "Fontainebleau",
+  "chemin": "/aide-a-domicile/seine-et-marne/fontainebleau/",
+  "slug": "fontainebleau",
+  "departement": "77",
+  "departement_nom": "Seine-et-Marne",
+  "codes_postaux": [
+    "77300"
+  ],
+  "parent": "77",
+  "epci": {
+    "code": "200072346",
+    "nom": "CA du Pays de Fontainebleau"
+  },
+  "centre": {
+    "lat": 48.4236,
+    "lng": 2.6817
+  },
+  "superficie_ha": 17228.98,
+  "population": 15583,
+  "demographie": {
+    "millesime": "2022",
+    "population": 15787,
+    "part_60_74": 15.7,
+    "part_75_89": 11.4,
+    "part_90_plus": 2,
+    "part_75_plus": 13.4,
+    "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+    "collected_at": "2026-11-18"
+  },
+  "agence_proche": {
+    "id": "paris-12",
+    "distance_km": 52.7
+  },
+  "communes_voisines": [
+    {
+      "code": "77014",
+      "nom": "Avon",
+      "slug": "avon",
+      "distance_km": 4,
+      "page": false
+    },
+    {
+      "code": "77037",
+      "nom": "Bois-le-Roi",
+      "slug": "bois-le-roi",
+      "distance_km": 5.9,
+      "page": false
+    },
+    {
+      "code": "77441",
+      "nom": "Samois-sur-Seine",
+      "slug": "samois-sur-seine",
+      "distance_km": 6.2,
+      "page": false
+    },
+    {
+      "code": "77022",
+      "nom": "Barbizon",
+      "slug": "barbizon",
+      "distance_km": 6.3,
+      "page": false
+    },
+    {
+      "code": "77442",
+      "nom": "Samoreau",
+      "slug": "samoreau",
+      "distance_km": 6.9,
+      "page": false
+    },
+    {
+      "code": "77533",
+      "nom": "Vulaines-sur-Seine",
+      "slug": "vulaines-sur-seine",
+      "distance_km": 7,
+      "page": false
+    },
+    {
+      "code": "77463",
+      "nom": "Thomery",
+      "slug": "thomery",
+      "distance_km": 7.1,
+      "page": false
+    },
+    {
+      "code": "77069",
+      "nom": "Chailly-en-Bière",
+      "slug": "chailly-en-biere",
+      "distance_km": 7.5,
+      "page": false
+    }
+  ],
+  "vague": 1,
+  "motif_vague": "demande",
+  "facts": [
+    {
+      "type": "demographie",
+      "label": "Part des 60-74 ans",
+      "value": "15,7 % de la population",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Part des 75 ans et plus",
+      "value": "13,4 % de la population (75-89 ans : 11,4 % ; 90 ans ou plus : 2 %)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Population (2022)",
+      "value": "15 787 habitants (Fontainebleau)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ccas",
+      "label": "Centre communal d'action sociale (CCAS) - Fontainebleau",
+      "address": "43 Boulevard du Maréchal Joffre, 77300 Fontainebleau",
+      "commune_insee": "77186",
+      "telephone": "01 77 03 81 81",
+      "url": "https://www.fontainebleau.fr/index.php?type=404",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/seine-et-marne/72af8d66-42c9-4487-9100-5128192470b8",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "mdph",
+      "label": "Maison départementale des personnes handicapées (MDPH) - Seine-et-Marne",
+      "address": "16 rue de l'Aluminium, 77543 Savigny-le-Temple Cedex",
+      "commune_insee": "77445",
+      "telephone": "01 64 19 11 40",
+      "url": "https://mdph77.fr/fr",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/seine-et-marne/7a918fcf-41c7-463f-ad22-21d9a96bb088",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "aide-departementale",
+      "label": "Conseil départemental - Seine-et-Marne",
+      "address": "12 rue des Saints-Pères, Hôtel du département, 77000 Melun",
+      "commune_insee": "77288",
+      "telephone": "01 64 14 77 77",
+      "url": "https://www.seine-et-marne.fr/fr",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/seine-et-marne/eb2af874-daae-4c4b-9d39-f4ccf7a4db42",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "accueil-jour",
+      "label": "EHPAD Villa Baucis",
+      "value": "EHPAD · Accueil de jour · Unité Alzheimer — 70 places",
+      "address": "45 boulevard Foch, 77300 FONTAINEBLEAU",
+      "telephone": "01 64 69 54 54",
+      "url": "http://www.almage.com/centre-alzheimer-la-villa-baucis-fontainebleau/",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "residence-autonomie",
+      "label": "Résidence Lorraine",
+      "value": "Résidence autonomie — 41 places",
+      "address": "3 Rue de Lorraine, 77300 FONTAINEBLEAU",
+      "telephone": "01 64 22 79 05",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "residence-autonomie",
+      "label": "Résidence Rosa Bonheur",
+      "value": "Résidence autonomie — 66 places",
+      "address": "36 Rue de la Paroisse, 77300 FONTAINEBLEAU",
+      "telephone": "01 64 22 46 34",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ehpad",
+      "label": "EHPAD du Centre hospitalier de Fontainebleau",
+      "value": "EHPAD · Unité Alzheimer — 240 places",
+      "address": "55 boulevard Joffre, 77300 FONTAINEBLEAU",
+      "telephone": "01 60 74 10 10",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CENTRE HOSPITALIER DU SUD SEINE ET MARNE SITE FONTAINEBLEAU",
+      "value": "Centre Hospitalier (C.H.)",
+      "address": "55 boulevard DU MARECHAL JOFFRE, 77305 FONTAINEBLEAU CEDEX",
+      "commune_insee": "77186",
+      "telephone": "01 60 74 10 10",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "transport-adapte",
+      "label": "PAM Île-de-France — transport à la demande pour personnes à mobilité réduite",
+      "value": "Service régional d'Île-de-France Mobilités couvrant les huit départements. Réservation au 0800 00 18 18 (service et appel gratuits, 7 h à 20 h), inscription en ligne ou par courrier. Ouvert notamment aux titulaires d'une carte mobilité inclusion mention invalidité ou d'une carte d'invalidité (taux ≥ 80 %) et aux personnes âgées classées en GIR 1 à 4.",
+      "address": "Agence commerciale : 24 allée Vivaldi, 75012 Paris",
+      "telephone": "0800 00 18 18",
+      "url": "https://pam.iledefrance-mobilites.fr/",
+      "source_url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "source_label": "Île-de-France Mobilités — PAM (pages « éligibilité » et « agences PAM »)",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "ADAPEI 77",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "2 Ter Rue René Cassin, 77000 MELUN",
+      "telephone": "01 60 56 54 77",
+      "url": "https://www.adapei77.org",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APF France handicap — Délégation de Seine-et-Marne",
+      "value": "Délégation départementale ; contact : dd.77@apf.asso.fr",
+      "url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "source_url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "source_label": "APF France handicap Île-de-France — pages « Présentation du territoire »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "ARAMIS",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "47 RUE THIERS, 77124 VILLENOY",
+      "telephone": "01 64 36 56 40",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "Association Elan 2",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "5 RUE DU GROS CAILLOU, 77240 CESSON",
+      "telephone": "01 64 41 09 38",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Alzheimer Seine-et-Marne",
+      "value": "Association départementale France Alzheimer : accueil et écoute des familles",
+      "address": "15 rue des Prés, 113 bis, 77310 Saint-Fargeau-Ponthierry",
+      "telephone": "06 38 45 49 83",
+      "url": "https://www.francealzheimer.org/seineetmarne/",
+      "source_url": "https://www.francealzheimer.org/seineetmarne/",
+      "source_label": "France Alzheimer — page « Contactez votre association locale » et page départementale",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Parkinson — Comité de Seine-et-Marne (77)",
+      "value": "Comité départemental de bénévoles (Chessy)",
+      "telephone": "07 64 76 29 00",
+      "url": "https://www.franceparkinson.fr/comite-77/",
+      "source_url": "https://www.franceparkinson.fr/les-comites/",
+      "source_label": "France Parkinson — page « Les comités »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Intercommunalité",
+      "value": "CA du Pays de Fontainebleau",
+      "source_url": "https://geo.api.gouv.fr/departements/77/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "source_label": "API Découpage administratif (geo.api.gouv.fr)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Mairie - Fontainebleau",
+      "address": "40 rue Grande, 77300 Fontainebleau",
+      "commune_insee": "77186",
+      "telephone": "01 60 74 64 64",
+      "url": "https://www.fontainebleau.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/seine-et-marne/3a0e0817-ddb1-4747-8e11-2d1b060fce25",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    }
+  ],
+  "generated_at": "2026-11-18",
+  "sources": [
+    {
+      "label": "API Découpage administratif (geo.api.gouv.fr)",
+      "url": "https://geo.api.gouv.fr/departements/77/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Insee — recensement de la population (base communale)",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Annuaire de l'administration (DILA), base de données locales — département 77",
+      "url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/exports/json?where=startswith(code_insee_commune%2C%2277%22)&select=nom%2Cpivot%2Ccode_insee_commune%2Cadresse%2Ctelephone%2Csite_internet%2Curl_service_public%2Cadresse_courriel%2Cdate_modification",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "CNSA — Etablissements EHPAD, ESLD, résidences autonomie, accueils de jour (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "FINESS — extraction du fichier des établissements (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Unapei — carte des associations et établissements (carto.unapei.org)",
+      "url": "https://carto.unapei.org/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Île-de-France Mobilités — PAM Île-de-France",
+      "url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Alzheimer — associations départementales",
+      "url": "https://www.francealzheimer.org/association/qui-sommes-nous/contactez-votre-association-locale/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Parkinson — comités",
+      "url": "https://www.franceparkinson.fr/les-comites/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "APF France handicap Île-de-France — territoires",
+      "url": "https://iledefrance.apf-francehandicap.org/presentation-du-territoire",
+      "collected_at": "2026-09-20"
+    }
+  ]
+}

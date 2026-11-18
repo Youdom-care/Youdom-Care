@@ -22,6 +22,8 @@ import type { Agency } from "./territoires";
  *   pnpm data:local            télécharge (cache du jour réutilisé) et produit data/local/{code}.json
  *   pnpm data:local --offline  rejoue depuis data/raw/ sans réseau
  *   --date=AAAA-MM-JJ          fixe la date de génération (par défaut : aujourd'hui)
+ *   --ajouter                  n'écrit que les territoires sans fichier, ne touche ni ne retire les
+ *                              autres (leurs éditoriaux renvoient à des faits par index)
  * Sorties : data/local/{code}.json (vague 1), data/local/_quartiers-paris.json (vague 2, liste
  * seulement), data/raw/README.md (sources, dates, licences, état).
  * Les faits des arrondissements de Paris sont géocodés par la Base Adresse Nationale (ban.ts) :
@@ -51,6 +53,8 @@ const geocodedSchema = z.looseObject({
 interface Options {
   offline: boolean;
   today: string;
+  /** N'écrire que les fichiers absents (`--ajouter`). */
+  addOnly?: boolean;
 }
 
 function parseArgs(argv: readonly string[]): Options {
@@ -58,7 +62,7 @@ function parseArgs(argv: readonly string[]): Options {
   const dateArg = argv.find((a) => a.startsWith("--date="))?.slice("--date=".length);
   const today = dateArg ?? new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error(`--date invalide : ${today}`);
-  return { offline, today };
+  return { offline, today, addOnly: argv.includes("--ajouter") };
 }
 
 async function readJson<T>(file: string): Promise<T> {
@@ -117,7 +121,21 @@ async function runPipelineWithLog(rootDir: string, options: Options, urlLog: Url
   const manualFailures = options.offline ? [] : await checkManualSources();
   for (const failure of manualFailures) console.warn(`source manuelle à revérifier : ${failure}`);
 
-  const inputs = { geo, agencies, zones, insee, annuaire, cnsa, finess, paris, unapei, today: options.today };
+  const seedFile = await readJson<Seed>(path.join(rootDir, "data", "territoires.seed.json"));
+  const extraCodes = seedFile.regle_vague_1.communes_ajoutees?.codes ?? [];
+  const inputs = {
+    geo,
+    agencies,
+    zones,
+    insee,
+    annuaire,
+    cnsa,
+    finess,
+    paris,
+    unapei,
+    extraCodes,
+    today: options.today,
+  };
   // Premier assemblage : adresses de voie des arrondissements de Paris à soumettre à la BAN.
   const addresses = parisStreetAddresses(buildTerritories(inputs).files);
   const ban = await geocodeAddresses(rawDir, addresses, { offline: options.offline, today: options.today });
@@ -127,12 +145,20 @@ async function runPipelineWithLog(rootDir: string, options: Options, urlLog: Url
   // Écriture : les fichiers de territoires absents de la vague 1 sont retirés.
   await mkdir(outDir, { recursive: true });
   const produced = new Set(result.files.map((f) => `${f.code}.json`));
-  for (const name of await readdir(outDir)) {
-    if (/^(\d{2,5}|idf)\.json$/.test(name) && !produced.has(name)) await unlink(path.join(outDir, name));
+  const existing = new Set(await readdir(outDir));
+  if (!options.addOnly) {
+    for (const name of existing) {
+      if (/^(\d{2,5}|idf)\.json$/.test(name) && !produced.has(name)) await unlink(path.join(outDir, name));
+    }
   }
+  let written = 0;
   for (const file of result.files) {
-    await writeFile(path.join(outDir, `${file.code}.json`), `${JSON.stringify(file, null, 2)}\n`);
+    const name = `${file.code}.json`;
+    if (options.addOnly && existing.has(name)) continue;
+    await writeFile(path.join(outDir, name), `${JSON.stringify(file, null, 2)}\n`);
+    written += 1;
   }
+  if (options.addOnly) console.log(`--ajouter : ${written} fichier(s) écrit(s), les autres laissés tels quels.`);
 
   const seed = await readJson<Seed>(path.join(rootDir, "data", "territoires.seed.json"));
   const seedQuartierNames = new Map<number, string>();

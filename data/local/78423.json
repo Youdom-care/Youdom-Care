@@ -1,0 +1,335 @@
+{
+  "_lisezmoi": "Fichier produit par `pnpm data:local` (scripts/data/local) à partir des sources ouvertes listées dans `sources` : ne pas modifier à la main (docs/04 §5). Chaque fait porte sa source et sa date de collecte.",
+  "code": "78423",
+  "kind": "commune",
+  "nom": "Montigny-le-Bretonneux",
+  "chemin": "/aide-a-domicile/yvelines/montigny-le-bretonneux/",
+  "slug": "montigny-le-bretonneux",
+  "departement": "78",
+  "departement_nom": "Yvelines",
+  "codes_postaux": [
+    "78180"
+  ],
+  "parent": "78",
+  "epci": {
+    "code": "200058782",
+    "nom": "CA de Saint Quentin en Yvelines"
+  },
+  "centre": {
+    "lat": 48.7776,
+    "lng": 2.0252
+  },
+  "superficie_ha": 1070.01,
+  "population": 32465,
+  "demographie": {
+    "millesime": "2022",
+    "population": 32150,
+    "part_60_74": 16.7,
+    "part_75_89": 4.6,
+    "part_90_plus": 0.6,
+    "part_75_plus": 5.1,
+    "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+    "collected_at": "2026-11-18"
+  },
+  "agence_proche": {
+    "id": "puteaux",
+    "distance_km": 20.2
+  },
+  "communes_voisines": [
+    {
+      "code": "78621",
+      "nom": "Trappes",
+      "slug": "trappes",
+      "distance_km": 2.2,
+      "page": true
+    },
+    {
+      "code": "78688",
+      "nom": "Voisins-le-Bretonneux",
+      "slug": "voisins-le-bretonneux",
+      "distance_km": 2.5,
+      "page": false
+    },
+    {
+      "code": "78073",
+      "nom": "Bois-d'Arcy",
+      "slug": "bois-d-arcy",
+      "distance_km": 3.2,
+      "page": false
+    },
+    {
+      "code": "78297",
+      "nom": "Guyancourt",
+      "slug": "guyancourt",
+      "distance_km": 3.6,
+      "page": false
+    },
+    {
+      "code": "78545",
+      "nom": "Saint-Cyr-l'École",
+      "slug": "saint-cyr-l-ecole",
+      "distance_km": 4.4,
+      "page": true
+    },
+    {
+      "code": "78242",
+      "nom": "Fontenay-le-Fleury",
+      "slug": "fontenay-le-fleury",
+      "distance_km": 4.7,
+      "page": false
+    },
+    {
+      "code": "78208",
+      "nom": "Élancourt",
+      "slug": "elancourt",
+      "distance_km": 4.7,
+      "page": true
+    },
+    {
+      "code": "78356",
+      "nom": "Magny-les-Hameaux",
+      "slug": "magny-les-hameaux",
+      "distance_km": 4.8,
+      "page": false
+    }
+  ],
+  "vague": 1,
+  "motif_vague": "demande",
+  "facts": [
+    {
+      "type": "demographie",
+      "label": "Part des 60-74 ans",
+      "value": "16,7 % de la population",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Part des 75 ans et plus",
+      "value": "5,1 % de la population (75-89 ans : 4,6 % ; 90 ans ou plus : 0,6 %)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Population (2022)",
+      "value": "32 150 habitants (Montigny-le-Bretonneux)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "mdph",
+      "label": "Maison départementale des personnes handicapées (MDPH) - Yvelines",
+      "address": "78539 Buc Cedex",
+      "commune_insee": "78646",
+      "telephone": "08 01 80 11 00",
+      "url": "https://www.yvelines.fr/fiche/maison-departementale-des-personnes-handicapees-mdph-78/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/yvelines/046d0e8b-e504-475b-af3c-8faec008c5f9",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "aide-departementale",
+      "label": "Conseil départemental - Yvelines",
+      "address": "2 place André-Mignot, Hôtel du département, 78000 Versailles",
+      "commune_insee": "78646",
+      "telephone": "01 39 07 78 78",
+      "url": "https://www.yvelines.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/yvelines/1f6be280-273d-46ec-bc5e-a16dbabbee56",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "ehpad",
+      "label": "EHPAD Château de la Couldre",
+      "value": "EHPAD · Hébergement temporaire · Unité Alzheimer — 88 places",
+      "address": "Rue de la Couldre, 78180 MONTIGNY LE BRETONNEUX",
+      "telephone": "01 30 48 25 20",
+      "url": "https://www.korian.fr/maison-retraite/ehpad-korian-chateau-de-la-couldre-montigny-le-bretonneux-78180/",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ehpad",
+      "label": "EHPAD Korian Quieta",
+      "value": "EHPAD · Unité Alzheimer — 78 places",
+      "address": "9 allée du Queyras, 78180 MONTIGNY LE BRETONNEUX",
+      "telephone": "01 30 96 95 95",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "source_label": "CNSA, data.gouv.fr — établissements pour personnes âgées (publication du 11/11/2020)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "hopital",
+      "label": "CH SPECIALISE LUTTE MALADIES MENTALES PASCAL",
+      "value": "Centre Hospitalier (C.H.) — à 3,2 km à vol d'oiseau (Bois-d'Arcy)",
+      "address": "15 rue BLAISE PASCAL, 78390 BOIS D ARCY",
+      "commune_insee": "78073",
+      "telephone": "01 30 14 50 84",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "hopital",
+      "label": "HOPITAL DE JOUR TRAPPES",
+      "value": "Centre Hospitalier (C.H.) — à 2,2 km à vol d'oiseau (Trappes)",
+      "address": "9 rue PIERRE SEMARD, 78190 TRAPPES",
+      "commune_insee": "78621",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "transport-adapte",
+      "label": "PAM Île-de-France — transport à la demande pour personnes à mobilité réduite",
+      "value": "Service régional d'Île-de-France Mobilités couvrant les huit départements. Réservation au 0800 00 18 18 (service et appel gratuits, 7 h à 20 h), inscription en ligne ou par courrier. Ouvert notamment aux titulaires d'une carte mobilité inclusion mention invalidité ou d'une carte d'invalidité (taux ≥ 80 %) et aux personnes âgées classées en GIR 1 à 4.",
+      "address": "Agence commerciale : 24 allée Vivaldi, 75012 Paris",
+      "telephone": "0800 00 18 18",
+      "url": "https://pam.iledefrance-mobilites.fr/",
+      "source_url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "source_label": "Île-de-France Mobilités — PAM (pages « éligibilité » et « agences PAM »)",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "ADAPEI 78",
+      "value": "Réseau Unapei — association de parents non gestionnaire",
+      "address": "2 bis Pl. de Touraine, 78000 VERSAILLES",
+      "telephone": "06 25 52 52 27",
+      "url": "https://adapei78.com",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APEI de Vélizy",
+      "value": "Réseau Unapei — association de parents non gestionnaire",
+      "address": "7 rue Eugène Janneton, 78140 VELIZY",
+      "telephone": "06 75 72 11 00",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APEI de Versailles et Des Communes Environnantes",
+      "value": "Réseau Unapei — association de parents non gestionnaire",
+      "address": "APEI DE VERSAILLES 2 Bis Place De Touraine Maison des associations, 78000 VERSAILLES",
+      "telephone": "06 12 29 31 37",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Alzheimer Yvelines",
+      "value": "Association départementale France Alzheimer : accueil et écoute des familles",
+      "address": "6 place Royale, 78000 Versailles",
+      "telephone": "01 39 50 03 86",
+      "url": "https://www.francealzheimer.org/yvelines/",
+      "source_url": "https://www.francealzheimer.org/yvelines/",
+      "source_label": "France Alzheimer — page « Contactez votre association locale » et page départementale",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Parkinson — Comité des Yvelines (78)",
+      "value": "Comité départemental de bénévoles (Élancourt)",
+      "telephone": "07 64 76 28 56",
+      "url": "https://www.franceparkinson.fr/comite-78/",
+      "source_url": "https://www.franceparkinson.fr/les-comites/",
+      "source_label": "France Parkinson — page « Les comités »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Intercommunalité",
+      "value": "CA de Saint Quentin en Yvelines",
+      "source_url": "https://geo.api.gouv.fr/departements/78/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "source_label": "API Découpage administratif (geo.api.gouv.fr)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Mairie - Montigny-le-Bretonneux",
+      "address": "66 rue de la Mare-aux-Carats, Hôtel de Ville, 78180 Montigny-le-Bretonneux",
+      "commune_insee": "78423",
+      "telephone": "01 39 30 31 32",
+      "url": "http://www.montigny78.fr",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/yvelines/5e70e5bf-1865-48ed-a75d-b767b7db8e47",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    }
+  ],
+  "generated_at": "2026-11-18",
+  "sources": [
+    {
+      "label": "API Découpage administratif (geo.api.gouv.fr)",
+      "url": "https://geo.api.gouv.fr/departements/78/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Insee — recensement de la population (base communale)",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Annuaire de l'administration (DILA), base de données locales — département 78",
+      "url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/exports/json?where=startswith(code_insee_commune%2C%2278%22)&select=nom%2Cpivot%2Ccode_insee_commune%2Cadresse%2Ctelephone%2Csite_internet%2Curl_service_public%2Cadresse_courriel%2Cdate_modification",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "CNSA — Etablissements EHPAD, ESLD, résidences autonomie, accueils de jour (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/etablissements-ehpad-esld-residences-autonomie-accueils-de-jour/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "FINESS — extraction du fichier des établissements (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Unapei — carte des associations et établissements (carto.unapei.org)",
+      "url": "https://carto.unapei.org/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Île-de-France Mobilités — PAM Île-de-France",
+      "url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Alzheimer — associations départementales",
+      "url": "https://www.francealzheimer.org/association/qui-sommes-nous/contactez-votre-association-locale/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Parkinson — comités",
+      "url": "https://www.franceparkinson.fr/les-comites/",
+      "collected_at": "2026-09-20"
+    }
+  ]
+}

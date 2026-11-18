@@ -1,0 +1,319 @@
+{
+  "_lisezmoi": "Fichier produit par `pnpm data:local` (scripts/data/local) à partir des sources ouvertes listées dans `sources` : ne pas modifier à la main (docs/04 §5). Chaque fait porte sa source et sa date de collecte.",
+  "code": "95637",
+  "kind": "commune",
+  "nom": "Vauréal",
+  "chemin": "/aide-a-domicile/val-d-oise/vaureal/",
+  "slug": "vaureal",
+  "departement": "95",
+  "departement_nom": "Val-d'Oise",
+  "codes_postaux": [
+    "95490"
+  ],
+  "parent": "95",
+  "epci": {
+    "code": "249500109",
+    "nom": "CA de Cergy-Pontoise"
+  },
+  "centre": {
+    "lat": 49.0293,
+    "lng": 2.0254
+  },
+  "superficie_ha": 374.37,
+  "population": 16079,
+  "demographie": {
+    "millesime": "2022",
+    "population": 16079,
+    "part_60_74": 15,
+    "part_75_89": 2.6,
+    "part_90_plus": 0.2,
+    "part_75_plus": 2.8,
+    "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+    "collected_at": "2026-11-18"
+  },
+  "agence_proche": {
+    "id": "puteaux",
+    "distance_km": 23
+  },
+  "communes_voisines": [
+    {
+      "code": "95127",
+      "nom": "Cergy",
+      "slug": "cergy",
+      "distance_km": 1.7,
+      "page": true
+    },
+    {
+      "code": "95074",
+      "nom": "Boisemont",
+      "slug": "boisemont",
+      "distance_km": 2,
+      "page": false
+    },
+    {
+      "code": "95323",
+      "nom": "Jouy-le-Moutier",
+      "slug": "jouy-le-moutier",
+      "distance_km": 2.1,
+      "page": false
+    },
+    {
+      "code": "95183",
+      "nom": "Courdimanche",
+      "slug": "courdimanche",
+      "distance_km": 2.3,
+      "page": false
+    },
+    {
+      "code": "95450",
+      "nom": "Neuville-sur-Oise",
+      "slug": "neuville-sur-oise",
+      "distance_km": 2.9,
+      "page": false
+    },
+    {
+      "code": "78382",
+      "nom": "Maurecourt",
+      "slug": "maurecourt",
+      "distance_km": 3.7,
+      "page": false
+    },
+    {
+      "code": "95388",
+      "nom": "Menucourt",
+      "slug": "menucourt",
+      "distance_km": 3.8,
+      "page": false
+    },
+    {
+      "code": "95510",
+      "nom": "Puiseux-Pontoise",
+      "slug": "puiseux-pontoise",
+      "distance_km": 4.2,
+      "page": false
+    }
+  ],
+  "vague": 1,
+  "motif_vague": "demande",
+  "facts": [
+    {
+      "type": "demographie",
+      "label": "Part des 60-74 ans",
+      "value": "15 % de la population",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Part des 75 ans et plus",
+      "value": "2,8 % de la population (75-89 ans : 2,6 % ; 90 ans ou plus : 0,2 %)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "demographie",
+      "label": "Population (2022)",
+      "value": "16 079 habitants (Vauréal)",
+      "source_url": "https://www.insee.fr/fr/statistiques/8581696",
+      "source_label": "Insee, recensement de la population 2022 (base « Évolution et structure de la population »)",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "ccas",
+      "label": "Centre communal d'action sociale (CCAS) - Vauréal",
+      "address": "36 Mail Mendès France, 95490 Vauréal",
+      "commune_insee": "95637",
+      "telephone": "01 34 24 53 88",
+      "url": "https://vaureal.fr/au-quotidien/solidarite/centre-communal-daction-sociale",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/34e3e86d-aea7-4fd7-8457-93b2a17b31f6",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    },
+    {
+      "type": "mdph",
+      "label": "Maison départementale des personnes handicapées (MDPH) - Val-d'Oise",
+      "address": "Conseil départemental du Val d'Oise, Bâtiment H, 95032 Cergy-Pontoise Cedex",
+      "commune_insee": "95127",
+      "url": "https://www.mdph.valdoise.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/c173b0fc-8cb8-4653-8114-1152912a759b",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "aide-departementale",
+      "label": "Conseil départemental - Val-d'Oise",
+      "address": "2 avenue du Parc, Hôtel du département, 95000 Cergy-Pontoise",
+      "commune_insee": "95127",
+      "telephone": "01 34 25 30 30",
+      "url": "https://www.valdoise.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/ac0d4c93-2188-459d-92f3-6253bc77eac6",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "hopital",
+      "label": "HOPITAL DE JOUR FRANCOIS VILLON",
+      "value": "Centre Hospitalier (C.H.) — à 1,7 km à vol d'oiseau (Cergy)",
+      "address": "10 rue DE L ECLIPSE, 95800 CERGY",
+      "commune_insee": "95127",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "hopital",
+      "label": "HOPITAL NOVO SITE PONTOISE",
+      "value": "Centre Hospitalier (C.H.) — à 5,8 km à vol d'oiseau (Pontoise)",
+      "address": "6 avenue DE L ILE DE FRANCE, 95300 PONTOISE",
+      "commune_insee": "95500",
+      "telephone": "01 30 75 40 40",
+      "source_url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "source_label": "FINESS, data.gouv.fr (extraction du 12/05/2026)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "transport-adapte",
+      "label": "PAM Île-de-France — transport à la demande pour personnes à mobilité réduite",
+      "value": "Service régional d'Île-de-France Mobilités couvrant les huit départements. Réservation au 0800 00 18 18 (service et appel gratuits, 7 h à 20 h), inscription en ligne ou par courrier. Ouvert notamment aux titulaires d'une carte mobilité inclusion mention invalidité ou d'une carte d'invalidité (taux ≥ 80 %) et aux personnes âgées classées en GIR 1 à 4.",
+      "address": "Agence commerciale : 24 allée Vivaldi, 75012 Paris",
+      "telephone": "0800 00 18 18",
+      "url": "https://pam.iledefrance-mobilites.fr/",
+      "source_url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "source_label": "Île-de-France Mobilités — PAM (pages « éligibilité » et « agences PAM »)",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "APED L'Espoir",
+      "value": "Réseau Unapei — association de parents gestionnaire",
+      "address": "SIEGE SOCIAL 1 IMPASSE DU PETIT MOULIN, 95340 PERSAN",
+      "telephone": "01 30 28 48 81",
+      "url": "http://www.aped-espoir.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "Association Haarp",
+      "value": "Réseau Unapei — organisme et association de parents gestionnaire",
+      "address": "HANDICAP AUTISME ACCOMPAGNEMENT RESPECT ET PARTAGE 31 ROUTE STRATEGIQUE, 95240 CORMEILLES EN PARISIS",
+      "telephone": "01 39 31 59 96",
+      "url": "https://www.haarp.fr",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "Association le Colombier",
+      "value": "Réseau Unapei — association de parents non gestionnaire",
+      "address": "92 rue de Montmagny, 95410 Groslay",
+      "telephone": "01 39 84 18 45",
+      "source_url": "https://carto.unapei.org/",
+      "source_label": "Unapei, carte « Près de chez vous » (carto.unapei.org)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Alzheimer Val-d'Oise",
+      "value": "Association départementale France Alzheimer : accueil et écoute des familles",
+      "address": "16 rue Ampère, bâtiment A, 95000 Pontoise",
+      "telephone": "06 70 94 18 84",
+      "url": "https://www.francealzheimer.org/valdoise/",
+      "source_url": "https://www.francealzheimer.org/valdoise/",
+      "source_label": "France Alzheimer — page « Contactez votre association locale » et page départementale",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "association",
+      "label": "France Parkinson — Comité du Val-d'Oise (95)",
+      "value": "Comité départemental de bénévoles (Saint-Leu-la-Forêt)",
+      "telephone": "07 69 41 99 94",
+      "url": "https://www.franceparkinson.fr/comite-95/",
+      "source_url": "https://www.franceparkinson.fr/les-comites/",
+      "source_label": "France Parkinson — page « Les comités »",
+      "collected_at": "2026-09-20",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Intercommunalité",
+      "value": "CA de Cergy-Pontoise",
+      "source_url": "https://geo.api.gouv.fr/departements/95/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "source_label": "API Découpage administratif (geo.api.gouv.fr)",
+      "collected_at": "2026-11-18",
+      "in_territory": false
+    },
+    {
+      "type": "autre",
+      "label": "Mairie - Vauréal",
+      "address": "1 place du Coeur-Battant, 95490 Vauréal",
+      "commune_insee": "95637",
+      "telephone": "01 34 24 53 53",
+      "url": "https://vaureal.fr/",
+      "source_url": "https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/dd6a7b83-ed3e-46a9-bb6b-dd2f210fb8c3",
+      "source_label": "Annuaire de l'administration (DILA), base de données locales",
+      "collected_at": "2026-11-18",
+      "in_territory": true
+    }
+  ],
+  "generated_at": "2026-11-18",
+  "sources": [
+    {
+      "label": "API Découpage administratif (geo.api.gouv.fr)",
+      "url": "https://geo.api.gouv.fr/departements/95/communes?fields=nom,code,codesPostaux,population,centre,surface,codeEpci&format=json",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Insee — recensement de la population (base communale)",
+      "url": "https://www.insee.fr/fr/statistiques/8581696",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Annuaire de l'administration (DILA), base de données locales — département 95",
+      "url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/exports/json?where=startswith(code_insee_commune%2C%2295%22)&select=nom%2Cpivot%2Ccode_insee_commune%2Cadresse%2Ctelephone%2Csite_internet%2Curl_service_public%2Cadresse_courriel%2Cdate_modification",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "FINESS — extraction du fichier des établissements (data.gouv.fr)",
+      "url": "https://www.data.gouv.fr/fr/datasets/finess-extraction-du-fichier-des-etablissements/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Unapei — carte des associations et établissements (carto.unapei.org)",
+      "url": "https://carto.unapei.org/",
+      "collected_at": "2026-11-18"
+    },
+    {
+      "label": "Île-de-France Mobilités — PAM Île-de-France",
+      "url": "https://pam.iledefrance-mobilites.fr/inscription/eligibilite",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Alzheimer — associations départementales",
+      "url": "https://www.francealzheimer.org/association/qui-sommes-nous/contactez-votre-association-locale/",
+      "collected_at": "2026-09-20"
+    },
+    {
+      "label": "France Parkinson — comités",
+      "url": "https://www.franceparkinson.fr/les-comites/",
+      "collected_at": "2026-09-20"
+    }
+  ]
+}
