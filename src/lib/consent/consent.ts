@@ -125,55 +125,11 @@ export function saveConsent(choice: ConsentChoice, now = Date.now()): void {
 }
 
 /**
- * Pays où le refus par défaut s'impose : les 27 de l'Union, les trois autres États de l'Espace
- * économique européen (Islande, Liechtenstein, Norvège), le Royaume-Uni et la Suisse. Ailleurs,
- * l'état par défaut est l'acceptation (demande d'Arcel du 12/11/2026) : un réglage par `region`
- * de Consent Mode, le plus précis l'emportant sur le réglage général quel que soit l'ordre.
- *
- * À savoir : le site s'adresse à Paris et à l'Île-de-France. L'écrasante majorité des visites vient
- * donc d'un pays de cette liste, et y reste soumise au refus par défaut tant que le bandeau n'a pas
- * répondu. Ce réglage ne change donc presque rien au taux de consentement mesuré.
- */
-export const CONSENT_DENIED_REGIONS = [
-  "AT",
-  "BE",
-  "BG",
-  "HR",
-  "CY",
-  "CZ",
-  "DK",
-  "EE",
-  "FI",
-  "FR",
-  "DE",
-  "GR",
-  "HU",
-  "IE",
-  "IT",
-  "LV",
-  "LT",
-  "LU",
-  "MT",
-  "NL",
-  "PL",
-  "PT",
-  "RO",
-  "SK",
-  "SI",
-  "ES",
-  "SE",
-  "IS",
-  "LI",
-  "NO",
-  "GB",
-  "CH",
-] as const;
-
-/**
- * Script en ligne posé dans `<head>` **avant** toute balise Google : état par défaut (refusé dans
- * l'EEE, le Royaume-Uni et la Suisse ; accepté ailleurs), puis le choix déjà enregistré s'il est
- * valable, puis seulement le chargement de `gtag.js`. Écrit à la main (aucun import) : il
- * s'exécute avant React.
+ * Script en ligne posé dans `<head>` **avant** toute balise Google : état par défaut refusé
+ * **partout** (D-109, 18/11/2026 : l'acceptation par défaut hors de l'EEE, du Royaume-Uni et de la
+ * Suisse, posée le 12/11, est retirée — personne n'est compté comme ayant accepté avant d'avoir
+ * répondu au bandeau), puis le choix déjà enregistré s'il est valable, puis seulement le chargement
+ * de `gtag.js`. Écrit à la main (aucun import) : il s'exécute avant React.
  *
  * Le chargeur `gtag.js` est injecté **par ce script**, et non par une balise `<script async>`
  * voisine : mesuré le 12/11/2026 sur la production, Next rendait la balise `async` **avant** cet
@@ -181,25 +137,17 @@ export const CONSENT_DENIED_REGIONS = [
  * Injecté ici, l'ordre ne dépend plus de personne.
  */
 export function consentDefaultScript(adsId: string = GOOGLE_ADS_ID): string {
-  const deniedRegions = JSON.stringify({
+  const denied = JSON.stringify({
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
     analytics_storage: "denied",
-    region: CONSENT_DENIED_REGIONS,
     wait_for_update: 500,
-  });
-  const grantedElsewhere = JSON.stringify({
-    ad_storage: "granted",
-    ad_user_data: "granted",
-    ad_personalization: "granted",
-    analytics_storage: "granted",
   });
   return [
     "window.dataLayer=window.dataLayer||[];",
     "function gtag(){dataLayer.push(arguments);}",
-    `gtag('consent','default',${deniedRegions});`,
-    `gtag('consent','default',${grantedElsewhere});`,
+    `gtag('consent','default',${denied});`,
     "gtag('set','ads_data_redaction',true);",
     "gtag('set','url_passthrough',true);",
     "try{",

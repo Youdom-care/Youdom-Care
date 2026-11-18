@@ -53,6 +53,7 @@ pnpm data:local     # pipeline de données ouvertes pour les pages locales
 
 - Branches `phase/NN-slug`, PR vers `main`, fusion en squash, tag `phase-NN`.
 - Commits conventionnels en français, atomiques, avec périmètre : `seo(local): plan de site par département`.
+- Auteur des commits : `Youdom Care <info@youdom-care.com>` (seul auteur que le compte Vercel déploie). **Aucune ligne `Co-Authored-By`, aucune mention de Claude ni de `noreply@anthropic.com`** dans un message de commit ou de PR : le hook `commit-msg` les refuse (demande d'Arcel, D-109).
 - Code et identifiants en anglais ; contenu, URL et commentaires métier en français. URL en minuscules, avec tirets, sans accents, barre oblique finale.
 - Un composant = un dossier (`Component.tsx`, `Component.test.tsx`), composants serveur par défaut, `"use client"` seulement pour l'interactivité.
 - Aucune dépendance ajoutée sans ligne dans `docs/DECISIONS.md` (nom, raison, poids).

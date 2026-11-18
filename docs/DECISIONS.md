@@ -2499,3 +2499,18 @@ Une promesse qu'on ne peut pas tenir ne se garde pas, même quand elle flatte. C
 ce site — aucune donnée de santé chez un annonceur — ne dépend d'aucun réglage Google : elle est
 dans le code, et elle est intacte.
 
+
+## D-109 — Refus par défaut partout, et aucune attribution à Claude dans les commits (18/11/2026)
+
+Arcel signale deux erreurs dans les commits du 12 au 16/11 :
+
+- **Consentement** : D-105 bornait le refus par défaut à l'EEE, au Royaume-Uni et à la Suisse,
+  avec une acceptation par défaut ailleurs. C'est retiré : un seul `gtag('consent','default')`,
+  tout refusé, sans `region`. Personne n'est compté comme ayant accepté avant d'avoir répondu au
+  bandeau. Le reste de D-105 est gardé (ordre état par défaut → `gtag.js`, `consent_update`,
+  `url_passthrough`, `ads_data_redaction`).
+- **Commits** : les cinq commits portaient `Co-Authored-By: Claude … <noreply@anthropic.com>`,
+  qu'Arcel avait demandé de ne plus voir. Le hook `.husky/commit-msg` refuse désormais tout message
+  qui contient `Co-Authored-By`, `noreply@anthropic` ou « Generated with Claude », et CLAUDE.md le
+  dit. Les cinq commits déjà poussés gardent la mention : la retirer imposerait de réécrire
+  l'historique de `main` et de le forcer, ce qui n'a pas été fait.

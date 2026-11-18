@@ -54,12 +54,12 @@ describe("consentement Google (D-102)", () => {
       "analytics_storage",
     ]) {
       expect(defaults).toContain(`"${signal}":"denied"`);
-      expect(defaults).toContain(`"${signal}":"granted"`);
     }
-    // Refus borné à l'EEE, au Royaume-Uni et à la Suisse ; acceptation ailleurs (12/11/2026).
-    expect(defaults).toContain('"region":["AT"');
-    expect(defaults).toContain('"CH"]');
-    expect(defaults.indexOf('"region"')).toBeLessThan(defaults.lastIndexOf("'consent','default'"));
+    // Refus par défaut partout, sans exception par pays (18/11/2026, D-109) : un seul état par
+    // défaut, et aucun « granted » avant la réponse du visiteur.
+    expect(defaults.match(/'consent','default'/g)).toHaveLength(1);
+    expect(defaults).not.toContain('"region"');
+    expect(defaults).not.toContain(':"granted"');
     // Le chargeur gtag.js est injecté par ce script, donc forcément après l'état par défaut.
     expect(defaults.indexOf("googletagmanager.com/gtag/js")).toBeGreaterThan(
       defaults.lastIndexOf("'consent','default'"),

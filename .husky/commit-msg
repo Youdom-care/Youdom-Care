@@ -1,1 +1,7 @@
+# Aucune attribution à Claude dans les commits (demande d'Arcel, D-109) : ni Co-Authored-By, ni
+# adresse noreply@anthropic.com. Les commits sont signés « Youdom Care <info@youdom-care.com> ».
+if grep -qiE "co-authored-by|noreply@anthropic|generated with .?claude" "$1"; then
+  echo "commit-msg : retirez la ligne Co-Authored-By / la mention de Claude (D-109)." >&2
+  exit 1
+fi
 pnpm exec commitlint --edit "$1"
