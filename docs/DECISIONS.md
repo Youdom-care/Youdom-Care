@@ -2514,3 +2514,24 @@ Arcel signale deux erreurs dans les commits du 12 au 16/11 :
   qui contient `Co-Authored-By`, `noreply@anthropic` ou « Generated with Claude », et CLAUDE.md le
   dit. Les cinq commits déjà poussés gardent la mention : la retirer imposerait de réécrire
   l'historique de `main` et de le forcer, ce qui n'a pas été fait.
+
+## D-110 — 73 communes ajoutées à la demande d'Arcel, publiées par lots (18/11/2026)
+
+Arcel a fourni une liste de 156 villes. 79 avaient déjà une page. Château-Thierry (Aisne, hors
+Île-de-France) et La Varenne-Saint-Hilaire (quartier de Saint-Maur-des-Fossés, déjà couvert)
+n'en reçoivent pas ; Antony, Bagneux, Bois-Colombes, Champs-sur-Marne et Bondoufle sont rangées
+dans leur vrai département. Restent **73 communes**.
+
+- **Données** : `data/territoires.seed.json > regle_vague_1 > communes_ajoutees` liste leurs codes
+  INSEE ; `selectWave1` leur donne le motif `demande`. `pnpm data:local --ajouter` n'écrit que les
+  fichiers absents : les 131 pages existantes ne sont ni réécrites ni retirées (leurs éditoriaux
+  renvoient à des faits par index). Les 73 fichiers de données sont produits d'un coup ; une page
+  n'est construite que lorsque son éditorial existe.
+- **Éditoriaux** : écrits commune par commune à partir des seuls faits sourcés, par lots d'un
+  département. Lot 1 (Hauts-de-Seine, 8 pages) : Antony, Bagneux, Clamart, Malakoff, Montrouge,
+  Châtenay-Malabry, Saint-Cloud, Sèvres. Similarité maximale 0,03 à 0,05 (seuil 0,30), 1 039 à
+  1 076 mots, 18 à 24 faits sourcés par page. Aucun numéro de téléphone dans le texte : ils sont
+  dans le bloc des ressources, et le contrôle des chiffres les refuse dans la prose.
+- **Pas de pages « service × ville »** : des milliers de pages ne différant que par le nom de la
+  ville relèvent des pages satellites et du contenu à grande échelle que Google sanctionne. Chaque
+  page de commune présente les services et renvoie à leurs pages.
