@@ -3,8 +3,8 @@ import { consentDefaultScript, googleAdsConfigScript, gtmScript } from "@/lib/co
 /*
  * Google Tag Manager et la balise Google Ads (D-102), dans `<head>` et en production seulement
  * (`RootLayout`) :
- *  1. l'état de consentement par défaut — refusé dans l'EEE, au Royaume-Uni et en Suisse, accepté
- *     ailleurs — puis le choix déjà enregistré, puis le chargement de `gtag.js` ;
+ *  1. l'état de consentement par défaut — refusé partout (D-109) — puis le choix déjà enregistré,
+ *     puis le chargement de `gtag.js` ;
  *  2. la configuration du compte Google Ads ;
  *  3. le code officiel de GTM, qui pousse `gtm.start` / `gtm.js` (déclencheur « All Pages ») et
  *     charge les **deux** conteneurs : les conversions Google Ads et la mesure d'audience GA4.
