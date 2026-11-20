@@ -93,6 +93,7 @@ export async function accompagnementLinks(): Promise<AccompagnementLink[]> {
   return pages.map((meta) => ({
     chemin: meta.chemin,
     libelle: meta.libelle_court ?? meta.h1,
+    ...(meta.description ? { description: meta.description } : {}),
     ...(meta.icone ? { icone: meta.icone } : {}),
   }));
 }

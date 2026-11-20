@@ -62,15 +62,16 @@ describe("LocalTemplate", () => {
       .map((h) => h.textContent);
     expect(headings).toEqual([
       "Oui, nous intervenons à Exempleville.",
-      "Vivre à domicile à Exempleville",
-      "Nos accompagnements à Exempleville",
-      "Un exemple de semaine",
+      "Ce que nous faisons pour vous à Exempleville",
+      "Comment ça se passe",
       "Les aides du département",
+      "Un exemple de semaine",
+      "Notre aide à domicile à Exempleville, en détail",
       "Communes voisines",
       "Questions locales",
       "Être rappelé(e)",
     ]);
-    // 27/09/2026 : « Les ressources près de chez vous » est retiré ; il reste huit H2.
+    // D-111 : services, déroulé et aides avant le texte local ; « Vos repères » descend.
     expect(screen.getByText(localEditorialExemple.sous_titre)).toBeInTheDocument();
     expect(document.querySelector("main")).toHaveAttribute(
       "data-local",
@@ -105,7 +106,7 @@ describe("LocalTemplate", () => {
     render(<LocalTemplate data={data()} />);
     const grids = document.querySelectorAll("[data-local-facts]");
     const ids = [...grids].map((grid) => grid.getAttribute("data-local-facts"));
-    expect(ids).toEqual(["reperes", "aides"]);
+    expect(ids).toEqual(["aides", "reperes"]);
     // Repères : démographie (population + parts) et faits « vie locale ».
     const reperes = document.querySelector('[data-local-facts="reperes"]');
     /*

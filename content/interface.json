@@ -461,8 +461,8 @@
       "voir_agence": "Voir l'agence {nom}",
       "appeler": "Appeler le {téléphone}"
     },
-    "vivre_h2": "Vivre à domicile {lieu}",
-    "vivre_ancre": "Ce qui existe {lieu}",
+    "vivre_h2": "Notre aide à domicile {lieu}, en détail",
+    "vivre_ancre": "Nos services {lieu}",
     "sommaire_h3": "Sur cette page",
     "reperes_h3": "Repères chiffrés, avec leurs sources",
     "demographie": {
@@ -505,8 +505,35 @@
         "autre": "Autres repères"
       }
     },
-    "accompagnements_h2": "Nos accompagnements {lieu}",
-    "accompagnements_texte": "Choisissez la page qui décrit votre situation : chacune explique ce que nous faisons, concrètement, et ce que nous ne faisons pas.",
+    "accompagnements_h2": "Ce que nous faisons pour vous {lieu}",
+    "accompagnements_texte": "Personne âgée, maladie de la mémoire, handicap, sortie d'hôpital ou besoin de souffler : choisissez votre situation, chaque page détaille ce que fait l'auxiliaire de vie.",
+    "garanties": [
+      "Visite d'évaluation et devis gratuits",
+      "Intervenants formés, les mêmes visages d'une semaine à l'autre",
+      "Cahier de liaison tenu à chaque passage",
+      "Sans engagement de durée, planning ajustable",
+      "La moitié des sommes versées en crédit d'impôt"
+    ],
+    "etapes_h2": "Comment ça se passe",
+    "etapes": [
+      {
+        "titre": "Vous nous appelez",
+        "texte": "Par téléphone ou avec le formulaire de rappel. Vous nous décrivez la situation en quelques minutes : qui a besoin d'aide, pour quoi, à quels moments."
+      },
+      {
+        "titre": "Une visite gratuite chez vous",
+        "texte": "Un responsable vient au domicile, rencontre la personne et ses proches, regarde le logement et les habitudes. Il vous aide aussi à repérer les aides possibles."
+      },
+      {
+        "titre": "Un devis clair, sans engagement",
+        "texte": "Vous recevez un devis détaillé, passage par passage, avec le montant restant après crédit d'impôt et aides. Vous décidez à votre rythme."
+      },
+      {
+        "titre": "Une intervenante régulière",
+        "texte": "L'intervenante vient aux horaires convenus et tient un cahier de liaison. Le planning évolue avec les besoins, et vous pouvez demander un autre intervenant à tout moment."
+      }
+    ],
+    "sources_resume": "Sources des chiffres et des lieux cités sur cette page",
     "exemple_h2": "Un exemple de semaine",
     "exemple_texte": "Une semaine type choisie pour illustrer le profil du territoire. Les jours, les horaires et les gestes dépendent de la personne : nous les ajustons ensemble, puis au fil des mois.",
     "aides_h2": "Les aides du département",

@@ -6,7 +6,6 @@ import { FAQ } from "@/components/blocks/FAQ/FAQ";
 import { Hero } from "@/components/blocks/Hero/Hero";
 import { HeroSection } from "@/components/blocks/Hero/HeroSection";
 import { heroPhotoSizes, sceneByTerritory, sceneTint } from "@/components/blocks/Hero/hero-scene";
-import { TerritorySearch } from "@/components/blocks/TerritorySearch/TerritorySearch";
 import { formatFrenchDate } from "@/components/blocks/SourcesList/SourcesList";
 import { WeekPlanner } from "@/components/blocks/WeekPlanner/WeekPlanner";
 import { WeekStory } from "@/components/blocks/WeekStory/WeekStory";
@@ -25,7 +24,7 @@ import type { Agency, Aid, InterfaceTexts, Navigation, WeekExample } from "@/con
 import { cn } from "@/lib/cn";
 import { formatFrenchPhone, toTelHref } from "@/lib/phone";
 import { LocalFactsGrid } from "./LocalFactsGrid";
-import { editorialHeadings, Markdown } from "./Markdown";
+import { Markdown } from "./Markdown";
 import { localHeroPhoto } from "./local-photos";
 import {
   aidFactTypes,
@@ -61,6 +60,8 @@ export interface AccompagnementLink {
   chemin: string;
   libelle: string;
   icone?: string;
+  /** Phrase de la page service (`description`), affichée sous le libellé (D-111). */
+  description?: string;
 }
 
 export interface LocalTemplateData {
@@ -211,23 +212,10 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
    * toujours sa couleur.
    */
   const heroScene = sceneByTerritory(data.departement ?? data.code);
-  const searchTexts = { ...texts.recherche_commune, hors: texts.formulaires.hors_idf };
   /*
-   * Interaction immédiate du hero (brief docs/design/BRIEF_LIQUID_GLASS.md §4) : la recherche de
-   * commune, au clavier. La réponse « Oui, nous intervenons à … » et la phrase d'agence **ne sont
-   * plus ici** : elles titrent le bloc immédiatement suivant, et les lire deux fois en deux écrans
-   * donnait à 131 pages un air de copie (audit des Hero du 13/10/2026, D-087). Aucun fait nouveau :
-   * les textes sont ceux de content/interface.json, l'agence celle du pipeline.
+   * D-111 (20/11/2026) : plus de recherche de commune dans le hero. Le visiteur est déjà sur la
+   * page de sa commune ; le hero dit ce que nous faisons pour lui, et les boutons l'y mènent.
    */
-  const heroAnswer = (
-    <div data-local-reponse-hero="">
-      <TerritorySearch
-        className="mt-3"
-        texts={searchTexts}
-        agencies={agency ? { [agency.id]: agency.nom } : {}}
-      />
-    </div>
-  );
   const rappelTexts = {
     ...texts.formulaires,
     ...texts.formulaires.rappel,
@@ -264,8 +252,6 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
       : []),
   ];
 
-  const sommaire = editorialHeadings(editorial.zone_editoriale);
-
   return (
     <main
       id="contenu"
@@ -276,7 +262,7 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
     >
       {/* D-034 : pas de bandeau d'avertissement visible. La page est indexable et listée dans son
           plan de site départemental depuis D-035. */}
-      {/* 1. Bannière locale : scène du territoire, réponse immédiate et recherche dans le hero. */}
+      {/* 1. Bannière locale : scène du territoire, accroche propre à la commune, appel à l'action. */}
       <HeroSection scene={heroScene} aria-label={surtitle}>
         <Breadcrumb
           texts={texts.fil_ariane}
@@ -292,8 +278,7 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
           phone={phone && telHref ? { label: formatFrenchPhone(phone), href: telHref } : null}
           reassurance={reassurance}
           tint={sceneTint(heroScene)}
-          cue={{ label: fill(t.vivre_ancre, { lieu }), href: "#vivre" }}
-          gesture={heroAnswer}
+          cue={{ label: fill(t.vivre_ancre, { lieu }), href: "#accompagnements" }}
           media={
             <PhotoFigure
               src={photo.src}
@@ -367,95 +352,22 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
               </a>
             </p>
           ) : null}
-        </Section>
-
-        {/* 3. Vivre à domicile à … : zone éditoriale unique, puis les repères qu'elle utilise */}
-        <Section tone="sand" aria-labelledby="vivre" className={withRail}>
-          <Heading level={2} id="vivre">
-            {fill(t.vivre_h2, { lieu })}
-          </Heading>
-          {/*
-            La zone éditoriale fait environ 1 300 mots en sept sous-sections : posée à même le fond
-            de scène, elle se lisait comme un document brut (relevé par Arcel le 09/10/2026). Elle
-            prend la carte blanche déjà utilisée par les autres blocs de la page — même
-            `rounded-card`, même liseré, même élévation — pour que le texte long repose sur une
-            surface et non sur la couleur de section. La mesure de ligne reste celle de `.prose`.
-          */}
-          <div
-            className="mt-6 max-w-[48rem] rounded-card border border-line bg-white p-6 shadow-1 sm:p-8"
-            data-local-editorial
+          <ul
+            className="m-0 mt-6 grid max-w-3xl list-none gap-2 p-0 sm:grid-cols-2"
+            data-local-garanties
           >
-            {/*
-              Sommaire des sous-sections (D-061). Sur 1 300 mots en sept sections, un visiteur
-              cherche rarement à tout lire : il cherche « l'hôpital », « les aides », « la visite ».
-              Sans entrée, il défile au jugé. La liste est une `nav` nommée, donc annoncée comme
-              telle par un lecteur d'écran, et n'apparaît que s'il y a au moins trois sections —
-              en dessous, elle encombrerait plus qu'elle n'aiderait.
-            */}
-            {sommaire.length >= 3 && (
-              <nav aria-labelledby="sommaire-local" data-local-sommaire={sommaire.length}>
-                <p
-                  id="sommaire-local"
-                  className="m-0 text-small font-semibold tracking-wide text-ink-soft uppercase"
-                >
-                  {t.sommaire_h3}
-                </p>
-                <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-small">
-                  {sommaire.map((entry) => (
-                    <li key={entry.id} className="max-w-none">
-                      {/*
-                        44 px de haut au minimum, comme toute cible tactile du site (contrat
-                        mobile, `tests/e2e/mobile.spec.ts`). Les liens de ce sommaire faisaient
-                        21 px à leur création (D-061) : lisibles à la souris, trop fins au pouce.
-                        Le parcours l'a relevé sur les 131 pages locales (D-078).
-                      */}
-                      <a
-                        href={`#${entry.id}`}
-                        className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                      >
-                        {entry.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <hr className="mt-6 border-0 border-t border-line" />
-              </nav>
-            )}
-            <Markdown
-              source={editorial.zone_editoriale}
-              headingLevel={3}
-              externalLabel={t.faits.lien_externe}
-            />
-          </div>
-          <Heading level={3} visual={4} className="mt-10">
-            {t.reperes_h3}
-          </Heading>
-          <LocalFactsGrid
-            id="reperes"
-            className="mt-4 max-w-3xl"
-            facts={[
-              ...demographyFacts(data.demographie, t.demographie),
-              // Les lignes démographiques calculées remplacent les faits `demographie` du pipeline
-              // (mêmes valeurs, même source) : pas de doublon dans les repères.
-              ...data.facts.filter((fact) => fact.type !== "demographie"),
-            ]}
-            types={lifeFactTypes}
-            texts={t.faits}
-            headingLevel={4}
-            compact
-          />
+            {t.garanties.map((garantie) => (
+              <li key={garantie} className="flex max-w-none items-start gap-2">
+                <span aria-hidden="true" className="font-bold text-teal">
+                  ✓
+                </span>
+                <span>{garantie}</span>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        {/*
-         * 4. « Les ressources près de chez vous » a été retiré le 27/09/2026, à la demande
-         * d'Arcel : une page locale ne publie plus l'annuaire des hôpitaux, accueils de jour et
-         * guichets de la commune, avec leurs adresses, leurs numéros et leurs liens. Ces lieux
-         * peuvent être nommés dans la zone éditoriale, là où ils éclairent une difficulté réelle
-         * de la ville, mais sans coordonnées. Les faits restent dans `data/local` : ils nourrissent
-         * les repères et les aides, et gardent la traçabilité des sources.
-         */}
-
-        {/* 5. Nos accompagnements à … */}
+        {/* 3. Ce que nous faisons pour vous à … : chaque situation avec sa phrase (D-111) */}
         <Section tone="teal" aria-labelledby="accompagnements" className={withRail}>
           <Heading level={2} id="accompagnements">
             {fill(t.accompagnements_h2, { lieu })}
@@ -472,9 +384,18 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
               return (
                 <li key={item.chemin} className="max-w-none">
                   <Tilt as="article" max={3} className="h-full">
-                    <Link href={item.chemin} prefetch={false} className={cn(linkCard, "h-full")}>
-                      {icon ? <Icon name={icon} /> : null}
-                      <span className="min-w-0 flex-1">{item.libelle}</span>
+                    <Link
+                      href={item.chemin}
+                      prefetch={false}
+                      className={cn(linkCard, "h-full flex-col items-start gap-2 py-4 font-normal")}
+                    >
+                      <span className="flex items-center gap-3 font-bold">
+                        {icon ? <Icon name={icon} /> : null}
+                        <span className="min-w-0 flex-1">{item.libelle}</span>
+                      </span>
+                      {item.description ? (
+                        <span className="text-small text-text-soft">{item.description}</span>
+                      ) : null}
                     </Link>
                   </Tilt>
                 </li>
@@ -483,31 +404,50 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
           </Reveal>
         </Section>
 
-        {/* 6. Exemple local */}
-        {weekExample ? (
-          <Section tone="white" aria-labelledby="exemple" className={withRail}>
-            <Heading level={2} id="exemple">
-              {t.exemple_h2}
-            </Heading>
-            <Lead className="mt-3">{t.exemple_texte}</Lead>
-            <div className="mt-8 rounded-block bg-bg p-4 shadow-1 sm:p-6">
-              <WeekPlanner
-                title={weekExample.titre}
-                context={weekExample.contexte}
-                entries={weekExample.entrees}
-                texts={texts.semaine_type}
-              />
-            </div>
-            <WeekStory
-              className="mt-8"
-              story={[weekExample.titre, weekExample.contexte].filter(Boolean).join(". ")}
-              photo={weekExample.photo ?? null}
-              mention={texts.semaine_type.prenom_fictif}
-            />
-          </Section>
-        ) : null}
+        {/* 4. Comment ça se passe : du premier appel à l'intervenante régulière (D-111) */}
+        <Section tone="white" aria-labelledby="etapes" className={withRail}>
+          <Heading level={2} id="etapes">
+            {t.etapes_h2}
+          </Heading>
+          <ol
+            className="m-0 mt-8 grid max-w-4xl list-none gap-4 p-0 sm:grid-cols-2"
+            data-local-etapes
+          >
+            {t.etapes.map((etape, index) => (
+              <li
+                key={etape.titre}
+                className="max-w-none rounded-card border border-line bg-white p-5 shadow-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className="tabular-figures inline-flex size-9 items-center justify-center rounded-full bg-teal font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <Heading level={3} visual={4} className="mt-3">
+                  {etape.titre}
+                </Heading>
+                <p className="m-0 mt-2">{etape.texte}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="m-0 mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="#formulaire" className="inline-flex min-h-12 items-center font-bold">
+              {texts.boutons.rappel}
+            </a>
+            {phone && telHref ? (
+              <a
+                href={telHref}
+                data-mesure="reponse-locale"
+                className="tabular-figures inline-flex min-h-12 items-center font-bold"
+              >
+                {fill(t.reponse.appeler, { téléphone: formatFrenchPhone(phone) })}
+              </a>
+            ) : null}
+          </p>
+        </Section>
 
-        {/* 7. Aides du département */}
+        {/* 5. Aides et financement */}
         <Section tone="paper" aria-labelledby="aides" className={withRail}>
           <Heading level={2} id="aides">
             {t.aides_h2}
@@ -547,6 +487,70 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
               {t.aides_lien}
             </Link>
           </p>
+        </Section>
+
+        {/* 6. Exemple de semaine */}
+        {weekExample ? (
+          <Section tone="white" aria-labelledby="exemple" className={withRail}>
+            <Heading level={2} id="exemple">
+              {t.exemple_h2}
+            </Heading>
+            <Lead className="mt-3">{t.exemple_texte}</Lead>
+            <div className="mt-8 rounded-block bg-bg p-4 shadow-1 sm:p-6">
+              <WeekPlanner
+                title={weekExample.titre}
+                context={weekExample.contexte}
+                entries={weekExample.entrees}
+                texts={texts.semaine_type}
+              />
+            </div>
+            <WeekStory
+              className="mt-8"
+              story={[weekExample.titre, weekExample.contexte].filter(Boolean).join(". ")}
+              photo={weekExample.photo ?? null}
+              mention={texts.semaine_type.prenom_fictif}
+            />
+          </Section>
+        ) : null}
+
+        {/*
+         * 7. Vos repères à … : le texte propre à la commune, après les blocs de service (D-111).
+         * Plus de sommaire en tête ni de grille de chiffres déroulée : un prospect lisait d'abord un
+         * recensement. Les chiffres et lieux cités restent consultables, repliés, avec leurs sources.
+         */}
+        <Section tone="sand" aria-labelledby="vivre" className={withRail}>
+          <Heading level={2} id="vivre">
+            {fill(t.vivre_h2, { lieu })}
+          </Heading>
+          <div
+            className="mt-6 max-w-[48rem] rounded-card border border-line bg-white p-6 shadow-1 sm:p-8"
+            data-local-editorial
+          >
+            <Markdown
+              source={editorial.zone_editoriale}
+              headingLevel={3}
+              externalLabel={t.faits.lien_externe}
+            />
+          </div>
+          <details className="mt-8 max-w-3xl" data-local-sources>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold">
+              {t.sources_resume}
+            </summary>
+            <LocalFactsGrid
+              id="reperes"
+              className="mt-4"
+              facts={[
+                ...demographyFacts(data.demographie, t.demographie),
+                // Les lignes démographiques calculées remplacent les faits `demographie` du
+                // pipeline (mêmes valeurs, même source) : pas de doublon dans les repères.
+                ...data.facts.filter((fact) => fact.type !== "demographie"),
+              ]}
+              types={lifeFactTypes}
+              texts={t.faits}
+              headingLevel={4}
+              compact
+            />
+          </details>
         </Section>
 
         {/* 8. Communes voisines (par distance) et autres pages du territoire */}

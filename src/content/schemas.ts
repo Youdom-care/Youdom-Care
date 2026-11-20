@@ -694,6 +694,18 @@ export const interfaceSchema = z.strictObject({
     }),
     accompagnements_h2: text.includes("{lieu}"),
     accompagnements_texte: text,
+    /**
+     * Refonte du 20/11/2026 (D-111) : un prospect arrivé par une page locale doit comprendre en
+     * une phrase ce que fait Youdom Care, voir ce qu'on peut faire pour lui, comment ça se passe,
+     * et passer à l'action. Le texte local descend sous les blocs de service.
+     */
+    garanties: z.array(text).min(3).max(6),
+    etapes_h2: text,
+    etapes: z
+      .array(z.strictObject({ titre: text, texte: text }))
+      .min(3)
+      .max(5),
+    sources_resume: text,
     exemple_h2: text,
     exemple_texte: text,
     aides_h2: text,
