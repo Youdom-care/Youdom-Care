@@ -2535,3 +2535,19 @@ dans leur vrai département. Restent **73 communes**.
 - **Pas de pages « service × ville »** : des milliers de pages ne différant que par le nom de la
   ville relèvent des pages satellites et du contenu à grande échelle que Google sanctionne. Chaque
   page de commune présente les services et renvoie à leurs pages.
+
+## D-111 — Pages locales tournées vers l'aide à domicile (20/11/2026)
+
+- **Constat d'Arcel** : un prospect arrivé par une page locale ne comprenait pas ce que fait
+  Youdom Care. Le haut de page montrait un sommaire, des chiffres de recensement et des adresses
+  de guichets ; on aurait dit une étude de territoire.
+- **Gabarit** : hero avec une accroche de service propre à la commune (sans recherche de commune),
+  puis « Oui, nous intervenons » avec les garanties, « Ce que nous faisons pour vous » (chaque
+  service avec sa phrase), « Comment ça se passe » en quatre étapes, les aides, l'exemple de
+  semaine, puis seulement le texte local, renommé « Notre aide à domicile {lieu}, en détail ».
+  Plus de sommaire ; les repères chiffrés sont repliés sous « Sources des chiffres et des lieux
+  cités ».
+- **Texte** : chaque page est réécrite à la main autour des besoins d'aide à domicile (personnes
+  âgées, mémoire, retour d'hôpital, nuits, handicap, aidants, financement, démarrage), avec ses
+  lieux propres et au plus un chiffre démographique. Page pilote : Vincennes, validée par Arcel le
+  20/11/2026 ; les autres suivent par département, contrôle de similarité à chaque lot.

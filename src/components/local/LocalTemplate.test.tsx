@@ -150,7 +150,7 @@ describe("LocalTemplate", () => {
     expect(screen.queryAllByRole("link", { name: /Site officiel/ }).length).toBe(0);
   });
 
-  it("rend la zone éditoriale en Markdown sûr sous « Vivre à domicile »", () => {
+  it("rend la zone éditoriale en Markdown sûr sous « Notre aide à domicile … en détail »", () => {
     render(<LocalTemplate data={data()} />);
     const zone = document.querySelector("[data-local-editorial]");
     expect(zone).not.toBeNull();

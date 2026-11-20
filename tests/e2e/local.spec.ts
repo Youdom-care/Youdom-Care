@@ -26,9 +26,11 @@ const agences = siteConfig.agences;
  * huit H2) ; ce parcours l'exigeait encore (docs/AUDIT_GLOBAL.md §10).
  */
 const localSections = [
-  "Vivre à domicile",
-  "Nos accompagnements",
+  // D-111 (20/11/2026) : services et déroulé avant le texte local.
+  "Ce que nous faisons pour vous",
+  "Comment ça se passe",
   "Les aides du département",
+  "Notre aide à domicile",
   "Questions locales",
   "Être rappelé(e)",
 ];
