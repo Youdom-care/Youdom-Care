@@ -36,12 +36,16 @@ describe("nearbyPages", () => {
         ).toBe(true);
       }
     }
-    // Une commune sans voisine construite (Meaux) reçoit exactement trois pages proches.
+    // Meaux : ses pages proches complètent ses voisines construites jusqu'à trois liens, triées par
+    // distance. Le test supposait autrefois qu'aucune voisine de Meaux n'avait de page ; ce n'est
+    // plus vrai depuis l'ajout de communes de Seine-et-Marne, d'où le compte des voisines.
     const meaux = pages.find((p) => p.chemin === "/aide-a-domicile/seine-et-marne/meaux/");
     expect(meaux).toBeDefined();
     if (meaux) {
       const nearby = await nearbyPages(meaux);
-      expect(nearby.length).toBeGreaterThanOrEqual(NEARBY_PAGES);
+      const meauxDeclared = (meaux.data.communes_voisines ?? []).filter((n) => byCode.has(n.code));
+      expect(meauxDeclared.length + nearby.length).toBeGreaterThanOrEqual(NEARBY_PAGES);
+      expect(nearby.length).toBeGreaterThan(0);
       expect(nearby.map((n) => n.distance_km)).toEqual(
         [...nearby.map((n) => n.distance_km)].sort((a, b) => a - b),
       );
