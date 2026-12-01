@@ -10,7 +10,7 @@ import { expectNoSeriousAxeViolations } from "./axe";
 const pages = [
   { path: "/mentions-legales/", h1: "Mentions légales" },
   { path: "/politique-de-confidentialite/", h1: "Politique de confidentialité" },
-  { path: "/cookies/", h1: "Cookies et traceurs : rien à accepter" },
+  { path: "/cookies/", h1: "Cookies et traceurs : vous décidez" },
   { path: "/conditions-generales/", h1: "Conditions générales" },
 ];
 
@@ -64,7 +64,7 @@ test.describe("Pages légales (P8.3)", () => {
     await expect(page.locator("[data-donnees-ouvertes] > li")).toHaveCount(7);
   });
 
-  test("politique : contact et CNIL ; cookies : aucun traceur ; conditions : mention mandataire", async ({
+  test("politique : contact et CNIL ; cookies : traceurs listés, rien avant consentement ; conditions : mention mandataire", async ({
     page,
   }) => {
     await page.goto("/politique-de-confidentialite/");
@@ -79,8 +79,10 @@ test.describe("Pages légales (P8.3)", () => {
     await expect(page.locator("[data-finalites] tbody tr")).toHaveCount(6);
 
     await page.goto("/cookies/");
-    await expect(page.locator('[data-traceurs="0"]')).toBeVisible();
-    await expect(page.locator("table")).toHaveCount(0);
+    // Depuis f25a9b5 (Google Tag Manager, Google Ads, bandeau de consentement), la page liste les
+    // trois traceurs de content/legal/cookies.json ; aucun n'est posé tant que rien n'est accepté.
+    await expect(page.locator('table[data-traceurs="3"]')).toBeVisible();
+    await expect(page.locator('table[data-traceurs="3"] tbody tr')).toHaveCount(3);
     expect(await page.evaluate(() => document.cookie)).toBe("");
 
     await page.goto("/conditions-generales/");

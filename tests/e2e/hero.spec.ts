@@ -14,7 +14,7 @@ import { expectNoSeriousAxeViolations } from "./axe";
  *        et la première commande de l'interaction immédiate (`[data-hero-interaction]`) : les deux
  *        doivent tenir dans la fenêtre ;
  *      · en dessous, la **barre d'action mobile** (`[data-mobile-action-bar]`), fixée en bas et donc
- *        visible en permanence, porte « Ma demande ». C'est elle qui est mesurée. Le hero reste
+ *        visible en permanence, porte « Ma situation » (nom accessible « Je décris ma situation »). C'est elle qui est mesurée. Le hero reste
  *        conçu pour la compaction maximale (D-058), mais sous 64 rem la hauteur visible d'un
  *        téléphone ne peut pas porter le titre, la promesse, l'interaction, l'action et le repère :
  *        les trois leviers possibles étaient tous des décisions du commanditaire (docs/PLAN.md
@@ -39,13 +39,18 @@ const LOCAL = "/aide-a-domicile/hauts-de-seine/puteaux/";
 const AGENCY = "/agences/puteaux/";
 const ARTICLE = "/magazine/prevenir-les-chutes-le-tour-du-logement-piece-par-piece/";
 
-const gabarits: ReadonlyArray<[string, string, string]> = [
-  ["accueil", HOME, "aurore"],
-  ["pilier", PILLAR, "teal"],
-  ["page service", SERVICE, "nuit"],
-  ["page locale", LOCAL, "verte"],
-  ["page d'agence", AGENCY, "sable"],
-  ["article", ARTICLE, "framboise"],
+/*
+ * Le quatrième champ dit si le hero porte une interaction immédiate. La page locale n'en a plus
+ * depuis 4d4b4d0 : la recherche de commune répétait la réponse que le bloc suivant titre déjà
+ * (« Oui, nous intervenons »). Son hero porte l'action principale, le téléphone et le repère.
+ */
+const gabarits: ReadonlyArray<[string, string, string, boolean]> = [
+  ["accueil", HOME, "aurore", true],
+  ["pilier", PILLAR, "teal", true],
+  ["page service", SERVICE, "nuit", true],
+  ["page locale", LOCAL, "verte", false],
+  ["page d'agence", AGENCY, "sable", true],
+  ["article", ARTICLE, "framboise", true],
 ];
 
 const tailles: ReadonlyArray<{ nom: string; width: number; height: number }> = [
@@ -97,7 +102,7 @@ for (const { nom, width, height } of tailles) {
   test.describe(`Heros à ${nom}`, () => {
     test.use({ viewport: { width, height } });
 
-    for (const [label, chemin, scene] of gabarits) {
+    for (const [label, chemin, scene, hasInteraction] of gabarits) {
       test(`${label} : titre, action et interaction sans défiler`, async ({ page }, testInfo) => {
         const response = await page.goto(chemin);
         expect(response?.status()).toBe(200);
@@ -114,8 +119,8 @@ for (const { nom, width, height } of tailles) {
          */
         const bar = page.getByRole("navigation", { name: "Actions rapides" });
         if (await bar.isVisible()) {
-          const action = bar.getByRole("link", { name: "Ma demande" });
-          await expect(action, "barre d'action mobile : « Ma demande » absente").toBeVisible();
+          const action = bar.getByRole("link", { name: "Je décris ma situation" });
+          await expect(action, "barre d'action mobile : « Ma situation » absente").toBeVisible();
           const box = await action.boundingBox();
           expect(box, "barre d'action mobile : sans boîte").not.toBeNull();
           // La barre est fixe, en bas : son action tient dans la fenêtre, par construction.
@@ -129,7 +134,11 @@ for (const { nom, width, height } of tailles) {
             limit,
             "action principale",
           );
-          await expectInViewport(interaction(page), limit, "interaction immédiate");
+          if (hasInteraction) {
+            await expectInViewport(interaction(page), limit, "interaction immédiate");
+          } else {
+            await expect(page.locator("[data-hero-interaction]")).toHaveCount(0);
+          }
         }
 
         // Repère de défilement : il annonce une section qui existe vraiment.
@@ -168,17 +177,14 @@ test.describe("Heros : l'interaction fonctionne au clavier", () => {
     await expect(page.locator("#situations")).toBeVisible();
   });
 
-  test("page locale : la recherche de commune répond au clavier", async ({ page }) => {
+  test("page locale : l'action du hero mène au formulaire au clavier", async ({ page }) => {
     await page.goto(LOCAL);
-    const field = page.locator("[data-hero-interaction] input[role=combobox]");
-    await expect(field).toBeVisible();
-    await field.focus();
-    await field.type("Puteaux", { delay: 10 });
-    await page.keyboard.press("ArrowDown");
+    const primary = page.locator('[data-hero-primary] a[href="#formulaire"]');
+    await expect(primary).toBeVisible();
+    await primary.focus();
+    await expect(primary).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page.locator("[data-hero-interaction] [data-result=oui]")).toContainText(
-      "nous intervenons",
-    );
+    await expect(page.locator("#formulaire")).toBeVisible();
   });
 
   test("page d'agence : l'appel est atteignable au clavier, sans itinéraire externe", async ({

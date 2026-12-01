@@ -60,7 +60,14 @@ export default async function CookiesPage() {
             data-traceurs="0"
           />
         ) : (
-          <div className="mt-6 overflow-x-auto">
+          <div
+            className="mt-6 overflow-x-auto"
+            role="region"
+            aria-labelledby="traceurs"
+            tabIndex={0}
+          >
+            {/* Le tableau peut défiler en largeur sur téléphone : la zone est atteignable au
+                clavier et nommée (axe, scrollable-region-focusable). */}
             <table
               className="w-full border-collapse text-left text-small"
               data-traceurs={page.traceurs.liste.length}
