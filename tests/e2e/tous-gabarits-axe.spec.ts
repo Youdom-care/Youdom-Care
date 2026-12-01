@@ -293,6 +293,8 @@ test.describe("Corrections de l'audit P8.4 reprises en phase 9", () => {
     );
     await page.goto("/etre-rappele/?commune=92062");
     const form = page.getByRole("form");
+    // Question « Vous êtes » obligatoire depuis le 03/11/2026 : sans réponse, rien ne part.
+    await form.getByRole("radio", { name: "Une famille ou un proche" }).check();
     await form.getByLabel("Votre prénom").fill("Test");
     await form.getByLabel("Votre nom").fill("Essai");
     await form.getByLabel("Votre téléphone").fill("06 00 00 00 00");

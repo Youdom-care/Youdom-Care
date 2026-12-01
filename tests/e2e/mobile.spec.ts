@@ -373,9 +373,15 @@ test.describe("Tableaux : une liste par ligne sous 48 rem", () => {
   });
 
   test("la grille de saisie de la semaine tient dans la page à chaque largeur", async ({
-    page,
+    context,
   }) => {
     for (const width of [320, 390, 430, 768]) {
+      /*
+       * Un onglet neuf par largeur : le formulaire garde son brouillon dans le sessionStorage de
+       * l'onglet (MultiStepForm) ; dans le même onglet, la largeur suivante reprendrait à
+       * l'étape 4 et la première question serait introuvable.
+       */
+      const page = await context.newPage();
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/demande/personne-agee/");
       const form = page.getByRole("form");
@@ -391,6 +397,7 @@ test.describe("Tableaux : une liste par ligne sous 48 rem", () => {
         small,
         `semaine saisie à ${width} px : ${small.map((t) => `« ${t.nom} » ${t.largeur}×${t.hauteur} (${t.selecteur})`).join(" | ")}`,
       ).toEqual([]);
+      await page.close();
     }
   });
 });
