@@ -25,21 +25,43 @@ async function pressContinue(page: Page, form: Locator) {
 
 async function pickCommuneByKeyboard(form: Locator, page: Page, label: string) {
   const box = form.getByRole("combobox", { name: label });
-  await box.focus();
-  await page.keyboard.type("Puteaux");
-  await expect(form.getByRole("option", { name: /Puteaux/ })).toBeVisible();
+  // Tapé avant que le champ soit prêt, « Puteaux » n'ouvrait parfois aucune suggestion (machine
+  // chargée) : on efface et on retape au clavier jusqu'à voir la liste.
+  await expect(async () => {
+    await box.fill("");
+    await box.focus();
+    await page.keyboard.type("Puteaux");
+    await expect(form.getByRole("option", { name: /Puteaux/ })).toBeVisible({ timeout: 2_000 });
+  }).toPass();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(box).toHaveValue("Puteaux");
 }
 
 async function fillIdentityByKeyboard(form: Locator, page: Page, email?: string) {
-  await form.getByLabel("Votre prénom").focus();
+  /*
+   * Au changement d'étape, le formulaire place le focus sur le titre de l'étape. Sur une machine
+   * chargée, ce déplacement pouvait arriver après `focus()` : tout était alors saisi un champ
+   * trop bas (prénom vide, téléphone manquant). On attend donc que le champ garde le focus avant
+   * de taper, puis on vérifie chaque valeur ; la saisie reste entièrement au clavier.
+   */
+  const prenom = form.getByLabel("Votre prénom");
+  // Le titre de l'étape reçoit le focus à l'image suivante (requestAnimationFrame) : on la laisse passer.
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+  await expect(async () => {
+    await prenom.focus();
+    await expect(prenom).toBeFocused({ timeout: 500 });
+  }).toPass();
   await page.keyboard.type("Claire");
   await page.keyboard.press("Tab");
   await page.keyboard.type("Martin");
   await page.keyboard.press("Tab");
   await page.keyboard.type("06 12 34 56 78");
+  await expect(prenom).toHaveValue("Claire");
+  await expect(form.getByLabel("Votre nom")).toHaveValue("Martin");
+  await expect(form.getByLabel("Votre téléphone")).toHaveValue("06 12 34 56 78");
   if (email) {
     await form.getByLabel("Votre e-mail").focus();
     await page.keyboard.type(email);
