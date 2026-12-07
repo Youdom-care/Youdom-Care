@@ -82,12 +82,19 @@ async function waitForMail(since: string, predicate: (m: StoredMail) => boolean)
   return mail;
 }
 
-test("rappel au clavier jusqu'à la page merci ; l'équipe reçoit l'alerte", async ({ page }) => {
+test("rappel au clavier jusqu'à la page merci ; l'équipe reçoit l'alerte, le prospect l'accusé", async ({
+  page,
+}) => {
   const since = new Date().toISOString();
   await page.goto("/etre-rappele/");
   const form = page.getByRole("form");
   await checkByKeyboard(form, page, "radio", "Une famille ou un proche");
   await fillIdentityByKeyboard(form, page);
+  // Adresse e-mail obligatoire : l'équipe rappelle et écrit.
+  const email = form.getByLabel("Votre adresse e-mail");
+  await email.focus();
+  await page.keyboard.type("claire.martin@exemple.fr");
+  await expect(email).toHaveValue("claire.martin@exemple.fr");
   await pickCommuneByKeyboard(form, page, "Votre commune ou votre code postal");
   await form.getByLabel(/Quand préférez-vous être rappelé/).selectOption("Le matin");
   await pressContinue(page, form);
@@ -101,6 +108,9 @@ test("rappel au clavier jusqu'à la page merci ; l'équipe reçoit l'alerte", as
   expect(team.subject).toBe("Nouvelle demande — Rappel — Puteaux — Dès que possible (sous 48 h)");
   expect(team.text).toContain("Claire Martin");
   expect(team.text).toContain("Le matin");
+  expect(team.text).toContain("claire.martin@exemple.fr");
+  const accuse = await waitForMail(since, (m) => m.to.includes("claire.martin@exemple.fr"));
+  expect(accuse.text).not.toContain("Puteaux");
 });
 
 test("demande personne âgée au clavier : cinq étapes, axe, alerte et accusé sans aucun détail", async ({

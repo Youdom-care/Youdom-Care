@@ -141,6 +141,15 @@ export const leadPayloadSchema = z
   })
   .check(
     z.superRefine((lead, ctx) => {
+      // La demande de rappel exige une adresse e-mail : l'équipe rappelle et écrit.
+      if (lead.form === "rappel" && !lead.contact.email) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["contact", "email"],
+          message: "adresse e-mail requise pour une demande de rappel",
+          input: lead,
+        });
+      }
       if (lead.form !== "contact" && !lead.commune) {
         ctx.addIssue({
           code: "custom",

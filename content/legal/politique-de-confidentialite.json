@@ -43,8 +43,8 @@
       {
         "libelle": "Demande de rappel",
         "href": "/etre-rappele/",
-        "donnees": "Prénom, nom, numéro de téléphone, votre commune ou votre code postal, et le moment où vous préférez être rappelé(e).",
-        "finalite": "Vous rappeler au moment que vous avez indiqué.",
+        "donnees": "Prénom, nom, numéro de téléphone, adresse e-mail, votre commune ou votre code postal, et le moment où vous préférez être rappelé(e).",
+        "finalite": "Vous rappeler au moment que vous avez indiqué et vous écrire au sujet de votre demande.",
         "base_legale": "Mesures prises à votre demande avant un éventuel contrat (article 6.1.b du RGPD)."
       },
       {

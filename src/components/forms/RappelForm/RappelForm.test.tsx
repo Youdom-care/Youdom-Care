@@ -46,6 +46,7 @@ describe("RappelForm", () => {
       prenom: "",
       nom: "",
       telephone: "",
+      email: "",
       commune: null,
       communeQuery: "",
       creneau: "",
@@ -54,15 +55,24 @@ describe("RappelForm", () => {
       prenom: "Il manque votre prénom. Nous en avons besoin pour vous rappeler.",
       nom: "Il manque votre nom. Nous en avons besoin pour vous rappeler.",
       telephone: "Il manque votre téléphone. Nous en avons besoin pour vous rappeler.",
+      email: "Il manque votre adresse e-mail. Nous en avons besoin pour vous rappeler.",
       commune: "Il manque votre commune. Nous en avons besoin pour vous rappeler.",
     });
     expect(
       validateRappel(
-        { ...empty, prenom: "A", nom: "B", telephone: "06 12", communeQuery: "Lyon" },
+        {
+          ...empty,
+          prenom: "A",
+          nom: "B",
+          telephone: "06 12",
+          email: "claire@exemple",
+          communeQuery: "Lyon",
+        },
         texts,
       ),
     ).toEqual({
       telephone: "Ce numéro semble incomplet. Pouvez-vous le vérifier ?",
+      email: "Cette adresse e-mail semble incomplète. Pouvez-vous la vérifier ?",
       commune: expect.stringMatching(/^Nous intervenons à Paris et en Île-de-France/),
     });
   });
@@ -88,6 +98,9 @@ describe("RappelForm", () => {
     fireEvent.change(screen.getByLabelText("Votre téléphone"), {
       target: { value: "06 12 34 56 78" },
     });
+    fireEvent.change(screen.getByLabelText("Votre adresse e-mail"), {
+      target: { value: "claire.martin@exemple.fr" },
+    });
     const commune = screen.getByRole("combobox", { name: "Votre commune ou votre code postal" });
     fireEvent.focus(commune);
     fireEvent.change(commune, { target: { value: "Put" } });
@@ -111,7 +124,13 @@ describe("RappelForm", () => {
       urgence: "48h",
       commune: { insee: "92062", nom: "Puteaux" },
       agenceProche: "puteaux",
-      contact: { prenom: "Claire", nom: "Martin", telephone: "06 12 34 56 78", rappel: "Le matin" },
+      contact: {
+        prenom: "Claire",
+        nom: "Martin",
+        telephone: "06 12 34 56 78",
+        email: "claire.martin@exemple.fr",
+        rappel: "Le matin",
+      },
       consentement: { sante: false },
     });
     expect(String(lead["sourcePage"])).not.toContain("?");

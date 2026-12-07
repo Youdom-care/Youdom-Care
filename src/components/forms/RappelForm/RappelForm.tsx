@@ -16,7 +16,8 @@ import { normalizeFrenchPhone } from "@/lib/lead/schema";
 
 /*
  * Formulaire de rappel (docs/05 §2) : trente secondes, une seule étape — prénom, nom,
- * téléphone, commune, créneau de rappel préféré. Aucune donnée de santé : le consentement
+ * téléphone, adresse e-mail (obligatoire : l'équipe rappelle et écrit), commune, créneau de
+ * rappel préféré. Aucune donnée de santé : le consentement
  * enregistré vaut false pour la santé, l'information sur l'usage des coordonnées est affichée.
  * La demande part avec l'urgence « 48h » : un rappel s'attend vite (engagement E5).
  */
@@ -26,6 +27,10 @@ export interface RappelFormTexts extends MultiStepFormTexts {
   prenom: string;
   nom: string;
   telephone: string;
+  email: string;
+  email_aide: string;
+  email_champ: string;
+  email_invalide: string;
   commune: string;
   creneau_rappel: string;
   creneau_choisir: string;
@@ -51,6 +56,7 @@ interface RappelValue {
   prenom: string;
   nom: string;
   telephone: string;
+  email: string;
   commune: CommuneRecord | null;
   communeQuery: string;
   creneau: string;
@@ -60,10 +66,13 @@ const initialValue: RappelValue = {
   prenom: "",
   nom: "",
   telephone: "",
+  email: "",
   commune: null,
   communeQuery: "",
   creneau: "",
 };
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateRappel(value: RappelValue, texts: RappelFormTexts): Record<string, string> {
   const missing = (champ: string) => texts.erreur_champ.replace("{champ}", champ);
@@ -74,6 +83,8 @@ export function validateRappel(value: RappelValue, texts: RappelFormTexts): Reco
   else if (normalizeFrenchPhone(value.telephone) === null) {
     errors["telephone"] = texts.telephone_invalide;
   }
+  if (!value.email.trim()) errors["email"] = missing(texts.email_champ);
+  else if (!emailPattern.test(value.email.trim())) errors["email"] = texts.email_invalide;
   if (!value.commune) {
     errors["commune"] = value.communeQuery.trim() ? texts.hors_idf : missing(texts.champs.commune);
   }
@@ -112,6 +123,17 @@ export function RappelForm({ texts, phone, confidentialiteHref, initialInsee }: 
           value={value.telephone}
           error={errors["telephone"]}
           onChange={(event) => setValue({ ...value, telephone: event.target.value })}
+        />
+        <TextField
+          id={fieldId("email")}
+          type="email"
+          label={texts.email}
+          hint={texts.email_aide}
+          autoComplete="email"
+          inputMode="email"
+          value={value.email}
+          error={errors["email"]}
+          onChange={(event) => setValue({ ...value, email: event.target.value })}
         />
         <CommuneField
           id={fieldId("commune")}
@@ -156,6 +178,7 @@ export function RappelForm({ texts, phone, confidentialiteHref, initialInsee }: 
             prenom: value.prenom.trim(),
             nom: value.nom.trim(),
             telephone: value.telephone.trim(),
+            email: value.email.trim(),
             ...(value.creneau ? { rappel: value.creneau } : {}),
           },
           urgence: "48h",

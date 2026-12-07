@@ -42,7 +42,12 @@ describe("POST /api/lead", () => {
       commune: { insee: "92062", nom: "Puteaux", codePostal: "92800", departement: "92" },
       agenceProche: "puteaux",
       urgence: "48h",
-      contact: { prenom: "Claire", nom: "Martin", telephone: "06 12 34 56 78" },
+      contact: {
+        prenom: "Claire",
+        nom: "Martin",
+        telephone: "06 12 34 56 78",
+        email: "claire.martin@exemple.fr",
+      },
       consentement: { sante: false, date: "2026-09-20T10:00:00.000Z", version: "2026-09" },
     };
     const response = await POST(

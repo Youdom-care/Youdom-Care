@@ -53,10 +53,22 @@ describe("LeadPayload", () => {
       commune: valid.commune,
       agenceProche: "puteaux",
       urgence: "48h",
-      contact: { prenom: "Paul", nom: "Durand", telephone: "01 84 80 17 03" },
+      contact: {
+        prenom: "Paul",
+        nom: "Durand",
+        telephone: "01 84 80 17 03",
+        email: "paul.durand@exemple.fr",
+      },
       consentement: { sante: false, date: valid.createdAt, version: "2026-09" },
     };
     expect(issues(rappel)).toEqual([]);
+    // L'adresse e-mail est obligatoire pour une demande de rappel.
+    expect(
+      issues({
+        ...rappel,
+        contact: { prenom: "Paul", nom: "Durand", telephone: "01 84 80 17 03" },
+      }),
+    ).toEqual(["contact.email"]);
   });
 
   it("exige le consentement explicite dès qu'une réponse touche à la santé", () => {
@@ -80,7 +92,7 @@ describe("LeadPayload", () => {
       consentement: { sante: false, date: valid.createdAt, version: "2026-09" },
     };
     expect(issues({ ...base, form: "contact" })).toEqual([]);
-    expect(issues({ ...base, form: "rappel" })).toEqual(["commune"]);
+    expect(issues({ ...base, form: "rappel" })).toEqual(["contact.email", "commune"]);
     expect(
       issues({
         ...base,

@@ -21,7 +21,13 @@ describe("client de la demande", () => {
     const lead = buildLead({
       form: "rappel",
       commune: puteaux,
-      contact: { prenom: "Claire", nom: "Martin", telephone: "06 12 34 56 78", rappel: "Matin" },
+      contact: {
+        prenom: "Claire",
+        nom: "Martin",
+        telephone: "06 12 34 56 78",
+        email: "claire.martin@exemple.fr",
+        rappel: "Matin",
+      },
       urgence: "48h",
       consentSante: false,
       sourcePage: "/",
@@ -42,7 +48,12 @@ describe("client de la demande", () => {
       buildLead({
         form: "rappel",
         commune: { ...puteaux, code: "69123", departement: "69" },
-        contact: { prenom: "A", nom: "B", telephone: "06 12 34 56 78" },
+        contact: {
+          prenom: "A",
+          nom: "B",
+          telephone: "06 12 34 56 78",
+          email: "claire.martin@exemple.fr",
+        },
         urgence: "48h",
         consentSante: false,
         sourcePage: "/",
@@ -71,7 +82,12 @@ describe("client de la demande", () => {
     const lead = buildLead({
       form: "rappel",
       commune: puteaux,
-      contact: { prenom: "Claire", nom: "Martin", telephone: "06 12 34 56 78" },
+      contact: {
+        prenom: "Claire",
+        nom: "Martin",
+        telephone: "06 12 34 56 78",
+        email: "claire.martin@exemple.fr",
+      },
       urgence: "48h",
       consentSante: false,
       sourcePage: "/",

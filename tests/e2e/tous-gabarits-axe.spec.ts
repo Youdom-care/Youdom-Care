@@ -298,6 +298,7 @@ test.describe("Corrections de l'audit P8.4 reprises en phase 9", () => {
     await form.getByLabel("Votre prénom").fill("Test");
     await form.getByLabel("Votre nom").fill("Essai");
     await form.getByLabel("Votre téléphone").fill("06 00 00 00 00");
+    await form.getByLabel("Votre adresse e-mail").fill("test.essai@exemple.fr");
     await expect(
       form.getByRole("combobox", { name: "Votre commune ou votre code postal" }),
     ).toHaveValue("Puteaux");

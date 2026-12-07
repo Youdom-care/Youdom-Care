@@ -338,11 +338,15 @@
       "prenom": "Votre prénom",
       "nom": "Votre nom",
       "telephone": "Votre téléphone",
+      "email": "Votre adresse e-mail",
+      "email_aide": "Nous vous écrivons aussi, en plus de vous appeler.",
+      "email_champ": "votre adresse e-mail",
+      "email_invalide": "Cette adresse e-mail semble incomplète. Pouvez-vous la vérifier ?",
       "commune": "Votre commune ou votre code postal",
       "creneau_rappel": "Quand préférez-vous être rappelé(e) ?",
       "creneau_choisir": "Peu importe",
       "creneaux_rappel": ["Le matin", "L'après-midi", "En début de soirée"],
-      "usage_coordonnees": "Ces coordonnées servent uniquement à vous rappeler.",
+      "usage_coordonnees": "Ces coordonnées servent uniquement à vous rappeler et à vous écrire au sujet de votre demande.",
       "confidentialite": "Politique de confidentialité"
     },
     "vous_etes": {

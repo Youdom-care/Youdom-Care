@@ -39,6 +39,9 @@ test.describe("Formulaire de rappel (P3.5)", () => {
     await page.keyboard.type("Martin");
     await page.keyboard.press("Tab");
     await page.keyboard.type("06 12 34 56 78");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("claire.martin@exemple.fr");
+    await expect(form.getByLabel("Votre adresse e-mail")).toHaveValue("claire.martin@exemple.fr");
     await form.getByRole("button", { name: "J'envoie ma demande" }).click();
     await expect(form.getByText(/L'envoi n'a pas abouti/)).toBeVisible();
     await expect(form.getByRole("link", { name: /01.84.80.17.03/ })).toHaveAttribute(
@@ -93,6 +96,7 @@ test.describe("Formulaire de rappel (P3.5)", () => {
     await form.getByLabel("Votre prénom").fill("Paul");
     await form.getByLabel("Votre nom").fill("Durand");
     await form.getByLabel("Votre téléphone").fill("01 84 80 17 03");
+    await form.getByLabel("Votre adresse e-mail").fill("paul.durand@exemple.fr");
     await form.getByRole("combobox", { name: "Votre commune ou votre code postal" }).fill("Lyon");
     await form.getByRole("button", { name: "J'envoie ma demande" }).click();
     await expect(form.getByRole("alert").first()).toContainText(
