@@ -50,6 +50,12 @@ export const lexiqueTermSchema = z
     /** Lien officiel (service-public.fr, CNSA, ministère, département…), réellement ouvert. */
     lien_officiel: sourceSchema,
     pages_liees: z.array(internalPath).min(1).max(4),
+    /**
+     * Guide complet du même sujet, annoncé en tête de page (Search Console du 08/12/2026) : la
+     * fiche définit, le guide donne montants et démarche. Le lien dit à Google laquelle des deux
+     * pages répond aux recherches « conditions, montant, démarche ».
+     */
+    guide: z.strictObject({ href: internalPath, libelle: text }).optional(),
     maj: isoDate,
   })
   .superRefine((term, ctx) => {

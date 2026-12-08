@@ -129,6 +129,14 @@ const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/tarifs", destination: "/tarifs-et-aides/" },
   { source: "/blog", destination: "/magazine/" },
   { source: "/actualites", destination: "/magazine/" },
+  /*
+   * Search Console du 08/12/2026 : ces adresses de l'ancien site étaient encore affichées par
+   * Google et répondaient 404 (/metiers/garde-nuit : 701 impressions en deux mois).
+   */
+  { source: "/metiers/garde-nuit", destination: "/services/garde-de-nuit/" },
+  { source: "/commitment", destination: "/a-propos/nos-engagements/" },
+  { source: "/clients/join-us-content", destination: "/recrutement/" },
+  { source: "/login", destination: "/" },
 ];
 
 /*

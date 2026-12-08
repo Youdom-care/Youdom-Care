@@ -22,5 +22,9 @@
     "/services/sortie-d-hospitalisation/",
     "/personnes-agees/"
   ],
+  "guide": {
+    "href": "/tarifs-et-aides/aides-apres-hospitalisation/",
+    "libelle": "Toutes les aides pour rentrer chez soi après l'hôpital"
+  },
   "maj": "2026-09-27"
 }

@@ -41,6 +41,10 @@ test.describe("Lexique (P7.2)", () => {
     await expect(h1).toContainText("Allocation personnalisée d'autonomie");
     await expect(page.locator("[data-definition]")).toContainText("L'APA est une aide");
     await expect(page.getByText(/Définition mise à jour le \d+ \w+ 2026/)).toBeVisible();
+    // Le guide complet est annoncé en tête : la fiche définit, le guide donne montants et démarche.
+    const guide = page.locator("a[data-guide]");
+    await expect(guide).toHaveAttribute("href", "/tarifs-et-aides/apa/");
+    await expect(guide).toContainText("Le guide complet");
     const official = page.getByRole("region", { name: "Le texte officiel" });
     // Depuis le 27/09/2026 (demande d'Arcel), le site n'envoie plus vers un service public : la
     // source est nommée, datée, mais n'est plus un lien. L'attente d'un `href` est restée en place
@@ -117,4 +121,19 @@ test.describe("Lexique (P7.2)", () => {
     const response = await page.goto("/lexique/inconnu/");
     expect(response?.status()).toBe(404);
   });
+});
+
+test("anciennes adresses encore affichées par Google : redirection permanente vers la page équivalente", async ({
+  request,
+}) => {
+  for (const [ancienne, nouvelle] of [
+    ["/metiers/garde-nuit/", "/services/garde-de-nuit/"],
+    ["/commitment/", "/a-propos/nos-engagements/"],
+    ["/clients/join-us-content/", "/recrutement/"],
+    ["/login/", "/"],
+  ]) {
+    const response = await request.get(ancienne, { maxRedirects: 0 });
+    expect(response.status(), ancienne).toBe(308);
+    expect(response.headers()["location"], ancienne).toBe(nouvelle);
+  }
 });

@@ -22,5 +22,9 @@
     "/adultes-en-situation-de-handicap/",
     "/enfants-en-situation-de-handicap/"
   ],
+  "guide": {
+    "href": "/tarifs-et-aides/pch/",
+    "libelle": "PCH : tarifs de l'aide humaine et démarche auprès de la MDPH"
+  },
   "maj": "2026-09-27"
 }

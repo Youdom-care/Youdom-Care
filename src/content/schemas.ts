@@ -817,6 +817,7 @@ export const interfaceSchema = z.strictObject({
     lien_officiel_h2: text,
     lien_officiel_texte: text,
     pages_liees_h2: text,
+    guide_sur_titre: text,
     voisins_h2: text,
     retour: text,
   }),

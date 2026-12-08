@@ -22,5 +22,9 @@
     "/enfants-en-situation-de-handicap/",
     "/enfants-en-situation-de-handicap/autisme/"
   ],
+  "guide": {
+    "href": "/tarifs-et-aides/aeeh/",
+    "libelle": "AEEH : qui y a droit, combien et la démarche"
+  },
   "maj": "2026-09-27"
 }

@@ -23,5 +23,9 @@
     "/personnes-agees/aide-a-l-autonomie/",
     "/tarifs-et-aides/"
   ],
+  "guide": {
+    "href": "/tarifs-et-aides/apa/",
+    "libelle": "APA à domicile : montants par GIR, participation et démarche"
+  },
   "maj": "2026-09-27"
 }

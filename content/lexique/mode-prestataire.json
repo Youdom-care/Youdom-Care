@@ -21,5 +21,9 @@
     "/comment-ca-marche/",
     "/tarifs-et-aides/"
   ],
+  "guide": {
+    "href": "/comment-ca-marche/prestataire-ou-mandataire/",
+    "libelle": "Prestataire ou mandataire : comparer et choisir"
+  },
   "maj": "2026-09-27"
 }

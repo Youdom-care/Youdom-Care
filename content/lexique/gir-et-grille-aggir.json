@@ -22,5 +22,9 @@
     "/personnes-agees/aide-a-l-autonomie/",
     "/personnes-agees/"
   ],
+  "guide": {
+    "href": "/tarifs-et-aides/apa/",
+    "libelle": "Ce que chaque GIR ouvre comme droits à l'APA"
+  },
   "maj": "2026-09-27"
 }

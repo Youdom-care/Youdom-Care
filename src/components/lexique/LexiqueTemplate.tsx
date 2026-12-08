@@ -101,6 +101,17 @@ export function LexiqueTemplate({ data }: { data: LexiqueTemplateData }) {
         <Lead className="mt-5 max-w-3xl" data-definition>
           {term.definition}
         </Lead>
+        {term.guide ? (
+          <Link href={term.guide.href} className={`${linkCard} mt-6 max-w-3xl`} data-guide>
+            <span>
+              <span className="block text-small font-normal text-text-soft">
+                {texts.guide_sur_titre}
+              </span>
+              {term.guide.libelle}
+            </span>
+            <Chevron />
+          </Link>
+        ) : null}
         <p className="tabular-figures m-0 mt-4 text-small text-text-soft">
           {texts.mis_a_jour.replace("{date}", formatFrenchDate(term.maj))}
         </p>
