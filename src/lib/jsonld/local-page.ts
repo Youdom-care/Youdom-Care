@@ -43,6 +43,39 @@ export function localWebPage(
   });
 }
 
+/**
+ * Service d'aide à domicile proposé sur le territoire de la page (10/12/2026) : type, prestataire
+ * par `@id`, zone desservie et téléphone principal. Toujours sans adresse postale : la zone est
+ * celle où interviennent les auxiliaires de vie, pas un établissement.
+ */
+export function localService(
+  data: Pick<LocalData, "chemin" | "nom" | "kind">,
+  h1: string,
+  config: SiteConfig,
+): JsonLdNode | null {
+  const siteUrl = config.marque.url;
+  if (!filled(siteUrl) || !filled(data.chemin) || !filled(data.nom)) return null;
+  const url = absoluteUrl(data.chemin, siteUrl);
+  const phone = config.contact.telephone_principal;
+  return jsonLdNode("Service", {
+    "@id": `${url}#service`,
+    url,
+    name: filled(h1) ? h1 : undefined,
+    serviceType: "Aide à domicile",
+    provider: { "@id": organizationId(siteUrl) },
+    areaServed: {
+      "@type": data.kind === "departement" ? "AdministrativeArea" : "City",
+      name: data.nom,
+    },
+    availableChannel: filled(phone)
+      ? {
+          "@type": "ServiceChannel",
+          servicePhone: { "@type": "ContactPoint", telephone: phone },
+        }
+      : undefined,
+  });
+}
+
 export function localPageJsonLd(
   data: LocalData,
   editorial: LocalEditorial,
@@ -51,6 +84,7 @@ export function localPageJsonLd(
 ): JsonLdNode[] {
   const nodes = [
     localWebPage(data, editorial, h1, config),
+    localService(data, h1, config),
     faqPage(editorial.questions, { chemin: data.chemin, siteUrl: config.marque.url }),
   ];
   return nodes.filter((node): node is JsonLdNode => node !== null);

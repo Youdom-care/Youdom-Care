@@ -511,6 +511,66 @@
     },
     "accompagnements_h2": "Ce que nous faisons pour vous {lieu}",
     "accompagnements_texte": "Personne âgée, maladie de la mémoire, handicap, sortie d'hôpital ou besoin de souffler : choisissez votre situation, chaque page détaille ce que fait l'auxiliaire de vie.",
+    "hero_lead": "Auxiliaires de vie {lieu} pour les personnes âgées, en situation de handicap ou de retour d'hospitalisation : lever, toilette, repas, ménage, courses, sorties, nuits. Visite d'évaluation et devis gratuits.",
+    "prestations_h2": "Aide et accompagnement à domicile {lieu} : tout ce que nous faisons",
+    "prestations_texte": "Nos auxiliaires de vie interviennent chez vous, de quelques heures par semaine à une présence jour et nuit, selon vos besoins. Voici ce qu'elles prennent en charge.",
+    "prestations": [
+      {
+        "titre": "Les gestes du quotidien",
+        "items": [
+          "Lever et coucher",
+          "Aide à la toilette et à l'habillage",
+          "Aide aux repas et à l'hydratation",
+          "Rappel de la prise des médicaments",
+          "Aide aux déplacements dans le logement"
+        ]
+      },
+      {
+        "titre": "La maison",
+        "items": [
+          "Courses",
+          "Préparation des repas",
+          "Ménage et entretien du logement",
+          "Linge et repassage"
+        ]
+      },
+      {
+        "titre": "Sorties et vie sociale",
+        "items": [
+          "Promenades et sorties",
+          "Accompagnement aux rendez-vous médicaux",
+          "Activités, jeux et stimulation de la mémoire",
+          "Aide au courrier et aux démarches"
+        ]
+      },
+      {
+        "titre": "Présence et sécurité",
+        "items": [
+          "Garde de jour",
+          "Présence de nuit",
+          "Présence 24h/24, 7 jours sur 7",
+          "Retour à domicile après une hospitalisation",
+          "Relais des aidants familiaux"
+        ]
+      },
+      {
+        "titre": "Pour qui",
+        "items": [
+          "Personnes âgées",
+          "Maladie d'Alzheimer, de Parkinson et maladies apparentées",
+          "Adultes en situation de handicap",
+          "Enfants en situation de handicap",
+          "Aidants qui ont besoin de souffler"
+        ]
+      }
+    ],
+    "appel": {
+      "titre": "Besoin d'une aide à domicile {lieu} ?",
+      "texte": "Appelez-nous ou laissez vos coordonnées : un conseiller vous rappelle, répond à vos questions et organise une visite d'évaluation gratuite chez vous, sans engagement.",
+      "rappel": "Être rappelé(e) gratuitement",
+      "demande": "Décrire ma situation",
+      "titre_detail": "Parlons de votre situation {lieu}"
+    },
     "garanties": [
       "Visite d'évaluation et devis gratuits",
       "Intervenants formés, les mêmes visages d'une semaine à l'autre",

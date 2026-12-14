@@ -14,6 +14,7 @@ import { Section } from "@/components/layout/Section/Section";
 import { Reveal } from "@/components/motion/Reveal/Reveal";
 import { Tilt } from "@/components/motion/Tilt/Tilt";
 import { toIconName } from "@/components/service/service-icons";
+import { Button } from "@/components/ui/Button/Button";
 import { Heading } from "@/components/ui/Heading/Heading";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { Lead } from "@/components/ui/Lead/Lead";
@@ -129,6 +130,56 @@ const linkCard =
   "flex min-h-14 items-center gap-3 rounded-card border border-line bg-white px-4 py-2 font-bold " +
   "no-underline shadow-1 transition-[box-shadow] [transition-duration:var(--duration-base)] " +
   "hover:shadow-2 motion-reduce:transition-none";
+
+/**
+ * Bandeau d'appel à l'action (10/12/2026) : un encadré bleu canard dans une section blanche, pour
+ * ne jamais poser deux fonds teintés à la suite. Le rappel est le seul bouton framboise.
+ */
+function CallToAction({
+  id,
+  titre,
+  texte,
+  rappel,
+  demande,
+  phone,
+}: {
+  id: string;
+  titre: string;
+  texte: string;
+  rappel: string;
+  demande: { label: string; href: string };
+  phone: { label: string; href: string } | null;
+}) {
+  return (
+    <Section tone="white" aria-labelledby={id} className={withRail} data-local-appel>
+      <div className="rounded-block bg-teal-700 p-6 text-white shadow-2 sm:p-8">
+        <Heading level={2} visual={3} id={id} className="text-white">
+          {titre}
+        </Heading>
+        <p className="m-0 mt-3 max-w-2xl text-lead">{texte}</p>
+        <p className="m-0 mt-6 flex flex-wrap items-center gap-4">
+          <Button href="#formulaire">{rappel}</Button>
+          {phone ? (
+            <a
+              href={phone.href}
+              data-mesure="appel-local"
+              className="tabular-figures inline-flex min-h-12 items-center font-bold text-white"
+            >
+              {phone.label}
+            </a>
+          ) : null}
+          <Link
+            href={demande.href}
+            prefetch={false}
+            className="inline-flex min-h-12 items-center font-bold text-white"
+          >
+            {demande.label}
+          </Link>
+        </p>
+      </div>
+    </Section>
+  );
+}
 
 /** Lignes démographiques (`data.demographie`) rendues comme des faits sourcés. */
 export function demographyFacts(
@@ -272,7 +323,7 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
         <Hero
           surtitle={surtitle}
           title={h1}
-          lead={editorial.sous_titre}
+          lead={fill(t.hero_lead, { lieu })}
           primary={{ label: texts.boutons.rappel, href: "#formulaire" }}
           secondary={{ label: texts.boutons.demande_detaillee, href: navigation.demande_href }}
           phone={phone && telHref ? { label: formatFrenchPhone(phone), href: telHref } : null}
@@ -367,8 +418,56 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
           </ul>
         </Section>
 
+        {/*
+         * 2 bis. Toute l'aide et l'accompagnement à domicile, sur chaque page (10/12/2026) : les
+         * prestations par groupe, puis les deux voies d'action.
+         */}
+        <Section tone="teal" aria-labelledby="prestations" className={withRail}>
+          <Heading level={2} id="prestations">
+            {fill(t.prestations_h2, { lieu })}
+          </Heading>
+          <Lead className="mt-3">{t.prestations_texte}</Lead>
+          <div
+            className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            data-local-prestations
+          >
+            {t.prestations.map((groupe) => (
+              <div
+                key={groupe.titre}
+                className="rounded-card border border-line bg-white p-5 shadow-1"
+              >
+                <Heading level={3} visual={4}>
+                  {groupe.titre}
+                </Heading>
+                <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+                  {groupe.items.map((item) => (
+                    <li key={item} className="flex max-w-none items-start gap-2">
+                      <span aria-hidden="true" className="font-bold text-teal">
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="m-0 mt-8 flex flex-wrap items-center gap-4">
+            <Button href="#formulaire">{t.appel.rappel}</Button>
+            {phone && telHref ? (
+              <a
+                href={telHref}
+                data-mesure="reponse-locale"
+                className="tabular-figures inline-flex min-h-12 items-center font-bold"
+              >
+                {fill(t.reponse.appeler, { téléphone: formatFrenchPhone(phone) })}
+              </a>
+            ) : null}
+          </p>
+        </Section>
+
         {/* 3. Ce que nous faisons pour vous à … : chaque situation avec sa phrase (D-111) */}
-        <Section tone="teal" aria-labelledby="accompagnements" className={withRail}>
+        <Section tone="white" aria-labelledby="accompagnements" className={withRail}>
           <Heading level={2} id="accompagnements">
             {fill(t.accompagnements_h2, { lieu })}
           </Heading>
@@ -489,6 +588,22 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
           </p>
         </Section>
 
+        <CallToAction
+          id="appel-aides"
+          titre={fill(t.appel.titre, { lieu })}
+          texte={t.appel.texte}
+          rappel={t.appel.rappel}
+          demande={{ label: t.appel.demande, href: navigation.demande_href }}
+          phone={
+            phone && telHref
+              ? {
+                  label: fill(t.reponse.appeler, { téléphone: formatFrenchPhone(phone) }),
+                  href: telHref,
+                }
+              : null
+          }
+        />
+
         {/* 6. Exemple de semaine */}
         {weekExample ? (
           <Section tone="white" aria-labelledby="exemple" className={withRail}>
@@ -522,6 +637,8 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
           <Heading level={2} id="vivre">
             {fill(t.vivre_h2, { lieu })}
           </Heading>
+          {/* Le sous-titre rédigé pour la page ouvre sa section (10/12/2026). */}
+          <Lead className="mt-3 max-w-[48rem]">{editorial.sous_titre}</Lead>
           <div
             className="mt-6 max-w-[48rem] rounded-card border border-line bg-white p-6 shadow-1 sm:p-8"
             data-local-editorial
@@ -552,6 +669,22 @@ export function LocalTemplate({ data: page }: { data: LocalTemplateData }) {
             />
           </details>
         </Section>
+
+        <CallToAction
+          id="appel-detail"
+          titre={fill(t.appel.titre_detail, { lieu })}
+          texte={t.appel.texte}
+          rappel={t.appel.rappel}
+          demande={{ label: t.appel.demande, href: navigation.demande_href }}
+          phone={
+            phone && telHref
+              ? {
+                  label: fill(t.reponse.appeler, { téléphone: formatFrenchPhone(phone) }),
+                  href: telHref,
+                }
+              : null
+          }
+        />
 
         {/* 8. Communes voisines (par distance) et autres pages du territoire */}
         {neighbours.length > 0 || otherPages.length > 0 || departementPages.length > 0 ? (

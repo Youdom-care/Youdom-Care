@@ -699,6 +699,26 @@ export const interfaceSchema = z.strictObject({
     accompagnements_h2: text.includes("{lieu}"),
     accompagnements_texte: text,
     /**
+     * Demande de Youdom Care du 10/12/2026 : chaque page locale parle de toute l'aide et de
+     * l'accompagnement à domicile, et pousse à l'action. L'accroche de la bannière est commune
+     * (le sous-titre rédigé pour la page ouvre désormais la section « en détail »), la liste des
+     * prestations figure sur chaque page, et un bandeau d'appel revient deux fois.
+     */
+    hero_lead: text.includes("{lieu}"),
+    prestations_h2: text.includes("{lieu}"),
+    prestations_texte: text,
+    prestations: z
+      .array(z.strictObject({ titre: text, items: z.array(text).min(2).max(8) }))
+      .min(3)
+      .max(6),
+    appel: z.strictObject({
+      titre: text.includes("{lieu}"),
+      titre_detail: text.includes("{lieu}"),
+      texte: text,
+      rappel: text,
+      demande: text,
+    }),
+    /**
      * Refonte du 20/11/2026 (D-111) : un prospect arrivé par une page locale doit comprendre en
      * une phrase ce que fait Youdom Care, voir ce qu'on peut faire pour lui, comment ça se passe,
      * et passer à l'action. Le texte local descend sous les blocs de service.

@@ -11,7 +11,12 @@ describe("jsonld/local-page", () => {
       "Aide à domicile à Exempleville (92990)",
       getSiteConfig(),
     );
-    expect(nodes.map((node) => node["@type"])).toEqual(["WebPage", "FAQPage"]);
+    expect(nodes.map((node) => node["@type"])).toEqual(["WebPage", "Service", "FAQPage"]);
+    expect(nodes[1]).toMatchObject({
+      serviceType: "Aide à domicile",
+      provider: { "@id": "https://www.youdom-care.com/#organization" },
+      areaServed: { "@type": "City", name: "Exempleville" },
+    });
     expect(nodes[0]).toMatchObject({
       "@id": "https://www.youdom-care.com/aide-a-domicile/hauts-de-seine/exempleville/",
       url: "https://www.youdom-care.com/aide-a-domicile/hauts-de-seine/exempleville/",
@@ -23,7 +28,7 @@ describe("jsonld/local-page", () => {
       publisher: { "@id": "https://www.youdom-care.com/#organization" },
       about: { "@type": "Place", name: "Exempleville" },
     });
-    const faq = nodes[1]?.mainEntity as { name: string }[];
+    const faq = nodes[2]?.mainEntity as { name: string }[];
     expect(faq.map((q) => q.name)).toEqual(localEditorialExemple.questions.map((q) => q.question));
     expect(JSON.stringify(nodes)).not.toMatch(/null|""|\[\]|\{\}/);
     // Jamais d'adresse postale sur une page locale : elle appartient à la page de l'agence.

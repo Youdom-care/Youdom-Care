@@ -62,17 +62,28 @@ describe("LocalTemplate", () => {
       .map((h) => h.textContent);
     expect(headings).toEqual([
       "Oui, nous intervenons à Exempleville.",
+      "Aide et accompagnement à domicile à Exempleville : tout ce que nous faisons",
       "Ce que nous faisons pour vous à Exempleville",
       "Comment ça se passe",
       "Les aides du département",
+      "Besoin d'une aide à domicile à Exempleville ?",
       "Un exemple de semaine",
       "Notre aide à domicile à Exempleville, en détail",
+      "Parlons de votre situation à Exempleville",
       "Communes voisines",
       "Questions locales",
       "Être rappelé(e)",
     ]);
     // D-111 : services, déroulé et aides avant le texte local ; « Vos repères » descend.
+    // 10/12/2026 : l'accroche de la bannière est commune, le sous-titre ouvre la section détaillée.
     expect(screen.getByText(localEditorialExemple.sous_titre)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 }).closest("section")).toHaveTextContent(
+      "Auxiliaires de vie à Exempleville pour les personnes âgées",
+    );
+    expect(document.querySelectorAll("[data-local-appel]")).toHaveLength(2);
+    expect(document.querySelector("[data-local-prestations]")).toHaveTextContent(
+      "Présence de nuit",
+    );
     expect(document.querySelector("main")).toHaveAttribute(
       "data-local",
       "/aide-a-domicile/hauts-de-seine/exempleville/",
